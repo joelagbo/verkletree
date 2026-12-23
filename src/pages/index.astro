@@ -2,11 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import LogoMark from "../components/LogoMark.astro";
 import CaseBanner from "../components/CaseBanner.astro";
-import { SITE, CATEGORIES, CLIENTS, STATS, TESTIMONIALS } from "../lib/site";
-import { posts, formatDate } from "../lib/content";
+import PostThumb from "../components/PostThumb.astro";
+import { SITE, CATEGORIES, CLIENTS, STATS, TESTIMONIALS, getCategory } from "../lib/site";
+import { posts, formatDate, postPath, getPostsByCategory } from "../lib/content";
 
 const featuredPost = posts[0];
 const sidePosts = posts.slice(1);
+const caseStudies = getPostsByCategory("proofs");
 ---
 <Layout
   title={`${SITE.name} | ${SITE.tagline}`}
@@ -162,7 +164,7 @@ const sidePosts = posts.slice(1);
         <p class="sub">Overviews of how we handled past clients and the work we delivered for them.</p>
       </div>
       <div class="case-grid">
-        {posts.map((post) => (
+        {caseStudies.map((post) => (
           <article class="case">
             <CaseBanner
               clientName={post.client || post.title}
@@ -171,11 +173,11 @@ const sidePosts = posts.slice(1);
             />
             <div class="cb">
               <span class="tag">{post.serviceTag || "Case study"}</span>
-              <h3><a href={`/${post.slug}/`}>{post.shortTitle}</a></h3>
+              <h3><a href={postPath(post.slug)}>{post.shortTitle}</a></h3>
               <p>{post.cardSummary}</p>
               <div class="meta">
                 <span class="per">{post.period || formatDate(post.date)}</span>
-                <a class="tlink" href={`/${post.slug}/`}>Read case study <span class="arr">&#8594;</span></a>
+                <a class="tlink" href={postPath(post.slug)}>Read case study <span class="arr">&#8594;</span></a>
               </div>
             </div>
           </article>
@@ -238,16 +240,12 @@ const sidePosts = posts.slice(1);
       {featuredPost && (
         <div class="blog-grid">
           <article class="feature">
-            <a href={`/${featuredPost.slug}/`}>
-              <CaseBanner
-                clientName={featuredPost.client || featuredPost.title}
-                clientLogo={featuredPost.clientLogo || "/logos/coingecko.png"}
-                clientLogoClass={featuredPost.clientLogoClass}
-              />
+            <a href={postPath(featuredPost.slug)}>
+              <PostThumb post={featuredPost} />
             </a>
             <div class="body">
-              <span class="cat">Proofs</span>
-              <h3><a href={`/${featuredPost.slug}/`}>{featuredPost.title}</a></h3>
+              <span class="cat">{getCategory(featuredPost.category)?.name}</span>
+              <h3><a href={postPath(featuredPost.slug)}>{featuredPost.title}</a></h3>
               <p>{featuredPost.excerpt}</p>
               <div class="meta-line">
                 <span>{formatDate(featuredPost.date)}</span>
@@ -260,12 +258,16 @@ const sidePosts = posts.slice(1);
           <div class="side-list">
             {sidePosts.map((post) => (
               <article class="mini">
-                <a class="thumb fit" href={`/${post.slug}/`}>
-                  <img src={post.clientLogo || "/logos/coingecko.png"} alt={post.client || post.title} loading="lazy" />
+                <a class="thumb fit" href={postPath(post.slug)}>
+                  {post.clientLogo ? (
+                    <img src={post.clientLogo} alt={post.client || post.title} loading="lazy" />
+                  ) : (
+                    <PostThumb post={post} />
+                  )}
                 </a>
                 <div>
-                  <span class="cat">Proofs</span>
-                  <h3><a href={`/${post.slug}/`}>{post.title}</a></h3>
+                  <span class="cat">{getCategory(post.category)?.name}</span>
+                  <h3><a href={postPath(post.slug)}>{post.title}</a></h3>
                   <div class="meta-line">
                     <span>{formatDate(post.date)}</span>
                     <span class="dot"></span>

@@ -1,0 +1,30 @@
+---
+import CaseBanner from "./CaseBanner.astro";
+import LogoMark from "./LogoMark.astro";
+import { SITE, getCategory } from "../lib/site";
+import type { Post } from "../lib/content";
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const cat = getCategory(post.category);
+---
+{post.clientLogo ? (
+  <CaseBanner
+    clientName={post.client || post.title}
+    clientLogo={post.clientLogo}
+    clientLogoClass={post.clientLogoClass}
+  />
+) : (
+  <div class="leadpic guidepic">
+    <div class="gp-inner">
+      <span class="gp-brand">
+        <LogoMark class="mark" />
+        <span>{SITE.name}</span>
+      </span>
+      <span class="gp-title">{post.shortTitle}</span>
+      {cat && <span class="gp-cat">{cat.name}</span>}
+    </div>
+  </div>
+)}

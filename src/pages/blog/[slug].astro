@@ -1,9 +1,9 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import CaseBanner from "../components/CaseBanner.astro";
-import { SITE, getCategory } from "../lib/site";
-import { posts, formatDate, type Post } from "../lib/content";
-import { blogPostingJsonLd } from "../lib/seo";
+import Layout from "../../layouts/Layout.astro";
+import CaseBanner from "../../components/CaseBanner.astro";
+import { SITE, getCategory } from "../../lib/site";
+import { posts, formatDate, postPath, type Post } from "../../lib/content";
+import { blogPostingJsonLd, faqPageJsonLd } from "../../lib/seo";
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -15,13 +15,15 @@ export function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const cat = getCategory(post.category);
 const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+const jsonLd: Record<string, unknown>[] = [blogPostingJsonLd(post)];
+if (post.faq && post.faq.length > 0) jsonLd.push(faqPageJsonLd(post));
 ---
 <Layout
-  title={`${post.title} | ${SITE.name}`}
+  title={`${post.seoTitle || post.title} | ${SITE.name}`}
   description={post.excerpt}
   active="blog"
   ogType="article"
-  jsonLd={[blogPostingJsonLd(post)]}
+  jsonLd={jsonLd}
 >
   <article class="article-wrap">
     <div class="wrap">
@@ -43,7 +45,7 @@ const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
         <p class="excerpt">{post.excerpt}</p>
 
         <div class="article-meta">
-          <span>By {SITE.name}</span>
+          <span>By {post.author || SITE.name}</span>
           <span class="dot"></span>
           <time datetime={post.date}>{formatDate(post.date)}</time>
           <span class="dot"></span>
@@ -78,11 +80,11 @@ const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
       </div>
 
       {related.length > 0 && (
-        <section class="related-wrap" aria-label="More case studies">
+        <section class="related-wrap" aria-label="More articles">
           <h2>More from {SITE.name}</h2>
           <div class="related-grid">
             {related.map((item) => (
-              <a class="related-card" href={`/${item.slug}/`}>
+              <a class="related-card" href={postPath(item.slug)}>
                 <span class="cat">{getCategory(item.category)?.name || "Proofs"}</span>
                 <h3>{item.shortTitle}</h3>
                 <p>{item.cardSummary}</p>

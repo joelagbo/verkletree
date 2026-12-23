@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 
 const posts = JSON.parse(readFileSync(new URL("./src/data/posts.json", import.meta.url), "utf8"));
 const lastmods = new Map(
-  posts.map((post) => [`https://verkletree.com/${post.slug}/`, post.modified || post.date]),
+  posts.map((post) => [`https://verkletree.com/blog/${post.slug}/`, post.modified || post.date]),
 );
 
 export default defineConfig({

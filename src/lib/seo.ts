@@ -1,5 +1,5 @@
 import { SITE } from "./site";
-import type { Post } from "./content";
+import { postPath, type Post } from "./content";
 
 export function organizationJsonLd() {
   return {
@@ -33,7 +33,7 @@ export function websiteJsonLd() {
 }
 
 export function blogPostingJsonLd(post: Post) {
-  const url = `${SITE.url}/${post.slug}/`;
+  const url = `${SITE.url}${postPath(post.slug)}`;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -43,11 +43,30 @@ export function blogPostingJsonLd(post: Post) {
     datePublished: post.date,
     dateModified: post.modified || post.date,
     mainEntityOfPage: url,
-    author: {
-      "@type": "Organization",
-      name: SITE.name,
-      url: SITE.url,
-    },
+    author: post.author
+      ? { "@type": "Person", name: post.author }
+      : {
+          "@type": "Organization",
+          name: SITE.name,
+          url: SITE.url,
+        },
     publisher: { "@id": `${SITE.url}/#organization` },
+  };
+}
+
+export function faqPageJsonLd(post: Post) {
+  const url = `${SITE.url}${postPath(post.slug)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: (post.faq || []).map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }
