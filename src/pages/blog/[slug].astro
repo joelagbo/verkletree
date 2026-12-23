@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import CaseBanner from "../../components/CaseBanner.astro";
 import { SITE, getCategory } from "../../lib/site";
-import { posts, formatDate, postPath, type Post } from "../../lib/content";
+import { posts, formatDate, postPath, getAdjacentPosts, type Post } from "../../lib/content";
 import { blogPostingJsonLd, faqPageJsonLd } from "../../lib/seo";
 
 export function getStaticPaths() {
@@ -15,6 +15,7 @@ export function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const cat = getCategory(post.category);
 const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+const { newer, older } = getAdjacentPosts(post.slug);
 const jsonLd: Record<string, unknown>[] = [blogPostingJsonLd(post)];
 if (post.faq && post.faq.length > 0) jsonLd.push(faqPageJsonLd(post));
 ---
@@ -78,6 +79,31 @@ if (post.faq && post.faq.length > 0) jsonLd.push(faqPageJsonLd(post));
         </div>
         <a class="btn btn-light" href="/contact/">Start a project <span class="arr">&#8599;</span></a>
       </div>
+
+      <nav class="post-nav" aria-label="Previous and next articles">
+        {newer ? (
+          <a class="post-nav-link post-nav-prev" href={postPath(newer.slug)} rel="prev">
+            <span class="post-nav-dir"><span aria-hidden="true">&#8592;</span> Previous post</span>
+            <span class="post-nav-title">{newer.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-link post-nav-prev is-fallback" href="/blog/">
+            <span class="post-nav-dir"><span aria-hidden="true">&#8592;</span> Back to the blog</span>
+            <span class="post-nav-title">You are reading the newest article</span>
+          </a>
+        )}
+        {older ? (
+          <a class="post-nav-link post-nav-next" href={postPath(older.slug)} rel="next">
+            <span class="post-nav-dir">Next post <span aria-hidden="true">&#8594;</span></span>
+            <span class="post-nav-title">{older.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-link post-nav-next is-fallback" href="/blog/">
+            <span class="post-nav-dir">Back to the blog <span aria-hidden="true">&#8594;</span></span>
+            <span class="post-nav-title">You are reading the oldest article</span>
+          </a>
+        )}
+      </nav>
 
       {related.length > 0 && (
         <section class="related-wrap" aria-label="More articles">

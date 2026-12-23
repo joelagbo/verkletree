@@ -9,8 +9,12 @@ export const SITE = {
   email: "hello@verkletree.com",
   telegram: "https://t.me/Cryptoscriptstg",
   telegramHandle: "@Cryptoscriptstg",
-  // TODO: Replace with Joel's exact Correspond booking slug once finalized (e.g. https://getcorrespond.com/joelagbo)
-  bookingUrl: "https://getcorrespond.com",
+  bookingUrl: "https://getcorrespond.com/s/verkletree-biz-consultation",
+  socials: [
+    { name: "LinkedIn", url: "https://www.linkedin.com/company/verkletree/" },
+    { name: "X", url: "https://x.com/theverkletree" },
+    { name: "Facebook", url: "https://www.facebook.com/verkletree/" },
+  ],
   formAction: "https://formsubmit.co/hello@verkletree.com",
 };
 
