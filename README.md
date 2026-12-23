@@ -16,6 +16,16 @@ npm run dev
 npm run build
 ```
 
+## Blog CMS
+
+The admin lives at `/cms/` (and `/admin/` redirects there). It signs in with a GitHub token and commits changes to `src/data/posts.json` plus uploaded images. Cloudflare Pages then rebuilds the static site.
+
+1. Open `/cms/`
+2. Create a fine-grained GitHub token with **Contents: Read and write** on `joelagbo/verkletree`
+3. Sign in, then create, edit, or delete posts
+
+The token is stored in the browser tab only (`sessionStorage`). Existing posts open in HTML mode so their stored markup, including tables and SVG diagrams, is kept exactly, and new posts start in the visual editor. The CMS is `noindex, nofollow`, disallowed in `robots.txt`, and left out of the sitemap.
+
 ## Structure
 
 - `src/lib/site.ts`: Brand settings, contact details, Correspond booking URL, client logos, stats, and testimonials.
