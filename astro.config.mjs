@@ -13,6 +13,10 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     sitemap({
+      filter(page) {
+        const pathname = new URL(page).pathname;
+        return pathname !== "/cms/" && pathname !== "/admin/";
+      },
       serialize(item) {
         const pathname = new URL(item.url).pathname;
         const lastmod = lastmods.get(item.url);
@@ -43,4 +47,7 @@ export default defineConfig({
       },
     }),
   ],
+  redirects: {
+    "/admin": "/cms/",
+  },
 });
