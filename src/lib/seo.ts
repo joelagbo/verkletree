@@ -9,6 +9,7 @@ export function organizationJsonLd() {
     name: SITE.name,
     url: SITE.url,
     logo: `${SITE.url}/favicon.svg`,
+    sameAs: SITE.socials.map((social) => social.url),
     parentOrganization: {
       "@type": "Organization",
       name: SITE.legalOwner,

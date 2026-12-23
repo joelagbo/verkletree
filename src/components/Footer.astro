@@ -16,6 +16,18 @@ import { SITE } from "../lib/site";
         <a class="foot-book" href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
           Book a Session <span class="arr">&#8599;</span>
         </a>
+        <nav class="foot-social" aria-label="VerkleTree on social media">
+          <span class="foot-social-label">Follow</span>
+          <ul>
+            {SITE.socials.map((social) => (
+              <li>
+                <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`VerkleTree on ${social.name}`}>
+                  {social.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <div>
         <h4>Company</h4>
