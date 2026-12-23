@@ -106,7 +106,7 @@ p{margin:0}
 .cases .eyebrow{color:#9FD3C3}
 .cases .sec-head h2{color:#fff}
 .cases .sec-head .sub{color:var(--on-dark-muted)}
-.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .case{border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px;display:flex;flex-direction:column;background:rgba(255,255,255,.025)}
 .case .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
 .case .chip{height:52px;min-width:150px;padding:0 16px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
