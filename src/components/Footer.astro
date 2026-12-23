@@ -1,0 +1,53 @@
+---
+import LogoMark from "./LogoMark.astro";
+import { SITE } from "../lib/site";
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <LogoMark class="mark" />
+          <span class="wordmark">{SITE.name}</span>
+        </a>
+        <p class="blurb">
+          Crypto marketing, built on proof. We turn complex Web3 products into clear narratives, technical content, and go-to-market campaigns.
+        </p>
+        <a class="foot-book" href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
+          Book a Session <span class="arr">&#8599;</span>
+        </a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#proofs">Case studies</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/contact/">Start a project</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Blog</h4>
+        <ul>
+          <li><a href="/category/roots/">Roots</a></li>
+          <li><a href="/category/branches/">Branches</a></li>
+          <li><a href="/category/proofs/">Proofs</a></li>
+          <li><a href="/category/witness/">Witness</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/#services">GTM services</a></li>
+          <li><a href="/#services">Technical writing</a></li>
+          <li><a href="/#services">Content writing</a></li>
+          <li><a href="/#services">SEO optimization</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 {SITE.legalOwner}. All rights reserved.</span>
+      <span class="dom">{SITE.domain}</span>
+    </div>
+  </div>
+</footer>

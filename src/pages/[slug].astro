@@ -1,0 +1,96 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CaseBanner from "../components/CaseBanner.astro";
+import { SITE, getCategory } from "../lib/site";
+import { posts, formatDate, type Post } from "../lib/content";
+import { blogPostingJsonLd } from "../lib/seo";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: Post };
+const cat = getCategory(post.category);
+const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+---
+<Layout
+  title={`${post.title} | ${SITE.name}`}
+  description={post.excerpt}
+  active="blog"
+  ogType="article"
+  jsonLd={[blogPostingJsonLd(post)]}
+>
+  <article class="article-wrap">
+    <div class="wrap">
+      <header class="article-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/blog/">Blog</a>
+          {cat && (
+            <>
+              <span>/</span>
+              <a href={`/category/${cat.slug}/`}>{cat.name}</a>
+            </>
+          )}
+        </nav>
+
+        {cat && <a class="cat-pill" href={`/category/${cat.slug}/`}>{cat.name}</a>}
+        <h1>{post.title}</h1>
+        <p class="excerpt">{post.excerpt}</p>
+
+        <div class="article-meta">
+          <span>By {SITE.name}</span>
+          <span class="dot"></span>
+          <time datetime={post.date}>{formatDate(post.date)}</time>
+          <span class="dot"></span>
+          <span>{post.readingTime} min read</span>
+          {post.period && (
+            <>
+              <span class="dot"></span>
+              <span>{post.period}</span>
+            </>
+          )}
+        </div>
+      </header>
+
+      {post.clientLogo && (
+        <div class="article-banner-wrap">
+          <CaseBanner
+            clientName={post.client || post.title}
+            clientLogo={post.clientLogo}
+            clientLogoClass={post.clientLogoClass}
+          />
+        </div>
+      )}
+
+      <div class="prose" set:html={post.content} />
+
+      <div class="article-cta">
+        <div>
+          <h3>Want similar results for your project?</h3>
+          <p>Tell us about your launch, documentation, or content roadmap and we will scope a plan built around measurable outcomes.</p>
+        </div>
+        <a class="btn btn-light" href="/contact/">Start a project <span class="arr">&#8599;</span></a>
+      </div>
+
+      {related.length > 0 && (
+        <section class="related-wrap" aria-label="More case studies">
+          <h2>More from {SITE.name}</h2>
+          <div class="related-grid">
+            {related.map((item) => (
+              <a class="related-card" href={`/${item.slug}/`}>
+                <span class="cat">{getCategory(item.category)?.name || "Proofs"}</span>
+                <h3>{item.shortTitle}</h3>
+                <p>{item.cardSummary}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</Layout>

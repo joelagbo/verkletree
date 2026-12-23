@@ -1,0 +1,54 @@
+---
+import LogoMark from "./LogoMark.astro";
+import { SITE } from "../lib/site";
+
+interface Props {
+  active?: "home" | "blog" | "contact";
+}
+const { active = "home" } = Astro.props;
+---
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+      <LogoMark class="mark" />
+      <span class="wordmark">{SITE.name}</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#services">Services</a>
+      <a href="/#proofs">Case Studies</a>
+      <a href="/blog/" class:list={[{ active: active === "blog" }]}>Blog</a>
+      <a href="/#about">About</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/contact/">Start a project <span class="arr">&#8599;</span></a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-btn>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-drawer" id="mobile-nav" aria-label="Mobile navigation" data-menu-drawer>
+  <a href="/#services" data-drawer-link>Services</a>
+  <a href="/#proofs" data-drawer-link>Case Studies</a>
+  <a href="/blog/" data-drawer-link>Blog</a>
+  <a href="/#about" data-drawer-link>About</a>
+  <a class="btn btn-primary drawer-cta" href="/contact/" data-drawer-link>Start a project <span class="arr">&#8599;</span></a>
+</nav>
+
+<script>
+  const btn = document.querySelector("[data-menu-btn]");
+  const drawer = document.querySelector("[data-menu-drawer]");
+  if (btn && drawer) {
+    btn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    drawer.querySelectorAll("[data-drawer-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+</script>

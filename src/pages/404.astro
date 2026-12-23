@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../lib/site";
+---
+<Layout title={`Page Not Found | ${SITE.name}`} description="The page you are looking for could not be found.">
+  <section class="not-found">
+    <div class="wrap">
+      <span class="eyebrow">404</span>
+      <h1>Page not found.</h1>
+      <p>The link you followed may be broken or the page may have moved. Head back to the homepage or browse the blog.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="/">Go home <span class="arr">&#8594;</span></a>
+        <a class="btn btn-ghost" href="/blog/">Read the blog</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,53 @@
+import { SITE } from "./site";
+import type { Post } from "./content";
+
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/favicon.svg`,
+    parentOrganization: {
+      "@type": "Organization",
+      name: SITE.legalOwner,
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: SITE.email,
+      contactType: "customer service",
+    },
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
+    name: SITE.name,
+    url: SITE.url,
+    publisher: { "@id": `${SITE.url}/#organization` },
+  };
+}
+
+export function blogPostingJsonLd(post: Post) {
+  const url = `${SITE.url}/${post.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.modified || post.date,
+    mainEntityOfPage: url,
+    author: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: SITE.url,
+    },
+    publisher: { "@id": `${SITE.url}/#organization` },
+  };
+}

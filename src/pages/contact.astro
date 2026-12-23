@@ -1,0 +1,114 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../lib/site";
+---
+<Layout
+  title={`Contact | ${SITE.name}`}
+  description={`Start a project with ${SITE.name} for crypto GTM, technical writing, content writing, copywriting, SEO, and scriptwriting.`}
+  active="contact"
+>
+  <section class="contact-section">
+    <div class="wrap contact-grid">
+      <div class="contact-intro">
+        <span class="eyebrow">Start a project</span>
+        <h1>Tell us what you are building.</h1>
+        <p class="lead">
+          Share your timeline, goals, and what you need help with. We usually reply within one business day.
+        </p>
+
+        <ul class="contact-list">
+          <li>
+            <span class="lbl">Email</span>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+          <li>
+            <span class="lbl">Telegram</span>
+            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer">{SITE.telegramHandle}</a>
+          </li>
+          <li>
+            <span class="lbl">Location</span>
+            <strong>Remote, working with Web3 teams worldwide</strong>
+          </li>
+        </ul>
+
+        <div class="contact-session">
+          <h3>Prefer to talk live?</h3>
+          <p>Book a strategy or scoping session directly through our Correspond booking page.</p>
+          <a class="btn btn-primary btn-sm" href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
+            Book a Session <span class="arr">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" action={SITE.formAction} method="POST" data-contact-form>
+        <p class="form-success" role="status" data-form-success>
+          Thank you. Your message has been sent and our team will get back to you shortly.
+        </p>
+        <input type="hidden" name="_subject" value="VerkleTree contact form" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value={`${SITE.url}/contact/?sent=1`} />
+        <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+
+        <div class="field">
+          <label for="contact-name">Your Name<span class="req">*</span></label>
+          <input id="contact-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="contact-email">Your Email<span class="req">*</span></label>
+          <input id="contact-email" name="email" type="email" placeholder="jane@project.xyz" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="contact-service">What do you need help with?</label>
+          <select id="contact-service" name="service">
+            <option value="GTM services">GTM services</option>
+            <option value="Technical writing">Technical writing</option>
+            <option value="Content writing">Content writing</option>
+            <option value="Copywriting">Copywriting</option>
+            <option value="SEO optimization">SEO optimization</option>
+            <option value="Scriptwriting">Scriptwriting</option>
+            <option value="Multiple services / Retainer">Multiple services / Retainer</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contact-subject">Subject<span class="req">*</span></label>
+          <input id="contact-subject" name="_subject_user" type="text" placeholder="Launch campaign, whitepaper, or blog retainer" required />
+        </div>
+
+        <div class="field">
+          <label for="contact-message">Project details<span class="req">*</span></label>
+          <textarea id="contact-message" name="message" rows="6" placeholder="Tell us about your protocol, timeline, and goals..." required></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit" data-submit>
+          Send Message <span class="arr">&#8599;</span>
+        </button>
+        <p class="form-note" aria-live="polite" data-sending></p>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("sent") === "1") {
+    document.querySelector("[data-form-success]")?.classList.add("visible");
+  }
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const button = form?.querySelector<HTMLButtonElement>("[data-submit]");
+  const note = form?.querySelector<HTMLElement>("[data-sending]");
+  form?.addEventListener("submit", () => {
+    if (!button) return;
+    button.disabled = true;
+    button.textContent = "Sending...";
+    if (note) note.textContent = "Sending your message. Please wait...";
+  });
+  window.addEventListener("pageshow", () => {
+    if (!button) return;
+    button.disabled = false;
+    button.innerHTML = 'Send Message <span class="arr">&#8599;</span>';
+    if (note) note.textContent = "";
+  });
+</script>

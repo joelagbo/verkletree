@@ -1,0 +1,21 @@
+---
+import LogoMark from "./LogoMark.astro";
+import { SITE } from "../lib/site";
+
+interface Props {
+  clientName: string;
+  clientLogo: string;
+  clientLogoClass?: string;
+}
+const { clientName, clientLogo, clientLogoClass = "" } = Astro.props;
+---
+<div class="leadpic">
+  <div class="lp-brand">
+    <span class="lp-mk"><LogoMark class="mark" /></span>
+    <span class="lp-wm">{SITE.name}</span>
+  </div>
+  <span class="lp-x" aria-hidden="true">&times;</span>
+  <div class:list={["lp-client", clientLogoClass]}>
+    <img src={clientLogo} alt={clientName} loading="lazy" />
+  </div>
+</div>

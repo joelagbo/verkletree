@@ -1,0 +1,81 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CaseBanner from "../../components/CaseBanner.astro";
+import { SITE, CATEGORIES, type CategorySlug } from "../../lib/site";
+import { getPostsByCategory, formatDate } from "../../lib/content";
+
+export function getStaticPaths() {
+  return CATEGORIES.map((cat) => ({
+    params: { slug: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+const catPosts = getPostsByCategory(category.slug as CategorySlug);
+---
+<Layout
+  title={`${category.name} | ${SITE.name} Blog`}
+  description={`${category.name} on ${SITE.name}: ${category.description}`}
+  active="blog"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/blog/">Blog</a>
+        <span>/</span>
+        <span>{category.name}</span>
+      </nav>
+      <span class="eyebrow">Category</span>
+      <h1>{category.name}</h1>
+      <p class="lead">{category.description}</p>
+      <div class="pills" style="margin-top:24px">
+        <a class="pill" href="/blog/">All</a>
+        {CATEGORIES.map((cat) => (
+          <a class:list={["pill", { active: cat.slug === category.slug }]} href={`/category/${cat.slug}/`}>
+            {cat.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      {catPosts.length > 0 ? (
+        <div class="case-grid">
+          {catPosts.map((post) => (
+            <article class="case" style="background:var(--card);border:1px solid var(--stone);color:var(--charcoal)">
+              <a href={`/${post.slug}/`}>
+                <CaseBanner
+                  clientName={post.client || post.title}
+                  clientLogo={post.clientLogo || "/logos/coingecko.png"}
+                  clientLogoClass={post.clientLogoClass}
+                />
+              </a>
+              <div class="cb">
+                <span class="tag" style="color:var(--emerald)">{category.name}</span>
+                <h3 style="color:var(--charcoal)"><a href={`/${post.slug}/`}>{post.title}</a></h3>
+                <p style="color:var(--muted)">{post.excerpt}</p>
+                <div class="meta" style="border-top-color:var(--stone)">
+                  <span class="per" style="color:var(--muted)">{formatDate(post.date)} &middot; {post.readingTime} min read</span>
+                  <a class="tlink" href={`/${post.slug}/`} style="color:var(--emerald)">Read <span class="arr">&#8594;</span></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h2>Fresh {category.name} articles are on the way.</h2>
+          <p>
+            We are publishing brand-new, original {category.name.toLowerCase()} pieces on {SITE.domain}. In the meantime, explore our client case studies under Proofs or get in touch about your project.
+          </p>
+          <a class="btn btn-primary" href="/category/proofs/">Explore Proofs <span class="arr">&#8594;</span></a>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
