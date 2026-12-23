@@ -1,8 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import CaseBanner from "../../components/CaseBanner.astro";
+import PostThumb from "../../components/PostThumb.astro";
 import { SITE, CATEGORIES, type CategorySlug } from "../../lib/site";
-import { getPostsByCategory, formatDate } from "../../lib/content";
+import { getPostsByCategory, formatDate, postPath } from "../../lib/content";
 
 export function getStaticPaths() {
   return CATEGORIES.map((cat) => ({
@@ -48,20 +48,16 @@ const catPosts = getPostsByCategory(category.slug as CategorySlug);
         <div class="case-grid">
           {catPosts.map((post) => (
             <article class="case" style="background:var(--card);border:1px solid var(--stone);color:var(--charcoal)">
-              <a href={`/${post.slug}/`}>
-                <CaseBanner
-                  clientName={post.client || post.title}
-                  clientLogo={post.clientLogo || "/logos/coingecko.png"}
-                  clientLogoClass={post.clientLogoClass}
-                />
+              <a href={postPath(post.slug)}>
+                <PostThumb post={post} />
               </a>
               <div class="cb">
                 <span class="tag" style="color:var(--emerald)">{category.name}</span>
-                <h3 style="color:var(--charcoal)"><a href={`/${post.slug}/`}>{post.title}</a></h3>
+                <h3 style="color:var(--charcoal)"><a href={postPath(post.slug)}>{post.title}</a></h3>
                 <p style="color:var(--muted)">{post.excerpt}</p>
                 <div class="meta" style="border-top-color:var(--stone)">
                   <span class="per" style="color:var(--muted)">{formatDate(post.date)} &middot; {post.readingTime} min read</span>
-                  <a class="tlink" href={`/${post.slug}/`} style="color:var(--emerald)">Read <span class="arr">&#8594;</span></a>
+                  <a class="tlink" href={postPath(post.slug)} style="color:var(--emerald)">Read <span class="arr">&#8594;</span></a>
                 </div>
               </div>
             </article>

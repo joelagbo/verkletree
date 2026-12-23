@@ -17,6 +17,14 @@ export interface Post {
   cardSummary: string;
   readingTime: number;
   content: string;
+  author?: string;
+  seoTitle?: string;
+  faq?: { question: string; answer: string }[];
+}
+
+/** Canonical path for a post. All articles live under /blog/. */
+export function postPath(slug: string): string {
+  return `/blog/${slug}/`;
 }
 
 export const posts: Post[] = (postsData as Post[]).sort(
