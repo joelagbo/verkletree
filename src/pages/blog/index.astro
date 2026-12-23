@@ -1,8 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import PostThumb from "../../components/PostThumb.astro";
-import { SITE, CATEGORIES, getCategory } from "../../lib/site";
-import { posts, formatDate, postPath } from "../../lib/content";
+import PostGrid from "../../components/PostGrid.astro";
+import Pagination from "../../components/Pagination.astro";
+import { SITE, CATEGORIES } from "../../lib/site";
+import { posts, paginatePosts } from "../../lib/content";
+
+const page = paginatePosts(posts, 1);
 ---
 <Layout
   title={`Blog | ${SITE.name}`}
@@ -36,24 +39,14 @@ import { posts, formatDate, postPath } from "../../lib/content";
         ))}
       </div>
 
-      <div class="case-grid">
-        {posts.map((post) => (
-          <article class="case" style="background:var(--card);border:1px solid var(--stone);color:var(--charcoal)">
-            <a href={postPath(post.slug)}>
-              <PostThumb post={post} />
-            </a>
-            <div class="cb">
-              <span class="tag" style="color:var(--emerald)">{getCategory(post.category)?.name}</span>
-              <h3 style="color:var(--charcoal)"><a href={postPath(post.slug)}>{post.title}</a></h3>
-              <p style="color:var(--muted)">{post.excerpt}</p>
-              <div class="meta" style="border-top-color:var(--stone)">
-                <span class="per" style="color:var(--muted)">{formatDate(post.date)} &middot; {post.readingTime} min read</span>
-                <a class="tlink" href={postPath(post.slug)} style="color:var(--emerald)">Read <span class="arr">&#8594;</span></a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <PostGrid posts={page.items} />
+      <Pagination
+        currentPage={page.currentPage}
+        totalPages={page.totalPages}
+        totalPosts={page.totalPosts}
+        start={page.start}
+        end={page.end}
+      />
     </div>
   </section>
 </Layout>

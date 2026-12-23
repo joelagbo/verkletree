@@ -1,0 +1,51 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import PostGrid from "../../../components/PostGrid.astro";
+import Pagination from "../../../components/Pagination.astro";
+import { SITE, CATEGORIES } from "../../../lib/site";
+import { posts, paginatePosts, POSTS_PER_PAGE } from "../../../lib/content";
+
+export function getStaticPaths() {
+  const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({
+    params: { page: String(i + 2) },
+  }));
+}
+
+const currentPage = Number(Astro.params.page);
+const page = paginatePosts(posts, currentPage);
+---
+<Layout
+  title={`Blog, page ${currentPage} | ${SITE.name}`}
+  description={`Page ${currentPage} of research, evergreen crypto guides, ecosystem coverage, opinion, and client case studies from ${SITE.name}.`}
+  active="blog"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">The {SITE.name} blog</span>
+      <h1>Proofs, guides, and ecosystem coverage.</h1>
+      <p class="lead">
+        Organized around Verkle tree structure: evergreen Roots, ecosystem Branches, client Proofs, and market Witness commentary.
+      </p>
+      <div class="pills" style="margin-top:24px">
+        <a class="pill active" href="/blog/">All ({posts.length})</a>
+        {CATEGORIES.map((cat) => (
+          <a class="pill" href={`/category/${cat.slug}/`}>{cat.name}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <PostGrid posts={page.items} />
+      <Pagination
+        currentPage={page.currentPage}
+        totalPages={page.totalPages}
+        totalPosts={page.totalPosts}
+        start={page.start}
+        end={page.end}
+      />
+    </div>
+  </section>
+</Layout>

@@ -1,5 +1,6 @@
 ---
 import LogoMark from "./LogoMark.astro";
+import SocialIcon from "./SocialIcon.astro";
 import { SITE } from "../lib/site";
 ---
 <footer class="footer">
@@ -21,8 +22,15 @@ import { SITE } from "../lib/site";
           <ul>
             {SITE.socials.map((social) => (
               <li>
-                <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`VerkleTree on ${social.name}`}>
-                  {social.name}
+                <a
+                  class="foot-social-link"
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`VerkleTree on ${social.name}`}
+                  title={`${SITE.name} on ${social.name}`}
+                >
+                  <SocialIcon name={social.name} />
                 </a>
               </li>
             ))}

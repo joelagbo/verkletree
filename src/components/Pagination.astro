@@ -1,0 +1,58 @@
+---
+import { blogPagePath } from "../lib/content";
+
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  totalPosts: number;
+  start: number;
+  end: number;
+}
+
+const { currentPage, totalPages, totalPosts, start, end } = Astro.props;
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+const hasPrev = currentPage > 1;
+const hasNext = currentPage < totalPages;
+---
+{totalPages > 1 && (
+  <nav class="pagination" aria-label="Blog pages">
+    <p class="pagination-count">
+      Showing {start}-{end} of {totalPosts} articles
+      <span class="pagination-sep" aria-hidden="true">&middot;</span>
+      Page {currentPage} of {totalPages}
+    </p>
+    <div class="pagination-controls">
+      {hasPrev ? (
+        <a class="pagination-btn" href={blogPagePath(currentPage - 1)} rel="prev" aria-label="Previous page">
+          <span aria-hidden="true">&#8592;</span> Previous
+        </a>
+      ) : (
+        <span class="pagination-btn is-disabled" aria-disabled="true">
+          <span aria-hidden="true">&#8592;</span> Previous
+        </span>
+      )}
+
+      <ol class="pagination-pages">
+        {pages.map((page) => (
+          <li>
+            {page === currentPage ? (
+              <span class="pagination-num is-current" aria-current="page" aria-label={`Page ${page}, current page`}>{page}</span>
+            ) : (
+              <a class="pagination-num" href={blogPagePath(page)} aria-label={`Page ${page}`}>{page}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      {hasNext ? (
+        <a class="pagination-btn" href={blogPagePath(currentPage + 1)} rel="next" aria-label="Next page">
+          Next <span aria-hidden="true">&#8594;</span>
+        </a>
+      ) : (
+        <span class="pagination-btn is-disabled" aria-disabled="true">
+          Next <span aria-hidden="true">&#8594;</span>
+        </span>
+      )}
+    </div>
+  </nav>
+)}
