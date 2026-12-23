@@ -3,7 +3,7 @@ export const SITE = {
   legalOwner: "Candescence Studios",
   domain: "verkletree.com",
   url: "https://verkletree.com",
-  tagline: "Crypto Marketing, Built on Proof",
+  tagline: "Provable Web3 Marketing",
   description:
     "VerkleTree turns complex Web3 products into clear narratives, technical content, and go-to-market campaigns. Built on proof.",
   email: "hello@verkletree.com",
