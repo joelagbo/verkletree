@@ -7,7 +7,8 @@ import { SITE, CATEGORIES, CLIENTS, STATS, TESTIMONIALS, getCategory } from "../
 import { posts, formatDate, postPath, getPostsByCategory } from "../lib/content";
 
 const featuredPost = posts[0];
-const sidePosts = posts.slice(1);
+// The homepage shows the lead article plus the three that follow it; the rest live on /blog/.
+const followingPosts = posts.slice(1, 4);
 const caseStudies = getPostsByCategory("proofs");
 ---
 <Layout
@@ -238,45 +239,42 @@ const caseStudies = getPostsByCategory("proofs");
       </div>
 
       {featuredPost && (
-        <div class="blog-grid">
-          <article class="feature">
-            <a href={postPath(featuredPost.slug)}>
-              <PostThumb post={featuredPost} />
-            </a>
-            <div class="body">
-              <span class="cat">{getCategory(featuredPost.category)?.name}</span>
-              <h3><a href={postPath(featuredPost.slug)}>{featuredPost.title}</a></h3>
-              <p>{featuredPost.excerpt}</p>
-              <div class="meta-line">
-                <span>{formatDate(featuredPost.date)}</span>
-                <span class="dot"></span>
-                <span>{featuredPost.readingTime} min read</span>
-              </div>
+        <article class="feature home-lead">
+          <a class="home-lead-media" href={postPath(featuredPost.slug)} aria-label={featuredPost.title}>
+            <PostThumb post={featuredPost} />
+          </a>
+          <div class="body">
+            <span class="cat">{getCategory(featuredPost.category)?.name}</span>
+            <h3><a href={postPath(featuredPost.slug)}>{featuredPost.title}</a></h3>
+            <p>{featuredPost.excerpt}</p>
+            <div class="meta-line">
+              <span>{formatDate(featuredPost.date)}</span>
+              <span class="dot"></span>
+              <span>{featuredPost.readingTime} min read</span>
             </div>
-          </article>
-
-          <div class="side-list">
-            {sidePosts.map((post) => (
-              <article class="mini">
-                <a class="thumb fit" href={postPath(post.slug)}>
-                  {post.clientLogo ? (
-                    <img src={post.clientLogo} alt={post.client || post.title} loading="lazy" />
-                  ) : (
-                    <PostThumb post={post} />
-                  )}
-                </a>
-                <div>
-                  <span class="cat">{getCategory(post.category)?.name}</span>
-                  <h3><a href={postPath(post.slug)}>{post.title}</a></h3>
-                  <div class="meta-line">
-                    <span>{formatDate(post.date)}</span>
-                    <span class="dot"></span>
-                    <span>{post.readingTime} min read</span>
-                  </div>
-                </div>
-              </article>
-            ))}
           </div>
+        </article>
+      )}
+
+      {followingPosts.length > 0 && (
+        <div class="home-follow">
+          {followingPosts.map((post) => (
+            <article class="home-card">
+              <a class="home-card-media" href={postPath(post.slug)} aria-label={post.title}>
+                <PostThumb post={post} />
+              </a>
+              <div class="body">
+                <span class="cat">{getCategory(post.category)?.name}</span>
+                <h3><a href={postPath(post.slug)}>{post.title}</a></h3>
+                <p>{post.excerpt}</p>
+                <div class="meta-line">
+                  <span>{formatDate(post.date)}</span>
+                  <span class="dot"></span>
+                  <span>{post.readingTime} min read</span>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       )}
 
