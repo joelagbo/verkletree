@@ -478,7 +478,7 @@ section[id]{scroll-margin-top:84px}
 .prose .table-wrap{margin:24px 0 28px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--stone);border-radius:14px;background:var(--card)}
 .prose table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
 .prose th,.prose td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--stone)}
-.prose thead th{background:var(--emerald);color:#fff;font-weight:600;font-size:13.5px;letter-spacing:.02em;white-space:nowrap}
+.prose thead th{background:var(--emerald);color:#fff;font-weight:600;font-size:13.5px;letter-spacing:.02em}
 .prose tbody tr:last-child td{border-bottom:none}
 .prose tbody tr:nth-child(even) td{background:var(--bg)}
 .prose td:first-child{font-weight:600;color:var(--charcoal)}
@@ -498,6 +498,18 @@ section[id]{scroll-margin-top:84px}
 .prose .callout{margin:32px 0 8px;padding:22px 24px;border-radius:14px;background:var(--emerald-tint);border:1px solid #CFE0D8;border-left:4px solid var(--emerald)}
 .prose .callout p{margin:0}
 .prose .disclaimer{font-size:14.5px;color:var(--muted)}
+
+/* --- Article content: code blocks, inline code, key takeaways --- */
+.prose code{font-family:var(--mono);font-size:.86em;padding:.1em .38em;border-radius:5px;background:var(--emerald-tint);color:var(--emerald-3);overflow-wrap:anywhere}
+.prose .code-block{margin:24px 0 28px;border:1px solid #1E3A32;border-radius:14px;overflow:hidden;background:#0F2420;max-width:100%}
+.prose .code-label{padding:8px 18px;border-bottom:1px solid #1E3A32;background:#143029;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#9FC9BA}
+.prose pre{margin:0;padding:16px 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;font-family:var(--mono);font-size:13.5px;line-height:1.65;color:#E6EEEA;tab-size:4}
+.prose pre code{display:block;padding:0;border-radius:0;background:none;color:inherit;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.prose .key-takeaways{margin:24px 0 28px;padding:20px 24px;background:var(--card);border:1px solid var(--stone);border-left:4px solid var(--emerald);border-radius:0 14px 14px 0}
+.prose .key-takeaways .kt-title{margin:0 0 10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald)}
+.prose .key-takeaways .kt-title strong{font-weight:600}
+.prose .key-takeaways ul{margin:0;padding-left:20px}
+.prose .key-takeaways li:last-child{margin-bottom:0}
 
 .leadpic.guidepic{padding:22px}
 .leadpic.guidepic .gp-inner{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#fff}
@@ -523,6 +535,10 @@ section[id]{scroll-margin-top:84px}
   .prose table.glossary td:first-child{white-space:normal}
   .prose ul.checklist{padding:16px}
   .prose .callout{padding:18px}
+  .prose .code-label{padding:7px 14px}
+  .prose pre{padding:14px;font-size:12.5px}
+  .prose pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .prose .key-takeaways{padding:16px 16px 16px 18px}
   .gp-title{font-size:18px}
 }
 
