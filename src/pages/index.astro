@@ -5,11 +5,14 @@ import CaseBanner from "../components/CaseBanner.astro";
 import PostThumb from "../components/PostThumb.astro";
 import { SITE, CATEGORIES, CLIENTS, STATS, TESTIMONIALS, getCategory } from "../lib/site";
 import { posts, formatDate, postPath, getPostsByCategory } from "../lib/content";
+import { getAllNews, newsPath, formatNewsDateTime } from "../lib/news";
 
 const featuredPost = posts[0];
 // The homepage shows the lead article plus the three that follow it; the rest live on /blog/.
 const followingPosts = posts.slice(1, 4);
 const caseStudies = getPostsByCategory("proofs");
+// The homepage shows up to three of the latest VerkleTree News briefs, when any exist.
+const latestNews = getAllNews().slice(0, 3);
 ---
 <Layout
   title={`${SITE.name} | ${SITE.tagline}`}
@@ -288,6 +291,40 @@ const caseStudies = getPostsByCategory("proofs");
       </div>
     </div>
   </section>
+
+  {latestNews.length > 0 && (
+    <section class="section home-news" id="news" aria-labelledby="home-news-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Latest tech news</span>
+            <h2 id="home-news-title">Crypto technology updates</h2>
+          </div>
+          <a class="tlink" href="/news/">View all news <span class="arr">&#8594;</span></a>
+        </div>
+        <div class="home-news-grid">
+          {latestNews.map((item) => (
+            <article class="news-card home-news-card">
+              <div class="news-card-top">
+                <span class="news-badge news-badge-project">{item.project}</span>
+                <span class="news-badge">{item.category}</span>
+              </div>
+              <h3 class="news-card-title"><a href={newsPath(item.slug)}>{item.title}</a></h3>
+              <p class="news-card-summary">{item.summary}</p>
+              <div class="news-card-meta">
+                <span>
+                  <time datetime={item.date}>{formatNewsDateTime(item.date)}</time>
+                  <span aria-hidden="true"> &middot; </span>
+                  {item.readTime}
+                </span>
+                <a class="tlink" href={newsPath(item.slug)}>Read brief <span class="arr">&#8594;</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section about" id="about">
     <div class="wrap">

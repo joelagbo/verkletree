@@ -1,0 +1,171 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { SITE, getCategory } from "../../lib/site";
+import { postPath } from "../../lib/content";
+import {
+  getAllNews,
+  getRelatedBlogPosts,
+  getMoreNews,
+  newsPath,
+  formatNewsDateTime,
+  type NewsItem,
+} from "../../lib/news";
+
+export function getStaticPaths() {
+  return getAllNews().map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: NewsItem };
+const url = `${SITE.url}${newsPath(item.slug)}`;
+const related = getRelatedBlogPosts(item);
+const more = getMoreNews(item.slug, 3);
+const modified = item.modified || item.date;
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "@id": `${url}#article`,
+    headline: item.title,
+    description: item.description,
+    datePublished: item.date,
+    dateModified: modified,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    articleSection: item.category,
+    keywords: item.tags.join(", "),
+    about: { "@type": "Thing", name: item.project },
+    author: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: SITE.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: { "@type": "ImageObject", url: `${SITE.url}/favicon.svg` },
+    },
+    isBasedOn: item.sources.map((source) => source.url),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "News", item: `${SITE.url}/news/` },
+      { "@type": "ListItem", position: 3, name: item.title, item: url },
+    ],
+  },
+];
+---
+<Layout
+  title={`${item.seoTitle || item.title} | ${SITE.name} News`}
+  description={item.description}
+  active="news"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="article-wrap news-article">
+    <div class="wrap">
+      <header class="article-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/news/">News</a>
+          <span>/</span>
+          <span>{item.category}</span>
+        </nav>
+
+        <div class="news-card-top">
+          <span class="news-badge news-badge-project">{item.project}</span>
+          <span class="news-badge">{item.category}</span>
+        </div>
+        <h1>{item.title}</h1>
+
+        <div class="article-meta">
+          <span>By {SITE.name} News</span>
+          <span class="dot"></span>
+          <span>Published <time datetime={item.date}>{formatNewsDateTime(item.date)}</time></span>
+          {item.modified && item.modified !== item.date && (
+            <>
+              <span class="dot"></span>
+              <span>Updated <time datetime={item.modified}>{formatNewsDateTime(item.modified)}</time></span>
+            </>
+          )}
+          <span class="dot"></span>
+          <span>{item.readTime}</span>
+        </div>
+      </header>
+
+      <aside class="news-takeaway" aria-label="Key takeaway">
+        <span class="news-takeaway-label">Key Takeaway</span>
+        <p>{item.summary}</p>
+      </aside>
+
+      <div class="prose" set:html={item.content} />
+
+      <section class="news-sources" aria-labelledby="news-sources-title">
+        <h2 id="news-sources-title">Primary Sources</h2>
+        <ul>
+          {item.sources.map((source) => (
+            <li>
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.label} <span aria-hidden="true">&#8599;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {related.length > 0 && (
+        <section class="related-wrap news-deeper" aria-labelledby="news-deeper-title">
+          <h2 id="news-deeper-title">Go Deeper on {SITE.name}</h2>
+          <div class="related-grid">
+            {related.map((post) => (
+              <a class="related-card" href={postPath(post.slug)}>
+                <span class="cat">{getCategory(post.category)?.name || "Blog"}</span>
+                <h3>{post.shortTitle || post.title}</h3>
+                <p>{post.cardSummary || post.excerpt}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {item.tags.length > 0 && (
+        <div class="news-tags" aria-label="Tags">
+          {item.tags.map((tag) => <span class="news-tag">{tag}</span>)}
+        </div>
+      )}
+
+      <p class="news-disclaimer">
+        {SITE.name} News reports technological updates related to crypto, based on the primary sources linked above. It is for information only and is not financial, investment, or operational advice. Node operators should follow the official release notes of their client before upgrading.
+      </p>
+
+      {more.length > 0 && (
+        <section class="related-wrap" aria-labelledby="news-more-title">
+          <h2 id="news-more-title">More from {SITE.name} News</h2>
+          <div class="related-grid">
+            {more.map((other) => (
+              <a class="related-card" href={newsPath(other.slug)}>
+                <span class="cat">{other.category}</span>
+                <h3>{other.title}</h3>
+                <p>{other.summary}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="news-back">
+        <a class="tlink" href="/news/"><span aria-hidden="true">&#8592;</span> All {SITE.name} News</a>
+        <a class="tlink" href="/news/rss.xml">News RSS feed <span class="arr">&#8599;</span></a>
+      </div>
+    </div>
+  </article>
+</Layout>
