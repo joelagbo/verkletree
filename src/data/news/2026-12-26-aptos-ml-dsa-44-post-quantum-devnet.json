@@ -1,0 +1,56 @@
+{
+  "slug": "aptos-ml-dsa-44-post-quantum-devnet",
+  "title": "Aptos Activates ML-DSA-44 Post-Quantum Signatures on Devnet via Portable mldsa-native",
+  "seoTitle": "Aptos Deploys ML-DSA-44 Post-Quantum Signatures on Devnet",
+  "description": "Aptos deployed NIST FIPS 204 ML-DSA-44 lattice signatures on devnet via mldsa-native, adding SingleKey, MultiKey, Move verification, and CLI rotation.",
+  "date": "2026-12-26T18:10:00+01:00",
+  "category": "ZK & Cryptography",
+  "project": "Aptos",
+  "tags": [
+    "Aptos",
+    "ML-DSA-44",
+    "FIPS 204",
+    "Post-Quantum",
+    "SLH-DSA",
+    "AIP-137",
+    "Move",
+    "Cryptography"
+  ],
+  "summary": "Aptos activated NIST FIPS 204 ML-DSA-44 lattice-based post-quantum signatures on devnet on 26 December 2026, complementing hash-based SLH-DSA already live on mainnet via AIP-137. Built on portable C code from mldsa-native v2.1.0, the rollout spans SingleKey and MultiKey authenticators, Move smart contract verification, and Aptos CLI key rotation.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Aptos devnet announcement on X",
+      "url": "https://x.com/Aptos/status/2136869745756688745"
+    },
+    {
+      "label": "aptos-core PR #21234: Add ML-DSA-44 to aptos-crypto via mldsa-native",
+      "url": "https://github.com/aptos-labs/aptos-core/pull/21234"
+    },
+    {
+      "label": "aptos-labs/aptos-mldsa-native wrapper repository",
+      "url": "https://github.com/aptos-labs/aptos-mldsa-native"
+    },
+    {
+      "label": "aptos-core PR #21235: SingleKey and MultiKey authenticators",
+      "url": "https://github.com/aptos-labs/aptos-core/pull/21235"
+    },
+    {
+      "label": "aptos-core PR #21282: Move ml_dsa_44::signature_verify",
+      "url": "https://github.com/aptos-labs/aptos-core/pull/21282"
+    },
+    {
+      "label": "aptos-core PR #21279: CLI signing and key rotation",
+      "url": "https://github.com/aptos-labs/aptos-core/pull/21279"
+    },
+    {
+      "label": "NIST FIPS 204: Module-Lattice-Based Digital Signature Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "crypto-wallet-security-guide"
+  ],
+  "content": "<p>Aptos has <a href=\"https://x.com/Aptos/status/2136869745756688745\" target=\"_blank\" rel=\"noopener noreferrer\">activated ML-DSA-44 on devnet</a>, introducing lattice-based post-quantum transaction signatures standardized under <a href=\"https://csrc.nist.gov/pubs/fips/204/final\" target=\"_blank\" rel=\"noopener noreferrer\">NIST FIPS 204</a>. The deployment complements SLH-DSA-SHA2-128s, the stateless hash-based signature scheme already live on Aptos mainnet under AIP-137. Supporting both schemes gives accounts a choice between distinct post-quantum cryptographic assumptions as Layer 1 networks prepare for <a href=\"/blog/crypto-vs-quantum-computing/\">long-term quantum threats to elliptic-curve cryptography</a>.</p>\n\n<h2>Portable C Verification via mldsa-native</h2>\n\n<p>The cryptographic foundation landed in <a href=\"https://github.com/aptos-labs/aptos-core/pull/21234\" target=\"_blank\" rel=\"noopener noreferrer\">aptos-core PR #21234</a>, which introduces <code>aptos_crypto::ml_dsa_44</code> types backed by <a href=\"https://github.com/pq-code-package/mldsa-native\" target=\"_blank\" rel=\"noopener noreferrer\">mldsa-native</a> v2.1.0, the same ML-DSA backend used inside AWS-LC. Rather than mixing C source directly into the core node repository, Aptos Labs vendors an unmodified, SHA-256-verified copy inside a separate <a href=\"https://github.com/aptos-labs/aptos-mldsa-native\" target=\"_blank\" rel=\"noopener noreferrer\">aptos-mldsa-native</a> Rust wrapper repository pinned by commit hash. The backend compiles strictly as portable C with no hand-written assembly, no runtime CPU-feature dispatch, and zero heap allocations, ensuring every validator executes identical verification logic on the stack. Upstream CBMC proofs verify memory and type safety across the C implementation, while Rust supplies all signing randomness explicitly so test suites reproduce NIST and Wycheproof signatures byte for byte.</p>\n\n<h2>Authenticators, Gas Pricing, and Developer Tooling</h2>\n\n<p>Following the core cryptography crate, Aptos Labs integrated ML-DSA-44 across transaction execution, Move contracts, and CLI tooling before cherry-picking the stack into the <code>aptos-release-v1.50</code> release branch:</p>\n\n<ul>\n  <li><strong>SingleKey and MultiKey accounts:</strong> <a href=\"https://github.com/aptos-labs/aptos-core/pull/21235\" target=\"_blank\" rel=\"noopener noreferrer\">PR #21235</a> wires ML-DSA-44 into transaction authenticators, REST API types, and indexer protobuf schemas behind a feature flag. Benchmarks on validator-class GCP <code>t2d-standard-60</code> nodes (AMD EPYC 7B13) measured one ML-DSA-44 verification at 47 microseconds plus 2.2 nanoseconds per message byte, outperforming Ed25519 at 62 microseconds plus 1.8 nanoseconds per byte. As a result, ML-DSA-44 transactions pay ordinary intrinsic gas plus standard per-byte fees for the larger public key and 2,420-byte signature, without an extra ML-DSA surcharge.</li>\n  <li><strong>On-chain Move verification:</strong> <a href=\"https://github.com/aptos-labs/aptos-core/pull/21282\" target=\"_blank\" rel=\"noopener noreferrer\">PR #21282</a> adds <code>aptos_std::ml_dsa_44::signature_verify</code>, letting Move contracts verify pure 2,420-byte ML-DSA-44 signatures over arbitrary off-chain bytes through the same native verifier used by the VM. Its helper <code>new_signature_from_bytes</code> enforces the 2,420-byte length, while the native verifier returns false rather than aborting on malformed inputs.</li>\n  <li><strong>CLI key generation and rotation:</strong> <a href=\"https://github.com/aptos-labs/aptos-core/pull/21279\" target=\"_blank\" rel=\"noopener noreferrer\">PR #21279</a> adds <code>--key-type ml-dsa-44</code> and <code>slh-dsa-sha2-128s</code> to the Aptos CLI with AIP-80 hex key prefixes (<code>ml-dsa-44-priv-0x</code>), letting developers test signing and <a href=\"/blog/crypto-wallet-security-guide/\">account key rotation and wallet security workflows</a> directly on devnet while preserving backward compatibility for existing Ed25519 profiles.</li>\n</ul>\n\n<p>By pairing lattice-based ML-DSA-44 with hash-based SLH-DSA, Aptos gives wallets, custodians, and Move developers a concrete environment to benchmark faster lattice signatures and transaction sizes on devnet ahead of any future mainnet governance activation.</p>"
+}
