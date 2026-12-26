@@ -1,0 +1,56 @@
+{
+  "slug": "teku-v26-12-1-eip-8560-gloas-mainnet",
+  "title": "Teku v26.12.1 Ships Mandatory EIP-8560 Upgrade, Mainnet Gloas Schedule, and ePBS Builder Tuning",
+  "seoTitle": "Teku v26.12.1: Mandatory EIP-8560 Update and Gloas Mainnet",
+  "description": "Consensys released Teku v26.12.1, a mandatory Ethereum mainnet upgrade for EIP-8560 on Jan 7 and Gloas on Jan 26 with ePBS builder and RocksDB fixes.",
+  "date": "2026-12-26T10:05:00+01:00",
+  "category": "Clients & Infra",
+  "project": "Teku",
+  "tags": [
+    "Ethereum",
+    "Teku",
+    "Consensys",
+    "EIP-8560",
+    "Gloas",
+    "Glamsterdam",
+    "ePBS",
+    "Consensus clients"
+  ],
+  "summary": "Consensys released Teku v26.12.1 on 26 December 2026 as a mandatory Ethereum mainnet upgrade ahead of EIP-8560 on 7 January 2027. The release schedules the Gloas mainnet hard fork for 26 January 2027 with a 200M gas limit, adds pre-slot builder connection warm-ups, fixes RocksDB blob compaction, and tightens slashing-protection imports.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Teku v26.12.1 release notes (GitHub)",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1"
+    },
+    {
+      "label": "EIP-8560: Temporarily Disable Attester Slashings",
+      "url": "https://eips.ethereum.org/EIPS/eip-8560"
+    },
+    {
+      "label": "Teku EIP-8560 implementation PR #12044 (GitHub)",
+      "url": "https://github.com/Consensys-Incorporated/teku/pull/12044"
+    },
+    {
+      "label": "Teku mainnet Gloas schedule issue #11991 (GitHub)",
+      "url": "https://github.com/Consensys-Incorporated/teku/issues/11991"
+    },
+    {
+      "label": "Teku Gloas builder warm-up issue #12050 (GitHub)",
+      "url": "https://github.com/Consensys-Incorporated/teku/issues/12050"
+    },
+    {
+      "label": "Teku RocksDB blob GC fix PR #12023 (GitHub)",
+      "url": "https://github.com/Consensys-Incorporated/teku/pull/12023"
+    },
+    {
+      "label": "Teku slashing-protection network check PR #11930 (GitHub)",
+      "url": "https://github.com/Consensys-Incorporated/teku/pull/11930"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree"
+  ],
+  "content": "<p>Consensys published <a href=\"https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1\" target=\"_blank\" rel=\"noopener noreferrer\">Teku v26.12.1</a> on 26 December 2026 as a mandatory update for all Ethereum mainnet, Hoodi, and Sepolia operators. Nodes must upgrade before <a href=\"https://eips.ethereum.org/EIPS/eip-8560\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8560</a> temporarily disables attester slashings at mainnet epoch 501248 on 7 January 2027 at 06:27:35 UTC, with Hoodi activating at epoch 148672 and Sepolia at epoch 373880 the same morning.</p>\n\n<h2>EIP-8560 enforcement and validator safeguards</h2>\n<p>Implemented in <a href=\"https://github.com/Consensys-Incorporated/teku/pull/12044\" target=\"_blank\" rel=\"noopener noreferrer\">PR #12044</a> and aligned with consensus-specs v1.7.3, Teku v26.12.1 rejects any beacon block carrying an attester slashing once the activation epoch is reached, ignores attester slashings over gossip and the REST API, and omits them from proposed blocks. Proposer slashings remain active. While EIP-8560 is in effect, Teku's <code>--shut-down-when-validator-slashed-enabled</code> safeguard no longer halts the node for conflicting attestations, though it still triggers on conflicting block proposals. For context on the aggregate-signature threat motivating the soft fork, see our guide on <a href=\"/blog/crypto-vs-quantum-computing/\">crypto and quantum computing</a>.</p>\n\n<h2>Mainnet Gloas schedule and ePBS builder tuning</h2>\n<p>The release schedules the Gloas consensus hard fork, the consensus-layer counterpart to Glamsterdam, for mainnet epoch 505600 on 26 January 2027 at 14:40:23 UTC, raising the default gas limit to 200 million (<a href=\"https://github.com/Consensys-Incorporated/teku/issues/11991\" target=\"_blank\" rel=\"noopener noreferrer\">issue #11991</a>). Teku joins <a href=\"/news/lighthouse-v9-0-0-eip-8560-gloas-mainnet/\">Lighthouse v9.0.0 and Lodestar v2.1.0</a> in locking in the same January upgrade timeline.</p>\n<p>Alongside the fork schedule, Teku adds several enshrined proposer-builder separation (ePBS) optimizations for block production under Gloas:</p>\n<ul>\n<li><strong>Builder connection warm-ups:</strong> Roughly two seconds before a proposal slot, Teku sends <code>GET /eth/v1/builder/status</code> to each configured builder to pre-establish reusable HTTP connections and cut bid latency (<a href=\"https://github.com/Consensys-Incorporated/teku/issues/12050\" target=\"_blank\" rel=\"noopener noreferrer\">issue #12050</a>).</li>\n<li><strong>Tighter bid and payload timing:</strong> Builder bid requests now time out after 500 ms instead of 1 second, and missing execution payloads are requested immediately when due with a 1-second peer retry interval instead of 5 seconds.</li>\n<li><strong>Fork recovery and scaling:</strong> Epoch transitions and the Gloas state upgrade run faster on large validator registries, and databases previously stuck on <code>Missing GLOAS parent variants</code> after an invalid payload now start without a resync.</li>\n</ul>\n\n<h2>Storage efficiency and breaking changes</h2>\n<p>For nodes using RocksDB blob storage in <code>ARCHIVE</code> or <code>PRUNE</code> mode, <a href=\"https://github.com/Consensys-Incorporated/teku/pull/12023\" target=\"_blank\" rel=\"noopener noreferrer\">PR #12023</a> disables blob garbage collection on finalized blocks, ending compactions that rewrote live blocks without reclaiming disk space. Teku also bounds memory for blocks awaiting data column sampling.</p>\n<p>Operators should note two breaking changes. First, <a href=\"https://github.com/Consensys-Incorporated/teku/pull/11930\" target=\"_blank\" rel=\"noopener noreferrer\">PR #11930</a> makes <code>teku slashing-protection import</code> reject interchange files from another network and requires placing <code>--network</code> after <code>import</code>. Second, two gossipsub Prometheus metrics drop the extra <code>_gossip</code> prefix and move into the default <code>libp2p</code> category. For broader Ethereum protocol context, read <a href=\"/blog/what-is-a-verkle-tree/\">What Is a Verkle Tree?</a></p>"
+}
