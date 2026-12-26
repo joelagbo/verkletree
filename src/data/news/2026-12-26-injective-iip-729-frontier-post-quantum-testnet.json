@@ -1,0 +1,40 @@
+{
+  "slug": "injective-iip-729-frontier-post-quantum-testnet",
+  "title": "Injective IIP-729 Nears Passage to Launch Frontier Post-Quantum Testnet with ML-DSA-65",
+  "seoTitle": "Injective IIP-729: Frontier Post-Quantum Testnet with ML-DSA-65",
+  "description": "Injective governance proposal IIP-729 holds 99.3% approval ahead of its Dec 27 close to launch Frontier, a public post-quantum testnet using ML-DSA-65.",
+  "date": "2026-12-26T14:20:00+01:00",
+  "category": "ZK & Cryptography",
+  "project": "Injective",
+  "tags": [
+    "Injective",
+    "IIP-729",
+    "Post-Quantum",
+    "ML-DSA-65",
+    "NIST FIPS 204",
+    "Testnet",
+    "Consensus",
+    "RWA"
+  ],
+  "summary": "Injective governance proposal IIP-729 entered its final 24 hours on 26 December 2026 with more than 99.3% yes votes among non-abstaining INJ stakers. The proposal authorizes the public launch of Frontier, a post-quantum testnet integrating NIST-standardized ML-DSA-65 lattice signatures across accounts, native orderbook trading, tokenized RWA workflows, and validator consensus.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Injective Governance Proposal IIP-729",
+      "url": "https://one.injective.com/governance/729"
+    },
+    {
+      "label": "Injective On-Chain Governance API (Proposal 729)",
+      "url": "https://sentry.lcd.injective.network/cosmos/gov/v1/proposals/729"
+    },
+    {
+      "label": "NIST FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "amm-vs-order-book-dex-vs-cex"
+  ],
+  "content": "<p>Injective governance proposal <a href=\"https://one.injective.com/governance/729\" target=\"_blank\" rel=\"noopener noreferrer\">IIP-729</a> entered its final 24 hours of voting on 26 December 2026 with overwhelming staker backing to launch Frontier, the network's first public post-quantum testnet. According to the live <a href=\"https://sentry.lcd.injective.network/cosmos/gov/v1/proposals/729\" target=\"_blank\" rel=\"noopener noreferrer\">on-chain governance record</a>, voting opened on 23 December 2026 at 15:32 UTC and closes on 27 December 2026 at 15:32 UTC. Current tallies show roughly 12.29 million INJ voting yes against 81,266 INJ voting no, under 1 INJ voting no with veto, and 8.48 million INJ abstaining to contribute toward quorum, putting approval above 99.3% of non-abstaining stake.</p>\n\n<h2>ML-DSA-65 integration across the protocol stack</h2>\n<p>Frontier embeds ML-DSA-65, a module-lattice digital signature scheme standardized by the US National Institute of Standards and Technology under <a href=\"https://csrc.nist.gov/pubs/fips/204/final\" target=\"_blank\" rel=\"noopener noreferrer\">NIST FIPS 204</a>, directly into a live Injective testing environment rather than confining quantum resistance to an isolated wallet wrapper. Because elliptic-curve cryptography faces long-term exposure to Shor's algorithm on sufficiently powerful quantum computers, the proposal specifically targets institutional instruments such as tokenized real-world assets whose financial obligations and settlement lifespans can stretch across decades. For deeper background on how lattice schemes compare with classical public-key signatures, read our guide on <a href=\"/blog/crypto-vs-quantum-computing/\">crypto and quantum computing</a>.</p>\n<p>The initial Frontier deployment specifies four protocol capabilities for developers, validators, and institutional testers:</p>\n<ul>\n<li><strong>Native post-quantum transactions:</strong> Generating post-quantum accounts, transferring native assets, and authorizing on-chain state transitions using ML-DSA-65 signatures.</li>\n<li><strong>On-chain orderbook trading:</strong> Creating and cancelling limit orders through Injective's native exchange module with post-quantum transaction authentication. See our breakdown of <a href=\"/blog/amm-vs-order-book-dex-vs-cex/\">AMM versus order book architectures</a> for context on how native orderbook chains process exchange state.</li>\n<li><strong>Tokenized real-world assets:</strong> Supporting tokenized asset issuance and settlement workflows authenticated through quantum-resistant cryptography.</li>\n<li><strong>Validator consensus testing:</strong> Evaluating post-quantum validator signatures and block production behavior under realistic network conditions.</li>\n</ul>\n\n<h2>Cryptographic agility and mainnet migration path</h2>\n<p>Because ML-DSA-65 public keys and signatures are significantly larger than traditional secp256k1 signatures, Frontier is structured as an iterative benchmarking environment to measure block propagation, bandwidth, and verification overhead before any mainnet activation. Beyond the initial testnet rollout, IIP-729 outlines a cryptographically agile architecture designed to support account key migration without changing existing on-chain addresses, coordinated validator key rotation, and future integration of additional cryptographic primitives as post-quantum standards evolve.</p>\n<p>Injective contributors also plan to address compatibility across Injective's native and EVM execution environments alongside cross-chain interoperability and confidential finance infrastructure. The move joins a broader late-2026 push toward quantum-resistant blockchains, alongside initiatives such as <a href=\"/news/kaspa-testnet-14-post-quantum-opcodes-quhash/\">Kaspa's Testnet 14 post-quantum opcodes</a>. Once IIP-729 concludes on 27 December, contributors will advance toward opening Frontier to public testing and publishing a detailed technical migration roadmap toward a post-quantum mainnet.</p>"
+}
