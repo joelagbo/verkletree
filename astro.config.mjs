@@ -1,5 +1,5 @@
 // @ts-check
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
@@ -7,6 +7,23 @@ const posts = JSON.parse(readFileSync(new URL("./src/data/posts.json", import.me
 const lastmods = new Map(
   posts.map((post) => [`https://verkletree.com/blog/${post.slug}/`, post.modified || post.date]),
 );
+
+// News briefs live one per file in src/data/news/ (files starting with "_" are ignored).
+const newsDir = new URL("./src/data/news/", import.meta.url);
+let newsItems = [];
+try {
+  newsItems = readdirSync(newsDir)
+    .filter((file) => file.endsWith(".json") && !file.startsWith("_"))
+    .map((file) => JSON.parse(readFileSync(new URL(file, newsDir), "utf8")));
+} catch {
+  newsItems = [];
+}
+for (const item of newsItems) {
+  lastmods.set("https://verkletree.com/news/" + item.slug + "/", item.modified || item.date);
+}
+const latestNewsDate = newsItems
+  .map((item) => item.modified || item.date)
+  .sort((a, b) => new Date(b).getTime() - new Date(a).getTime())[0];
 
 export default defineConfig({
   site: "https://verkletree.com",
@@ -19,7 +36,7 @@ export default defineConfig({
       },
       serialize(item) {
         const pathname = new URL(item.url).pathname;
-        const lastmod = lastmods.get(item.url);
+        const lastmod = pathname === "/news/" ? latestNewsDate : lastmods.get(item.url);
         let changefreq = "weekly";
         let priority = 0.7;
         if (pathname === "/") {
@@ -28,6 +45,12 @@ export default defineConfig({
         } else if (pathname === "/blog/") {
           changefreq = "daily";
           priority = 0.9;
+        } else if (pathname === "/news/") {
+          changefreq = "hourly";
+          priority = 0.9;
+        } else if (pathname.startsWith("/news/") && lastmods.has(item.url)) {
+          changefreq = "daily";
+          priority = 0.8;
         } else if (lastmods.has(item.url)) {
           changefreq = "monthly";
           priority = 0.85;

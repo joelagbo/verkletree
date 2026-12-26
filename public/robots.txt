@@ -4,3 +4,4 @@ Disallow: /admin/
 Disallow: /cms/
 
 Sitemap: https://verkletree.com/sitemap-index.xml
+Sitemap: https://verkletree.com/news-sitemap.xml

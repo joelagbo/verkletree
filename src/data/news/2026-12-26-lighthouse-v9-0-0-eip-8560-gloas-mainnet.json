@@ -1,0 +1,52 @@
+{
+  "slug": "lighthouse-v9-0-0-eip-8560-gloas-mainnet",
+  "title": "Lighthouse v9.0.0 Makes Upgrade Mandatory Before EIP-8560 Disables Attester Slashings on January 7",
+  "seoTitle": "Lighthouse v9.0.0: Mandatory Upgrade Before EIP-8560 and Gloas",
+  "description": "Lighthouse v9.0.0 is a mandatory upgrade before EIP-8560 disables attester slashings on January 7, 2027 and Gloas brings ePBS to mainnet on January 26.",
+  "date": "2026-12-26T09:00:00+01:00",
+  "category": "Clients & Infra",
+  "project": "Lighthouse",
+  "tags": [
+    "Ethereum",
+    "Lighthouse",
+    "Lodestar",
+    "EIP-8560",
+    "Gloas",
+    "Glamsterdam",
+    "ePBS",
+    "Consensus clients"
+  ],
+  "summary": "Sigma Prime released Lighthouse v9.0.0 on 25 December 2026 as a mandatory upgrade for mainnet, Hoodi, and Sepolia. Operators must update before EIP-8560 disables attester slashings on 7 January 2027, and the release also schedules the Gloas hard fork, which brings enshrined proposer-builder separation, for 26 January 2027.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Lighthouse v9.0.0 release notes (GitHub)",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0"
+    },
+    {
+      "label": "EIP-8560: Temporarily Disable Attester Slashings",
+      "url": "https://eips.ethereum.org/EIPS/eip-8560"
+    },
+    {
+      "label": "Lodestar v2.1.0 release notes (GitHub)",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0"
+    },
+    {
+      "label": "Lodestar v2.1.1 hotfix release notes (GitHub)",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.1"
+    },
+    {
+      "label": "Ethereum consensus-specs v1.7.3 release notes (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/releases/tag/v1.7.3"
+    },
+    {
+      "label": "Lighthouse builder configuration guide (Gloas)",
+      "url": "https://lighthouse-book.sigmaprime.io/gloas_builder_config.html"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree"
+  ],
+  "content": "<p>Sigma Prime released <a href=\"https://github.com/sigp/lighthouse/releases/tag/v9.0.0\" target=\"_blank\" rel=\"noopener noreferrer\">Lighthouse v9.0.0</a> on 25 December 2026. It is a mandatory upgrade for every Lighthouse user on Ethereum mainnet, Hoodi, and Sepolia. Operators have until 7 January 2027 at 06:27:35 UTC to update both the beacon node and the validator client.</p>\n\n<h2>Why attester slashings are being switched off</h2>\n<p>The January 7 deadline comes from <a href=\"https://eips.ethereum.org/EIPS/eip-8560\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8560</a>, which temporarily disables attester slashings. From mainnet epoch 501248, a beacon block that contains an attester slashing is invalid, and nodes ignore attester slashings received outside a block. Proposer slashings are not affected. The change is a soft fork, so the state transition and data structures stay the same, and it lasts until the Izar upgrade, when validators stop signing with BLS signatures.</p>\n<p>The motivation is a weakness in BLS aggregate signatures. Since EIP-7549, one indexed attestation can list up to 131,072 validators, and the work needed to forge an attester slashing does not grow with the number of validators it slashes. If cryptanalysis or a quantum computer made it practical to recover the private key behind an aggregate public key, a single recovered key could slash a large share of the validator set. Slashing more than one third of the stake halts finality. For background on the threat, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto and quantum computing</a>.</p>\n<p>A validator client connected to a beacon node that has not upgraded could still propose a block containing an attester slashing. Upgraded nodes would reject that block, and the validator would miss the proposal.</p>\n\n<h2>Gloas lands on mainnet on January 26</h2>\n<p>The same release schedules the Gloas hard fork on mainnet for 26 January 2027 at 14:40:23 UTC, at epoch 505600. Gloas is the consensus-layer half of Glamsterdam and has already activated on Sepolia and Hoodi.</p>\n<p>Gloas introduces enshrined proposer-builder separation (ePBS). Builders submit bids to proposers through the protocol, and payment for each bid is settled on chain. From Gloas, <code>mev-boost</code> and the <code>--builder</code> flag no longer have any effect. Mainnet validators that use external builders must configure them before the fork, either in <code>builder_definitions.yml</code> or with the new flags <code>--builder-urls</code>, <code>--builder-min-bid</code>, and <code>--builder-max-execution-payment</code>. See the <a href=\"https://lighthouse-book.sigmaprime.io/gloas_builder_config.html\" target=\"_blank\" rel=\"noopener noreferrer\">builder configuration guide</a>.</p>\n<p>Gloas also raises the default mainnet gas limit to 200,000,000. A custom <code>--gas-limit</code> value overrides that default, so Lighthouse advises removing custom values to adopt it.</p>\n\n<h2>Other upgrade notes</h2>\n<ul>\n<li>Validators that use Web3Signer must run Web3Signer 26.9.0 or later before the fork.</li>\n<li>Building from source now requires Rust 1.95.0 or later, up from 1.91.0.</li>\n<li>The MDBX slasher backend is removed, and the database schema stays at version 32.</li>\n</ul>\n\n<h2>Lodestar ships the same schedule</h2>\n<p>ChainSafe released <a href=\"https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0\" target=\"_blank\" rel=\"noopener noreferrer\">Lodestar v2.1.0</a> on 25 December 2026 as a mandatory upgrade with the same January 7 and January 26 dates, followed by a <a href=\"https://github.com/ChainSafe/lodestar/releases/tag/v2.1.1\" target=\"_blank\" rel=\"noopener noreferrer\">v2.1.1 hotfix</a>. The underlying rules appear in <a href=\"https://github.com/ethereum/consensus-specs/releases/tag/v1.7.3\" target=\"_blank\" rel=\"noopener noreferrer\">consensus-specs v1.7.3</a>, which makes the EIP-8560 activation epoch configurable.</p>\n<p>Mainnet operators also need an execution client that supports Glamsterdam before Gloas activates. For more on Ethereum's protocol roadmap, read <a href=\"/blog/what-is-a-verkle-tree/\">What Is a Verkle Tree?</a></p>"
+}
