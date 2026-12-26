@@ -1,0 +1,44 @@
+{
+  "slug": "qtum-mainnet-pqsb-post-quantum-segwit-test",
+  "title": "Qtum Completes Mainnet Test of Espresso Systems' SegWit PQSB Post-Quantum Script",
+  "seoTitle": "Qtum Mainnet Test: SegWit PQSB Post-Quantum Script",
+  "description": "Qtum tested Espresso Systems' SegWit PQSB hybrid post-quantum script on mainnet without a soft fork, confirming a 2,686-byte P2WSH spend via standard relay.",
+  "date": "2026-12-26T14:40:00+01:00",
+  "category": "ZK & Cryptography",
+  "project": "Qtum",
+  "tags": [
+    "Qtum",
+    "Post-Quantum",
+    "PQSB",
+    "Espresso Systems",
+    "SegWit",
+    "P2WSH",
+    "UTXO",
+    "Cryptography"
+  ],
+  "summary": "Qtum confirmed on 26 December 2026 that it locked and spent 0.01 QTUM on mainnet using Espresso Systems' SegWit Practical Quantum Safe Bitcoin (PQSB) construction. The 2,686-byte P2WSH hybrid ECDSA and hash-based script relayed through ordinary nodes without a soft fork, new opcode, or miner coordination.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Qtum Blog: Qtum Passes the Practical Quantum Safe Bitcoin Test on Mainnet",
+      "url": "https://qtum.org/blog/qtum-passes-the-practical-quantum-safe-bitcoin-test-on-mainnet"
+    },
+    {
+      "label": "EspressoSystems/PQSB Repository (GitHub)",
+      "url": "https://github.com/EspressoSystems/PQSB"
+    },
+    {
+      "label": "Practical Quantum Safe Bitcoin (PQSB) Paper",
+      "url": "https://raw.githubusercontent.com/EspressoSystems/PQSB/main/Paper/introspection-pqsb.pdf"
+    },
+    {
+      "label": "BIP143: Transaction Signature Verification for Version 0 Witness Program",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "crypto-wallet-security-guide"
+  ],
+  "content": "<p>Qtum published an engineering write-up on 26 December 2026 confirming that its team locked and spent 0.01 QTUM on mainnet using Espresso Systems' <a href=\"https://github.com/EspressoSystems/PQSB\" target=\"_blank\" rel=\"noopener noreferrer\">Practical Quantum Safe Bitcoin (PQSB)</a> construction without a soft fork, new opcode, or miner coordination. Executed on 23 December 2026, the proof of concept demonstrates that a hybrid ECDSA and hash-based spending condition fits within Qtum's existing SegWit consensus and mempool relay rules.</p>\n\n<h2>On-chain test and SegWit script mechanics</h2>\n<p>In a standard single-signature UTXO spend, broadcasting a transaction reveals the public key behind the ECDSA signature, creating a window where a sufficiently large quantum computer running Shor's algorithm could recover the private key before confirmation. For broader context on signature exposure and migration timelines across blockchains, see our guide on <a href=\"/blog/crypto-vs-quantum-computing/\">crypto and quantum computing</a>.</p>\n<p>Qtum's test wrapped Espresso Systems' SegWit PQSB design in a standard Pay-to-Witness-Script-Hash (P2WSH) output, as detailed in the <a href=\"https://qtum.org/blog/qtum-passes-the-practical-quantum-safe-bitcoin-test-on-mainnet\" target=\"_blank\" rel=\"noopener noreferrer\">Qtum mainnet test report</a> and the <a href=\"https://raw.githubusercontent.com/EspressoSystems/PQSB/main/Paper/introspection-pqsb.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">PQSB paper</a>:</p>\n<ul>\n<li><strong>Confirmed mainnet receipts:</strong> The funding transaction sent 0.01 QTUM to the PQSB address in block 6,414,671 with a 0.00188 QTUM fee, and the spending transaction returned 0.004 QTUM in block 6,414,684 with a 0.006 QTUM fee, for 0.00788 QTUM in total fees.</li>\n<li><strong>Hybrid lock structure:</strong> The script requires both a conventional ECDSA signature and a hash-based one-time signature bound to the transaction's <a href=\"https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki\" target=\"_blank\" rel=\"noopener noreferrer\">BIP143</a> digest, which commits to destination and amount.</li>\n<li><strong>80-bit parameter set:</strong> Rebuilt from Espresso's ten parameter sets, the 80-bit classical forgery target script embeds 113 hash commitments, opens 8 of them during spending, and uses three groups of SHA-256 tags to constrain opening order, matching the on-chain script byte-for-byte.</li>\n</ul>\n\n<h2>Standard relay compatibility and current limits</h2>\n<p>Because the witness script measures 2,686 bytes, below Qtum Core's 3,600-byte standardness limit, ordinary nodes relayed the spending transaction through the standard mempool path. Earlier post-quantum Bitcoin experiments such as QSB and PQB relied on nonstandard transactions requiring direct miner submission. Wallet-side nonce grinding over locktime or sequence took 1 to 2 seconds in Espresso's local regtest benchmarks on an M3 MacBook Pro, adding no verification burden to miners.</p>\n<p>Qtum kept Espresso's witness script and signing algorithm unchanged, adapting only address encoding, fee settings, and broadcast logic. While networks like <a href=\"/news/kaspa-testnet-14-post-quantum-opcodes-quhash/\">Kaspa Testnet 14</a> are testing protocol-level post-quantum opcodes, Qtum's experiment shows UTXO chains with SegWit can prototype opt-in hash-based locks at the wallet layer today. Qtum emphasized that the code is unaudited, one-time locks cannot be reused, the 80-bit target measures classical forgery resistance, and production wallet support does not yet exist. For practical key-handling fundamentals, see our <a href=\"/blog/crypto-wallet-security-guide/\">crypto wallet security guide</a>.</p>"
+}
