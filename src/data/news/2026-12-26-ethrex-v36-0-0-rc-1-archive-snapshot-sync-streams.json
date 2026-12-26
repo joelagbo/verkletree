@@ -1,0 +1,52 @@
+{
+  "slug": "ethrex-v36-0-0-rc-1-archive-snapshot-sync-streams",
+  "title": "ethrex v36.0.0-rc.1 Adds Opt-In Archive Snapshot Sync and Local Analytics Streams",
+  "seoTitle": "ethrex v36.0.0-rc.1: Archive Snapshot Sync and Ethrex Streams",
+  "description": "LambdaClass released ethrex v36.0.0-rc.1 with opt-in Archive Snapshot Sync, EIP-4444 history profiles, pre-Merge genesis sync, and Ethrex Streams.",
+  "date": "2026-12-26T08:45:00+01:00",
+  "category": "Clients & Infra",
+  "project": "ethrex",
+  "tags": [
+    "Ethereum",
+    "ethrex",
+    "Execution clients",
+    "Archive nodes",
+    "EIP-4444",
+    "EIP-6110",
+    "EthrexDB",
+    "Layer 2"
+  ],
+  "summary": "LambdaClass published ethrex v36.0.0-rc.1 on 26 December 2026, adding opt-in Ethereum archive node support, Mainnet Archive Snapshot Sync in roughly two hours at 1.52 TiB (or under an hour with EIP-4444 retention), pre-Merge FullSync from genesis, and local DuckDB/Parquet streaming via Ethrex Streams.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "ethrex v36.0.0-rc.1 release notes (GitHub)",
+      "url": "https://github.com/lambdaclass/ethrex/releases/tag/v36.0.0-rc.1"
+    },
+    {
+      "label": "ethrex v35.0.0 release notes (GitHub)",
+      "url": "https://github.com/lambdaclass/ethrex/releases/tag/v35.0.0"
+    },
+    {
+      "label": "Ethrex Streams PR #8052 (GitHub)",
+      "url": "https://github.com/lambdaclass/ethrex/pull/8052"
+    },
+    {
+      "label": "eth_simulateV1 acceleration PR #8090 (GitHub)",
+      "url": "https://github.com/lambdaclass/ethrex/pull/8090"
+    },
+    {
+      "label": "EIP-6110 ABI validation PR #8049 (GitHub)",
+      "url": "https://github.com/lambdaclass/ethrex/pull/8049"
+    },
+    {
+      "label": "ethrex documentation",
+      "url": "https://docs.ethrex.xyz/"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "what-is-a-verkle-tree",
+    "ethereum-layer-2-explained"
+  ],
+  "content": "<p>LambdaClass published <a href=\"https://github.com/lambdaclass/ethrex/releases/tag/v36.0.0-rc.1\" target=\"_blank\" rel=\"noopener noreferrer\">ethrex v36.0.0-rc.1</a> on 26 December 2026, introducing opt-in Ethereum archive node support, Archive Snapshot Sync, EIP-4444 history retention profiles, FullSync from genesis with pre-Merge execution, and Ethrex Streams. The release candidate builds directly on <a href=\"https://github.com/lambdaclass/ethrex/releases/tag/v35.0.0\" target=\"_blank\" rel=\"noopener noreferrer\">ethrex v35.0.0</a>, which scheduled the Amsterdam (Glamsterdam) mainnet fork for 26 January 2027 and made EthrexDB v6 the default storage engine for new Linux snap-sync datadirs.</p>\n\n<h2>Archive Snapshot Sync and EIP-4444 profiles</h2>\n<p>Archive support is compiled directly into the standard L1 binaries and Docker image and stays inactive until operators pass <code>--archive</code> or run <code>ethrex archive snapshot-sync</code>. Default snap-sync full nodes keep unchanged behavior and zero archive overhead, while existing <code>v35.0.0</code> datadirs upgrade in place with no resync via a forward-only schema bump (RocksDB schema v4 to v6 and EthrexDB schema v4/v5 to v7). Enabling <code>--archive</code> for the first time requires a fresh datadir.</p>\n<p>On a benchmark host (AMD EPYC 4344P, 64 GiB RAM, dual 960 GB NVMe in RAID0, paired with Lighthouse), Mainnet Archive Snapshot Sync restored blocks 0 through 26,675,588, covering 3.92 billion transactions, and reached the live tip in 1h 58m 30s to 2h 47m 10s with <code>--history all</code> at 1.52 TiB of execution-layer disk. Selecting the EIP-4444 consensus retention window (<code>--history cl-window</code>, covering 33,024 epochs plus a 7,200-block buffer) cut total sync time to 48m 40s to 57m 55s and disk use to 686 GiB while keeping complete historical state.</p>\n\n<h2>Three archive modes and Merkle proof reconstruction</h2>\n<p>Operators choose an immutable layout at creation time: <code>plain</code> (default on EthrexDB v6 and RocksDB) stores reverse account and storage diffs for historical RPC calls and traces; <code>sparse</code> adds depth-3 Merkle checkpoints (default stride 4096) to authenticate historical <code>eth_getProof</code> and <code>debug_executionWitness</code> results against each header's <code>state_root</code>; and <code>full</code> (RocksDB only) retains per-block trie-node reverse diffs. For background on how Ethereum state trees handle historical proofs and stateless witnesses, see our guide to <a href=\"/blog/what-is-a-verkle-tree/\">Verkle trees vs Merkle trees</a>.</p>\n\n<h2>Ethrex Streams, RPC acceleration, and protocol fixes</h2>\n<ul>\n<li><strong>Ethrex Streams (<a href=\"https://github.com/lambdaclass/ethrex/pull/8052\" target=\"_blank\" rel=\"noopener noreferrer\">#8052</a>):</strong> Streams local chain analytics directly into DuckDB, SQLite, or Parquet in one command.</li>\n<li><strong>Simulation and crypto speedups:</strong> Accelerates <code>eth_simulateV1</code> via persistent EVM execution and streaming JSON (<a href=\"https://github.com/lambdaclass/ethrex/pull/8090\" target=\"_blank\" rel=\"noopener noreferrer\">#8090</a>), and adds AVX-512 <code>secp256k1</code> batch signature recovery and <code>bn254</code> precompile optimizations.</li>\n<li><strong>Protocol hardening:</strong> Ships EIP-6110 32-byte ABI validation (<a href=\"https://github.com/lambdaclass/ethrex/pull/8049\" target=\"_blank\" rel=\"noopener noreferrer\">#8049</a>), Engine API fork-choice soundness coverage, and a <code>RUSTSEC-2026-0620</code> mitigation.</li>\n</ul>\n<p>L2 sequencer and prover deployments have no contract or genesis changes from <code>v35.0.0</code> and follow the standard <code>rex l2 register-vk</code> handover documented in <a href=\"https://docs.ethrex.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">ethrex docs</a>. Read <a href=\"/blog/ethereum-layer-2-explained/\">Ethereum Layer 2 Explained</a> for more on how execution clients underpin rollup infrastructure.</p>"
+}
