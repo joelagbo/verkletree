@@ -6,6 +6,8 @@ export const SITE = {
   tagline: "Provable Web3 Marketing",
   description:
     "VerkleTree turns complex Web3 products into clear narratives, technical content, and go-to-market campaigns. Built on proof.",
+  brandDescription:
+    "VerkleTree is a Web3 marketing agency by Candescence Studios, working under the tagline Provable Web3 Marketing. It turns complex Web3 products into clear narratives, technical content, and go-to-market campaigns.",
   email: "hello@verkletree.com",
   telegram: "https://t.me/Cryptoscriptstg",
   telegramHandle: "@Cryptoscriptstg",

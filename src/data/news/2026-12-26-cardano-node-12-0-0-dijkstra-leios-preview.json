@@ -1,0 +1,54 @@
+{
+  "slug": "cardano-node-12-0-0-dijkstra-leios-preview",
+  "title": "Cardano Node 12.0.0 Ships Feature-Complete Dijkstra Era Support With Leios and Nested Transactions",
+  "description": "IntersectMBO releases cardano-node 12.0.0 for the Preview testnet hard fork to Dijkstra, enabling Ouroboros Leios, nested transactions, and CIP-203 tags.",
+  "date": "2026-12-26T11:15:00+01:00",
+  "category": "Protocol",
+  "project": "Cardano",
+  "tags": [
+    "Cardano",
+    "cardano-node",
+    "Dijkstra",
+    "Leios",
+    "Hard Fork",
+    "CIP-203",
+    "Protocol Upgrade"
+  ],
+  "summary": "IntersectMBO has published cardano-node 12.0.0 as a pre-release for the Preview testnet hard fork into protocol version 12 (Dijkstra), graduating Ouroboros Leios and nested transactions out of experimental flags alongside CIP-203 block header tags and config format 5.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "IntersectMBO/cardano-node v12.0.0 Release Notes",
+      "url": "https://github.com/IntersectMBO/cardano-node/releases/tag/12.0.0"
+    },
+    {
+      "label": "cardano-node PR #6822 (Protocol Version 12 Advertisement)",
+      "url": "https://github.com/IntersectMBO/cardano-node/pull/6822"
+    },
+    {
+      "label": "cardano-node PR #6821 (Mandatory Dijkstra Genesis)",
+      "url": "https://github.com/IntersectMBO/cardano-node/pull/6821"
+    },
+    {
+      "label": "cardano-node PR #6817 (CIP-203 Software Tag)",
+      "url": "https://github.com/IntersectMBO/cardano-node/pull/6817"
+    },
+    {
+      "label": "CIP-0203 Software Tag Specification",
+      "url": "https://cips.cardano.org/cip/CIP-0203"
+    },
+    {
+      "label": "cardano-config 5.0.0.0 Migration Guide",
+      "url": "https://github.com/IntersectMBO/cardano-config/blob/cardano-config-5.0.0.0/MIGRATION.md"
+    },
+    {
+      "label": "cardano-cli PR #1532 (Configuration Checks)",
+      "url": "https://github.com/IntersectMBO/cardano-cli/pull/1532"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "what-is-layer-2",
+    "web3-explained"
+  ],
+  "content": "<p>IntersectMBO has released <a href=\"https://github.com/IntersectMBO/cardano-node/releases/tag/12.0.0\" target=\"_blank\" rel=\"noopener noreferrer\">cardano-node 12.0.0</a>, a pre-release build that marks the first feature-complete client capable of executing the hard fork into Cardano's Dijkstra era (protocol version 12). While not yet recommended for mainnet block production, version 12.0.0 is the target release for upgrading the Preview testnet and testing Cardano's next-generation throughput architecture under live network conditions.</p>\n\n<h2>Leios and nested transactions leave experimental flags</h2>\n<p>The Dijkstra era introduces two core protocol changes: nested transactions and Ouroboros Leios, a consensus scaling mechanism in which ranking blocks announce endorser blocks, a committee of stake pools votes on them with BLS keys, and subsequent blocks certify them. With <a href=\"https://github.com/IntersectMBO/cardano-node/pull/6822\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6822</a>, cardano-node 12.0.0 advertises protocol version 12 and activates both features without requiring <code>ExperimentalHardForksEnabled</code>.</p>\n<p>Networking protocols follow the same graduation path. Both <code>NodeToNodeV_16</code> and <code>NodeToClientV_24</code> are now negotiated by default without <code>ExperimentalProtocolsEnabled</code>. Over <code>NodeToNodeV_16</code>, peer connections run the <code>LeiosNotify</code> and <code>LeiosFetch</code> mini-protocols alongside the outbound side of V2 transaction submission. On the local client interface, operators can run <code>cardano-cli query leios-committee</code>, which now identifies the pool ID behind each committee seat, as well as <code>query pool-state</code> and <code>stake-pool bls-registration-certificate online</code> across every network.</p>\n\n<h2>CIP-203 block header tags and ledger improvements</h2>\n<p>Several ledger and telemetry upgrades land alongside the hard fork machinery:</p>\n<ul>\n<li><strong>CIP-203 software tags:</strong> Implemented in <a href=\"https://github.com/IntersectMBO/cardano-node/pull/6817\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6817</a>, block headers now encode the full node version as a <a href=\"https://cips.cardano.org/cip/CIP-0203\" target=\"_blank\" rel=\"noopener noreferrer\">CIP-203</a> software tag in the minor protocol version field instead of an incrementing release counter. For 12.0.0, <code>cardano-node --version</code> prints <code>software tag 0x000c0010 - 786448</code>.</li>\n<li><strong>Unbounded multi-asset compaction:</strong> Starting at protocol version 12, multi-asset values are bounded solely by <code>maxValueSize</code>, eliminating prior deserialization failures when transactions exceeded the old compact representation. The ledger also uses a smaller on-disk multi-asset format and builds outputs faster.</li>\n<li><strong>Updated component stack:</strong> The release aligns <code>cardano-api</code> 12.0, <code>cardano-cli</code> 12.0, <code>cardano-config</code> 5.0, and <code>ouroboros-consensus</code> 6.1, requiring 8 GB of RAM with the <code>OnDisk</code> LedgerDB backend or 24 GB with <code>InMemory</code>.</li>\n</ul>\n\n<h2>Breaking changes for operators</h2>\n<p>Upgrading from 11.3.x involves two breaking operational changes. First, <a href=\"https://github.com/IntersectMBO/cardano-node/pull/6821\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6821</a> and <a href=\"https://github.com/IntersectMBO/cardano-cli/pull/1532\" target=\"_blank\" rel=\"noopener noreferrer\">cardano-cli PR #1532</a> require every node configuration to specify a Dijkstra genesis under <code>cardano-config</code> format 5 (detailed in the <a href=\"https://github.com/IntersectMBO/cardano-config/blob/cardano-config-5.0.0.0/MIGRATION.md\" target=\"_blank\" rel=\"noopener noreferrer\">migration guide</a>), moving <code>DijkstraGenesisFile</code> and <code>DijkstraGenesisHash</code> from <code>Testing</code> to <code>Protocol</code>. Operators on version 4 files that already name a Dijkstra genesis can run <code>cardano-node config migrate</code>. Second, the on-disk ledger snapshot format has changed again, meaning 12.0.0 discards older snapshots and replays the chain from genesis on first start, and rolling back to 11.3 requires restoring the older configuration and replaying as well. For broader context on how Layer 1 scaling compares with off-chain approaches, see our guide on <a href=\"/blog/what-is-layer-2/\">blockchain scaling and Layer 2 solutions</a>.</p>"
+}

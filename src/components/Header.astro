@@ -3,7 +3,7 @@ import LogoMark from "./LogoMark.astro";
 import { SITE } from "../lib/site";
 
 interface Props {
-  active?: "home" | "blog" | "contact";
+  active?: "home" | "blog" | "news" | "contact";
 }
 const { active = "home" } = Astro.props;
 ---
@@ -17,6 +17,7 @@ const { active = "home" } = Astro.props;
       <a href="/#services">Services</a>
       <a href="/#proofs">Case Studies</a>
       <a href="/blog/" class:list={[{ active: active === "blog" }]}>Blog</a>
+      <a href="/news/" class:list={[{ active: active === "news" }]}>News</a>
       <a href="/#about">About</a>
     </nav>
     <div class="nav-cta">
@@ -32,6 +33,7 @@ const { active = "home" } = Astro.props;
   <a href="/#services" data-drawer-link>Services</a>
   <a href="/#proofs" data-drawer-link>Case Studies</a>
   <a href="/blog/" data-drawer-link>Blog</a>
+  <a href="/news/" data-drawer-link>News</a>
   <a href="/#about" data-drawer-link>About</a>
   <a class="btn btn-primary drawer-cta" href="/contact/" data-drawer-link>Start a project <span class="arr">&#8599;</span></a>
 </nav>

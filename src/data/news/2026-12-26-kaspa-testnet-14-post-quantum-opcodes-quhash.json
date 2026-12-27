@@ -1,0 +1,52 @@
+{
+  "slug": "kaspa-testnet-14-post-quantum-opcodes-quhash",
+  "title": "Kaspa Launches Testnet 14 With Post-Quantum Opcodes and QuHash",
+  "description": "Kaspa releases Rusty Kaspa v2.3.0-tn14.1 for Testnet 14, enabling testing of SPHINCS+, WOTS+C, field tower proof opcodes, and QuHash UTXO commitments.",
+  "date": "2026-12-26T09:15:00+01:00",
+  "category": "ZK & Cryptography",
+  "project": "Kaspa",
+  "tags": [
+    "Kaspa",
+    "Post-Quantum",
+    "SPHINCS+",
+    "WOTS+C",
+    "QuHash",
+    "Testnet 14"
+  ],
+  "summary": "Kaspa has deployed Testnet 14 via Rusty Kaspa v2.3.0-tn14.1 to test post-quantum signature opcodes, generic finite-field proof verification in covenants, and the hash-based QuHash UTXO commitment scheme.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Rusty Kaspa v2.3.0-tn14.1 release",
+      "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1"
+    },
+    {
+      "label": "Kaspa Testnet 14 documentation",
+      "url": "https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md"
+    },
+    {
+      "label": "PR #1201: Add an opcode for WOTS+C",
+      "url": "https://github.com/kaspanet/rusty-kaspa/pull/1201"
+    },
+    {
+      "label": "PR #1207: Generic field tower and hash opcodes",
+      "url": "https://github.com/kaspanet/rusty-kaspa/pull/1207"
+    },
+    {
+      "label": "PR #1208: QuHash virtual processor commitments",
+      "url": "https://github.com/kaspanet/rusty-kaspa/pull/1208"
+    },
+    {
+      "label": "PR #1211: QuHash pruning-point sync over P2P v12",
+      "url": "https://github.com/kaspanet/rusty-kaspa/pull/1211"
+    },
+    {
+      "label": "QuHash paper on arXiv (2612.16808)",
+      "url": "https://arxiv.org/abs/2612.16808"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing"
+  ],
+  "content": "<p>Kaspa core developers have launched Testnet 14 (TN14) with the release of <a href=\"https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1\" target=\"_blank\" rel=\"noopener noreferrer\">Rusty Kaspa v2.3.0-tn14.1</a> on 25 December 2026. The test network lets node operators and covenant builders experiment with post-quantum signature verification opcodes, generic finite-field proof verification primitives, and QuHash, a new hash-based UTXO commitment scheme. Prebuilt binaries are available for Linux, macOS, and Windows alongside a WebAssembly SDK. Core developer Ori Newman noted in the deployment announcement that many details remain unfinalized and invited builder feedback.</p>\n\n<h2>Post-quantum signature opcodes</h2>\n<p>TN14 activates hash-based signature verification directly in Kaspa script so covenants can enforce quantum-resistant spending conditions without relying on elliptic-curve assumptions. The test network pairs SPHINCS+ support with a new one-time signature opcode, <code>OpWotsC</code> (<code>0xdd</code>), added in <a href=\"https://github.com/kaspanet/rusty-kaspa/pull/1201\" target=\"_blank\" rel=\"noopener noreferrer\">PR #1201</a>.</p>\n<p><code>OpWotsC</code> consumes a signature, message hash, and public key, accepting message hashes from <code>OpSigHash</code> or directly from script. It verifies WOTS+C signatures using parameter <code>w = 32</code> across 52 chains. Each 1,728-byte signature carries a 32-byte public seed, 52 chain values, and a 32-byte counter. The verifier checks the challenge digit sum, advances each chain, and hashes the endpoints with the seed using separate BLAKE3 key derivation contexts to reconstruct the expected 32-byte public key, charging 112,000 script units per well-formed invocation.</p>\n\n<h2>Generic proof verification in covenants</h2>\n<p>Alongside signature opcodes, <a href=\"https://github.com/kaspanet/rusty-kaspa/pull/1207\" target=\"_blank\" rel=\"noopener noreferrer\">PR #1207</a> introduces <code>OpFieldDefine</code>, <code>OpFieldAdd</code>, <code>OpFieldSub</code>, <code>OpFieldMul</code>, <code>OpBlake2s</code>, and <code>OpMerkleFold</code>. These opcodes allow covenant scripts to verify cryptographic proofs while keeping the choice of proof system outside consensus.</p>\n<p>The implementation supports moduli up to 4096 bits and extension field towers of total degree up to 256. Test fixtures demonstrate STWO proof verification split across 17 transactions alongside a separate Groth16 fixture, while the Rust tower API is verified end to end using Lean and Aeneas.</p>\n\n<h2>QuHash UTXO commitments</h2>\n<p>TN14 also runs <a href=\"https://arxiv.org/abs/2612.16808\" target=\"_blank\" rel=\"noopener noreferrer\">QuHash</a> from genesis across four merged pull requests (<a href=\"https://github.com/kaspanet/rusty-kaspa/pull/1208\" target=\"_blank\" rel=\"noopener noreferrer\">PR #1208</a> through <a href=\"https://github.com/kaspanet/rusty-kaspa/pull/1211\" target=\"_blank\" rel=\"noopener noreferrer\">PR #1211</a>). QuHash replaces MuHash's large-field arithmetic with hash-based operations while keeping a 32-byte header commitment and bounded per-update work independent of the live UTXO set size. The series adds RocksDB queue persistence, consensus database v8, 128 outpoint buckets encoded in the event tag, and two-stream pruning-point sync over P2P v12.</p>\n\n<h2>How to join Testnet 14</h2>\n<ul>\n<li>Run prebuilt binaries or compile the <code>tn14</code> branch with <code>kaspad --testnet --netsuffix=14 --utxoindex</code>, following the <a href=\"https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md\" target=\"_blank\" rel=\"noopener noreferrer\">Testnet 14 guide</a>.</li>\n<li>Recommended hardware starts at 16 GB RAM, an 8-core CPU, and at least 250 GB of free SSD space. TN14 uses P2P port <code>16811</code>, peer discovery at <code>n-testnet-14.kaspa.ws</code>, and local gRPC on <code>127.0.0.1:16210</code>.</li>\n</ul>\n<p>For broader context on how blockchains prepare for quantum threats, read <a href=\"/blog/crypto-vs-quantum-computing/\">Crypto vs Quantum Computing</a>.</p>"
+}

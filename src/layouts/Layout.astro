@@ -9,7 +9,7 @@ interface Props {
   title: string;
   description?: string;
   canonical?: string;
-  active?: "home" | "blog" | "contact";
+  active?: "home" | "blog" | "news" | "contact";
   ogType?: "website" | "article";
   jsonLd?: Record<string, unknown>[];
 }
@@ -35,6 +35,7 @@ const schemas = [organizationJsonLd(), websiteJsonLd(), ...jsonLd];
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS Feed`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} News RSS Feed`} href="/news/rss.xml" />
 
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={ogType} />

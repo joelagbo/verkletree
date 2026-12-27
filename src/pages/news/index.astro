@@ -1,0 +1,166 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { SITE } from "../../lib/site";
+import {
+  getAllNews,
+  getUsedNewsCategories,
+  newsPath,
+  formatNewsDateTime,
+} from "../../lib/news";
+
+const news = getAllNews();
+const categories = getUsedNewsCategories(news);
+const latest = news[0];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE.url}/news/#collection`,
+    name: `${SITE.name} News`,
+    description:
+      "Primary-source crypto technology updates: protocol upgrades, client releases, Layer 2, ZK, security, and developer tooling.",
+    url: `${SITE.url}/news/`,
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    publisher: { "@id": `${SITE.url}/#organization` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: news.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${SITE.url}${newsPath(item.slug)}`,
+        name: item.title,
+      })),
+    },
+  },
+];
+---
+<Layout
+  title={`News: Crypto Technology Updates | ${SITE.name}`}
+  description="Fast, primary-source crypto technology news from VerkleTree: protocol upgrades, client releases, Layer 2, ZK and cryptography, security, and developer tooling."
+  active="news"
+  jsonLd={jsonLd}
+>
+  <section class="page-head news-head">
+    <div class="wrap">
+      <span class="eyebrow">{SITE.name} News</span>
+      <h1>Crypto technology updates, from the primary source.</h1>
+      <p class="lead">
+        Short technical briefs on protocol upgrades, client releases, Layer 2, zero-knowledge cryptography, security, and developer tooling.
+      </p>
+      <div class="news-head-meta">
+        <span>{news.length} {news.length === 1 ? "brief" : "briefs"} published</span>
+        {latest && (
+          <>
+            <span class="dot"></span>
+            <span>Latest: <time datetime={latest.date}>{formatNewsDateTime(latest.date)}</time></span>
+          </>
+        )}
+        <span class="dot"></span>
+        <a class="news-rss" href="/news/rss.xml">News RSS feed <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section news-index" style="padding-top:40px">
+    <div class="wrap">
+      <aside class="news-note" aria-label="Editorial note">
+        <span class="news-note-label">Editorial note</span>
+        <p>
+          {SITE.name} News covers technological updates related to crypto only. Every brief is checked against a primary technical source, such as a client release, an EIP or specification change, an official engineering post, or documentation, before it is published. We do not cover token prices, market moves, or unverified rumors.
+        </p>
+      </aside>
+
+      {news.length > 0 ? (
+        <>
+          {categories.length > 0 && (
+            <div class="pills news-filters" role="group" aria-label="Filter news by category" data-news-filters>
+              <button class="pill active" type="button" data-news-filter="all" aria-pressed="true">
+                All <span class="c">{news.length}</span>
+              </button>
+              {categories.map((category) => (
+                <button class="pill" type="button" data-news-filter={category} aria-pressed="false">
+                  {category} <span class="c">{news.filter((item) => item.category === category).length}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div class="news-list" data-news-list>
+            {news.map((item) => (
+              <article class="news-card" data-news-category={item.category}>
+                <div class="news-card-top">
+                  <span class="news-badge news-badge-project">{item.project}</span>
+                  <span class="news-badge">{item.category}</span>
+                </div>
+                <h2 class="news-card-title"><a href={newsPath(item.slug)}>{item.title}</a></h2>
+                <p class="news-card-summary">{item.summary}</p>
+                <div class="news-card-meta">
+                  <span>
+                    <time datetime={item.date}>{formatNewsDateTime(item.date)}</time>
+                    <span aria-hidden="true"> &middot; </span>
+                    {item.readTime}
+                  </span>
+                  <a class="tlink" href={newsPath(item.slug)}>Read brief <span class="arr">&#8594;</span></a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div class="empty-state news-filter-empty" data-news-empty hidden>
+            <h2>No briefs in this category yet</h2>
+            <p>Check back soon, or view every VerkleTree News brief.</p>
+            <button class="btn btn-ghost" type="button" data-news-reset>Show all news</button>
+          </div>
+        </>
+      ) : (
+        <div class="empty-state">
+          <h2>No news briefs yet</h2>
+          <p>The first primary-source crypto technology updates will appear here soon. In the meantime, explore our evergreen guides on the blog.</p>
+          <a class="btn btn-primary" href="/blog/">Read the blog <span class="arr">&#8594;</span></a>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("[data-news-filters]");
+  const list = document.querySelector<HTMLElement>("[data-news-list]");
+  const empty = document.querySelector<HTMLElement>("[data-news-empty]");
+  if (filters && list) {
+    const buttons = Array.from(filters.querySelectorAll<HTMLButtonElement>("[data-news-filter]"));
+    const cards = Array.from(list.querySelectorAll<HTMLElement>("[data-news-category]"));
+
+    const apply = (value: string, updateHash: boolean) => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = value === "all" || card.dataset.newsCategory === value;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      buttons.forEach((button) => {
+        const active = button.dataset.newsFilter === value;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      if (empty) empty.hidden = visible > 0;
+      if (updateHash) {
+        const url = new URL(window.location.href);
+        url.hash = value === "all" ? "" : encodeURIComponent(value);
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => apply(button.dataset.newsFilter || "all", true));
+    });
+    const reset = document.querySelector<HTMLButtonElement>("[data-news-reset]");
+    if (reset) reset.addEventListener("click", () => apply("all", true));
+
+    const fromHash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (fromHash && buttons.some((button) => button.dataset.newsFilter === fromHash)) {
+      apply(fromHash, false);
+    }
+  }
+</script>

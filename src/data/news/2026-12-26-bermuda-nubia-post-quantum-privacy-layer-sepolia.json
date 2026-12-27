@@ -1,0 +1,56 @@
+{
+  "slug": "bermuda-nubia-post-quantum-privacy-layer-sepolia",
+  "title": "Bermuda Deploys Nubia Post-Quantum Privacy and Policy Layer on Ethereum Sepolia",
+  "seoTitle": "Bermuda Nubia: Post-Quantum Privacy Layer Live on Sepolia",
+  "description": "Bermuda deployed Nubia on Ethereum Sepolia, replacing BN254 with leanSPHINCS for post-quantum private transfers and onchain compliance policies.",
+  "date": "2026-12-26T16:20:00+01:00",
+  "category": "ZK & Cryptography",
+  "project": "Bermuda",
+  "tags": [
+    "Ethereum",
+    "Sepolia",
+    "Bermuda",
+    "Post-Quantum",
+    "leanSPHINCS",
+    "EIP-8288",
+    "Privacy",
+    "ZK"
+  ],
+  "summary": "Bermuda deployed Nubia on Ethereum's Sepolia testnet on 26 December 2026, introducing a post-quantum privacy and compliance policy layer that replaces BN254 cryptography with leanSPHINCS. Shipping ahead of Ethereum's proposed EIP-8288 aggregation upgrade, Nubia shields native EVM token balances while enforcing sanctions, limits, and allow lists on every transfer.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Bermuda Nubia Sepolia launch thread (@bermudabayzk on X)",
+      "url": "https://x.com/bermudabayzk/status/2136815637821301063"
+    },
+    {
+      "label": "Gnosis CTO Stefan George corroboration on leanSPHINCS upgrade (@StefanDGeorge on X)",
+      "url": "https://x.com/StefanDGeorge/status/2136838937356505556"
+    },
+    {
+      "label": "EIP-8288: In-mempool signature and proof aggregation",
+      "url": "https://eips.ethereum.org/EIPS/eip-8288"
+    },
+    {
+      "label": "Ethereum leanSPHINCS specification (GitHub)",
+      "url": "https://github.com/ethereum/lean-sphincs-specs"
+    },
+    {
+      "label": "BermudaBay Safu post-quantum Safe repository (GitHub)",
+      "url": "https://github.com/BermudaBay/safu"
+    },
+    {
+      "label": "BermudaBay leanVM repository (GitHub)",
+      "url": "https://github.com/BermudaBay/leanVM"
+    },
+    {
+      "label": "Bermuda official documentation and overview",
+      "url": "https://www.bermudabay.xyz/"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree"
+  ],
+  "content": "<p>Bermuda <a href=\"https://x.com/bermudabayzk/status/2136815637821301063\" target=\"_blank\" rel=\"noopener noreferrer\">deployed Bermuda Nubia</a> on Ethereum's Sepolia testnet on 26 December 2026, bringing a post-quantum privacy and compliance policy layer to EVM wallets and applications. Gnosis co-founder and CTO Stefan George <a href=\"https://x.com/StefanDGeorge/status/2136838937356505556\" target=\"_blank\" rel=\"noopener noreferrer\">corroborated the testnet launch</a>, noting that Bermuda retired elliptic-curve BN254 cryptography in favor of leanSPHINCS, with Ethereum mainnet slated to follow.</p>\n\n<h2>Moving past BN254 ahead of EIP-8288</h2>\n<p>Nubia arrives days after Ethereum co-founder Vitalik Buterin outlined a private account abstraction architecture that lets a single private policy govern multiple Ethereum accounts and shielded notes. That roadmap relies on <a href=\"https://eips.ethereum.org/EIPS/eip-8288\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8288</a>, a draft specification co-authored by Buterin and Thomas Coratger that introduces recursive STARK aggregation in the mempool for quantum-resistant signatures and proofs via an EIP-8141 frame mode.</p>\n<p>Because EIP-8288 is not yet active on Ethereum and protocol-level quantum-safe privacy remains further out on the roadmap, Bermuda shipped Nubia on existing EVM infrastructure so users do not have to keep funds exposed on public ledgers while waiting for future hard forks. Unlike BN254-based zero-knowledge systems that inherit elliptic-curve discrete-logarithm assumptions, hash-based post-quantum primitives aim to keep private balances secure against future quantum adversaries. For deeper context on why elliptic-curve primitives face long-term quantum risk, see our guide on <a href=\"/blog/crypto-vs-quantum-computing/\">crypto and quantum computing</a>.</p>\n\n<h2>leanSPHINCS foundation and policy-enforced privacy</h2>\n<p>Bermuda's cryptographic stack builds on Ethereum's <a href=\"https://github.com/ethereum/lean-sphincs-specs\" target=\"_blank\" rel=\"noopener noreferrer\">leanSPHINCS specification</a> and its <a href=\"https://github.com/BermudaBay/leanVM\" target=\"_blank\" rel=\"noopener noreferrer\">leanVM</a> tooling. Earlier in December, the team open-sourced <a href=\"https://github.com/BermudaBay/safu\" target=\"_blank\" rel=\"noopener noreferrer\">Safu 2.0.6</a>, a post-quantum Safe implementation using the <code>leanSPHINCS:160-v1</code> parameter set (FIPS 205 SLH-DSA over Keccak-256 with WOTS+C and a three-layer hypertree producing 40-byte public keys) verified onchain through ERC-1271 owner contracts without requiring new EIPs.</p>\n<p>According to <a href=\"https://www.bermudabay.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">Bermuda's architecture overview</a>, Nubia applies this privacy layer directly to native EVM assets such as USDC, EURC, and tokenized funds without token wrapping, contract modifications, or a separate chain. Its design separates public market visibility from issuer compliance:</p>\n<ul>\n<li><strong>Shielded state:</strong> Account balances and transfer amounts remain private from public block explorers, preventing trivial address, treasury, and payroll correlation.</li>\n<li><strong>Per-transfer policy checks:</strong> Sanctions screening, transfer limits, and allow lists are evaluated inside every private transfer before settlement.</li>\n<li><strong>Issuer controls:</strong> Regulated issuers and institutions retain per-user freeze, clawback, and viewing-key capabilities alongside user-facing privacy.</li>\n</ul>\n\n<h2>Testnet rollout and mainnet path</h2>\n<p>Nubia is live on Sepolia under gated early access, with developers, wallets, and testers onboarding through the team's announcement thread. Bermuda stated that deployments to Ethereum mainnet and the Ethereum Economic Zone are next on its schedule. To explore how Ethereum's broader state and execution roadmap is evolving alongside privacy tooling, read <a href=\"/blog/what-is-a-verkle-tree/\">What Is a Verkle Tree?</a></p>"
+}
