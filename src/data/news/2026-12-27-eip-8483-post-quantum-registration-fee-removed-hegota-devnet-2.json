@@ -1,0 +1,48 @@
+{
+  "slug": "eip-8483-post-quantum-registration-fee-removed-hegota-devnet-2",
+  "title": "EIP-8483 Drops Post-Quantum Registration Fee and Hardens Proofs for Ethereum's hegota-devnet-2",
+  "seoTitle": "EIP-8483 Removes Post-Quantum Registration Fee for hegota-devnet-2",
+  "description": "EIP-8483 drops its 0.0005 ETH post-quantum registration fee and splits proof domains for hegota-devnet-2, easing early quantum-safe key commitments.",
+  "date": "2026-12-27T11:55:00+01:00",
+  "category": "Protocol",
+  "project": "Ethereum",
+  "tags": [
+    "Ethereum",
+    "EIP-8483",
+    "Post-quantum",
+    "leanXMSS",
+    "Hegota",
+    "Validators",
+    "Builders",
+    "EIP-7685"
+  ],
+  "summary": "Ethereum developers merged a revision to EIP-8483 on 26 December 2026 that removes the provisional 0.0005 ETH fee for registering post-quantum validator and builder keys, separates proof-of-possession domains to block replay, and pins the lean-xmss v0.2 verifier for hegota-devnet-2.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "EIP-8483: Post-Quantum Material Registration",
+      "url": "https://eips.ethereum.org/EIPS/eip-8483"
+    },
+    {
+      "label": "ethereum/EIPs PR #12998: hegota-devnet-2 updates (GitHub)",
+      "url": "https://github.com/ethereum/EIPs/pull/12998"
+    },
+    {
+      "label": "ethereum/sys-asm PR #64: EIP-8483 contract and verifier updates (GitHub)",
+      "url": "https://github.com/ethereum/sys-asm/pull/64"
+    },
+    {
+      "label": "ethereum/lean-xmss v0.2 release (GitHub)",
+      "url": "https://github.com/ethereum/lean-xmss/releases/tag/v0.2"
+    },
+    {
+      "label": "EIP-7685: General purpose execution layer requests",
+      "url": "https://eips.ethereum.org/EIPS/eip-7685"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree"
+  ],
+  "content": "<p>Ethereum core developers have merged a significant revision to <a href=\"https://eips.ethereum.org/EIPS/eip-8483\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8483: Post-Quantum Material Registration</a>, the draft proposal that lets validators and builders commit post-quantum keys long before any quantum-safe migration fork. The update, merged in <a href=\"https://github.com/ethereum/EIPs/pull/12998\" target=\"_blank\" rel=\"noopener noreferrer\">ethereum/EIPs pull request #12998</a> on 26 December 2026, aligns the specification with the contracts planned for the <code>hegota-devnet-2</code> test network.</p>\n\n<h2>What EIP-8483 does</h2>\n\n<p>Ethereum consensus relies on BLS signatures, which a sufficiently capable quantum computer could break. Once that happens, a BLS signature can no longer prove who announced a new key, so EIP-8483 uses a different channel: the execution address in a validator's withdrawal credentials. Through a new <a href=\"https://eips.ethereum.org/EIPS/eip-7685\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-7685</a> request type and a predeploy contract, that address can commit 80 bytes of post-quantum material, beginning with a 40-byte leanXMSS public key. Builders get an equivalent contract for a 40-byte key. Each registration must carry a 2,264-byte leanXMSS proof of possession, checked by a shared standalone verifier contract. This follows the same pattern that <a href=\"https://eips.ethereum.org/EIPS/eip-7002\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-7002</a> uses for execution-layer triggered withdrawals.</p>\n\n<h2>The registration fee is gone</h2>\n\n<p>The headline change removes the provisional 0.0005 ETH fee that the draft previously charged for every request, following discussion on the All Core Devs Consensus call. The contracts now have no fee controller or fee getter. Every non-system call must send zero ETH, empty calldata from ordinary callers reverts, and both queue constructors are non-payable. The authors updated the EIP's adversarial analysis with fresh gas measurements covering spam scenarios and the builder queue.</p>\n\n<h2>Security and encoding fixes</h2>\n\n<p>The revision splits the single proof-of-possession domain into separate validator and builder domains, so a validator's public proof cannot be replayed to register the same key on the builder contract. The <code>sweep_threshold</code> field is now encoded big-endian in calldata, storage, and logs, matching EIP-7002 and EIP-8148. Reviewers noted that <code>hegota-devnet-1</code> stays frozen on the earlier little-endian format. The update also changes the queue inhibitor so that a disabling system call returns immediately without dequeuing, leaving queued requests in storage until processing resumes.</p>\n\n<p>The EIP now pins the <a href=\"https://github.com/ethereum/lean-xmss/releases/tag/v0.2\" target=\"_blank\" rel=\"noopener noreferrer\">lean-xmss v0.2</a> verifier, a 780-byte runtime contract, and publishes new <a href=\"https://eips.ethereum.org/EIPS/eip-7997\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-7997</a> deterministic addresses for the validator contract, builder contract, and verifier. The matching bytecode lives in <a href=\"https://github.com/ethereum/sys-asm/pull/64\" target=\"_blank\" rel=\"noopener noreferrer\">ethereum/sys-asm pull request #64</a>, which has reviewer approval but had not been merged at the time of writing. Maria Silva joins Potuz, Justin Traglia, Ignacio Hagopian, and Toni Wahrstätter as a co-author.</p>\n\n<h2>Why it matters</h2>\n\n<p>EIP-8483 remains a Draft and is not scheduled for mainnet. Still, removing the fee lowers the barrier for validators to pre-register quantum-safe keys, which the proposal argues must happen before BLS is considered broken. For background on the threat model, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto versus quantum computing</a>, and for Ethereum's wider state redesign, read <a href=\"/blog/what-is-a-verkle-tree/\">what a Verkle tree is</a>.</p>"
+}
