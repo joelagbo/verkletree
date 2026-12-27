@@ -149,6 +149,7 @@ p{margin:0}
 .mini .thumb img{width:100%;height:100%;object-fit:cover}
 .mini h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:8px 0 10px;letter-spacing:-0.01em;font-weight:450}
 .blog-foot{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:20px;flex-wrap:wrap}
+.blog-foot .home-guide-link{color:var(--emerald);font-weight:550;text-decoration:underline;text-underline-offset:3px}
 
 /* CTA band */
 .cta{padding:0 0 104px}

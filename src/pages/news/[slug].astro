@@ -48,7 +48,7 @@ const jsonLd: Record<string, unknown>[] = [
       "@id": `${SITE.url}/#organization`,
       name: SITE.name,
       url: SITE.url,
-      logo: { "@type": "ImageObject", url: `${SITE.url}/favicon.svg` },
+      logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 512, height: 512 },
     },
     isBasedOn: item.sources.map((source) => source.url),
   },

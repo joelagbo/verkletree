@@ -1,0 +1,22 @@
+# VerkleTree
+
+> VerkleTree (https://verkletree.com) is a Web3 marketing studio by Candescence Studios. Its tagline is Provable Web3 Marketing. VerkleTree helps Web3 and crypto projects turn complex technology into clear narratives, technical content, research, and go-to-market campaigns.
+
+VerkleTree is a company and brand. It is separate from the Verkle tree data structure used in blockchain research, which shares a similar name.
+
+## Key pages
+
+- [Home](https://verkletree.com/): VerkleTree, Provable Web3 Marketing. Services, client case studies, and an introduction to the studio.
+- [Blog](https://verkletree.com/blog/): Technical crypto and Web3 articles, explainers, ecosystem coverage, and client case studies.
+- [News](https://verkletree.com/news/): Short crypto technology news briefs from VerkleTree.
+- [Crypto vs Quantum Computing](https://verkletree.com/blog/crypto-vs-quantum-computing/): How quantum threats to crypto work, which coins are considered safer, and a timeline of developments.
+- [What Is a Verkle Tree?](https://verkletree.com/blog/what-is-a-verkle-tree/): An explainer of the Verkle tree data structure, how it compares with Merkle trees, and Ethereum's roadmap.
+- [Contact](https://verkletree.com/contact/): Start a project with VerkleTree.
+
+## About
+
+- Brand: VerkleTree
+- Tagline: Provable Web3 Marketing
+- Parent company: Candescence Studios
+- Focus: Web3 marketing, technical crypto and Web3 content, and research
+- Contact: hello@verkletree.com

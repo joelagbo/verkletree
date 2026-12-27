@@ -8,7 +8,15 @@ export function organizationJsonLd() {
     "@id": `${SITE.url}/#organization`,
     name: SITE.name,
     url: SITE.url,
-    logo: `${SITE.url}/favicon.svg`,
+    alternateName: "VerkleTree Marketing",
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE.url}/logo.png`,
+      width: 512,
+      height: 512,
+    },
+    description: SITE.brandDescription,
+    slogan: SITE.tagline,
     sameAs: SITE.socials.map((social) => social.url),
     parentOrganization: {
       "@type": "Organization",
