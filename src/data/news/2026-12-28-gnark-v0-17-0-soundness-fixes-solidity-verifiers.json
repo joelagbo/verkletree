@@ -1,0 +1,56 @@
+{
+  "slug": "gnark-v0-17-0-soundness-fixes-solidity-verifiers",
+  "title": "gnark v0.17.0 Fixes Critical Pairing Soundness Flaw and Hardens BLS12-381 Solidity Verifiers",
+  "seoTitle": "gnark v0.17.0: Critical Soundness Fixes and Solidity Verifier Hardening",
+  "description": "Consensys released gnark v0.17.0 with fixes for a critical pairing soundness flaw and six other advisories, urging all users to upgrade and redeploy verifiers.",
+  "date": "2026-12-28T07:30:00+01:00",
+  "category": "Security",
+  "project": "gnark",
+  "tags": [
+    "gnark",
+    "Consensys",
+    "Zero-knowledge proofs",
+    "zk-SNARKs",
+    "Security",
+    "Solidity verifiers",
+    "BLS12-381",
+    "gnark-crypto"
+  ],
+  "summary": "Consensys released gnark v0.17.0 on 27 December 2026, fixing several soundness issues in its standard library and publishing seven security advisories, including a critical flaw in pairing checks that return 0. The release hardens exported BLS12-381 Solidity verifiers, changes many constraint systems, and ships alongside gnark-crypto v0.23.0, which fixes soundness issues in SHPLONK and FFLONK batch opening.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "gnark v0.17.0 release notes (GitHub)",
+      "url": "https://github.com/Consensys/gnark/releases/tag/v0.17.0"
+    },
+    {
+      "label": "GHSA-76v9-555f-fpfh: IsMillerLoopAndFinalExpOne can return 0 for a valid pairing",
+      "url": "https://github.com/Consensys/gnark/security/advisories/GHSA-76v9-555f-fpfh"
+    },
+    {
+      "label": "GHSA-qf5q-h98x-8vqw: Incomplete point addition in KZG and recursive PLONK verifiers",
+      "url": "https://github.com/Consensys/gnark/security/advisories/GHSA-qf5q-h98x-8vqw"
+    },
+    {
+      "label": "GHSA-fvgq-g2rv-jjmw: Pairing checks accept precomputed G2 lines from the witness",
+      "url": "https://github.com/Consensys/gnark/security/advisories/GHSA-fvgq-g2rv-jjmw"
+    },
+    {
+      "label": "GHSA-pwch-rxm4-cq9h: BLS12-381 Groth16 Solidity verifier on chains without EIP-2537",
+      "url": "https://github.com/Consensys/gnark/security/advisories/GHSA-pwch-rxm4-cq9h"
+    },
+    {
+      "label": "gnark-crypto v0.23.0 release notes (GitHub)",
+      "url": "https://github.com/Consensys/gnark-crypto/releases/tag/v0.23.0"
+    },
+    {
+      "label": "EIP-2537: Precompile for BLS12-381 curve operations",
+      "url": "https://eips.ethereum.org/EIPS/eip-2537"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "optimistic-vs-zk-rollups",
+    "ethereum-layer-2-explained"
+  ],
+  "content": "<p>Consensys released <a href=\"https://github.com/Consensys/gnark/releases/tag/v0.17.0\" target=\"_blank\" rel=\"noopener noreferrer\">gnark v0.17.0</a> on 27 December 2026, a security release that fixes several soundness issues in the zero-knowledge proving library's standard library. The notes say the fixes cover recursive verifiers, KZG batch verification, pairings with precomputed lines, and the EVM precompile gadgets, and they recommend that all users upgrade. Because gnark is used to build zk-SNARK circuits in Go, flaws that let a prover pass off a false statement matter well beyond the library. For context on why proof soundness underpins rollup security, see our comparison of <a href=\"/blog/optimistic-vs-zk-rollups/\">optimistic and ZK rollups</a>.</p>\n<h2>Seven published advisories</h2>\n<p>The release lists seven advisories, one rated critical, four high, and two medium:</p>\n<ul>\n<li><strong>Critical, <a href=\"https://github.com/Consensys/gnark/security/advisories/GHSA-76v9-555f-fpfh\" target=\"_blank\" rel=\"noopener noreferrer\">GHSA-76v9-555f-fpfh</a>:</strong> <code>IsMillerLoopAndFinalExpOne</code> could be forced to return 0 for a valid pairing. A result of 1 is sound, but a result of 0 proves nothing.</li>\n<li><strong>High, <a href=\"https://github.com/Consensys/gnark/security/advisories/GHSA-qf5q-h98x-8vqw\" target=\"_blank\" rel=\"noopener noreferrer\">GHSA-qf5q-h98x-8vqw</a>:</strong> KZG folding and the recursive PLONK verifier added points with incomplete formulas, so false openings could be accepted on emulated curves.</li>\n<li><strong>High, <a href=\"https://github.com/Consensys/gnark/security/advisories/GHSA-fvgq-g2rv-jjmw\" target=\"_blank\" rel=\"noopener noreferrer\">GHSA-fvgq-g2rv-jjmw</a>:</strong> <code>PairingCheck</code>, <code>MillerLoop</code>, and <code>Pair</code> accepted precomputed G2 lines from the witness without tying them to the point.</li>\n<li><strong>High, GHSA-q5hm-v5vj-7cjj:</strong> <code>Expmod</code> returned a wrong result if the modulus or exponent was 2^N-1.</li>\n<li><strong>High, <a href=\"https://github.com/Consensys/gnark/security/advisories/GHSA-pwch-rxm4-cq9h\" target=\"_blank\" rel=\"noopener noreferrer\">GHSA-pwch-rxm4-cq9h</a>:</strong> Groth16 Solidity verifiers for BLS12-381 accepted invalid proofs on chains without the <a href=\"https://eips.ethereum.org/EIPS/eip-2537\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-2537</a> precompiles.</li>\n<li><strong>Medium:</strong> <code>ECRecover</code> accepted out-of-range <code>r</code> and <code>s</code> values, and G2 membership checks could give either result for the point at infinity.</li>\n</ul>\n<h2>Upgrading is not always enough</h2>\n<p>Two cases need action beyond bumping the dependency. For the critical pairing issue, the affected functions still exist in v0.17.0 and behave as before so that existing setups stay valid. Circuits that rely on a result of 0 must switch to new functions such as <code>IsMillerLoopAndFinalExpOneSound</code>, which requires a new setup.</p>\n<p>The BLS12-381 Solidity issue affects deployed contracts. According to the advisory, if the chain has no precompile at the expected address, the EVM treats the call as successful and returns no data, and the old verifier read its own input as the result. In a local test with v0.16.5, 46 of 100 proofs with a wrong public input were accepted under Cancun rules, against 0 of 100 under Prague rules. Affected contracts on chains without EIP-2537 should be retired, while Ethereum mainnet has had the precompiles since Pectra.</p>\n<h2>Breaking changes and companion release</h2>\n<p>Many circuits get new constraint systems, so teams using an affected gadget must recompile the circuit, run a new setup, and redeploy the verifier. Keys made with an affected version stay vulnerable after upgrading the library. The release also requires Go 1.27.5.</p>\n<p>The same day, <a href=\"https://github.com/Consensys/gnark-crypto/releases/tag/v0.23.0\" target=\"_blank\" rel=\"noopener noreferrer\">gnark-crypto v0.23.0</a> fixed two soundness issues of its own: in SHPLONK and FFLONK batch opening, claimed values were not bound to the transcript, and subgroup checks for BW6-761 G2 and BW6-633 G1 accepted some points outside the subgroup. SHPLONK and FFLONK proofs from earlier versions do not verify with v0.23.0, so provers and verifiers must upgrade together. For more on rollups, read our explainer on <a href=\"/blog/ethereum-layer-2-explained/\">Ethereum Layer 2 rollups</a>.</p>"
+}
