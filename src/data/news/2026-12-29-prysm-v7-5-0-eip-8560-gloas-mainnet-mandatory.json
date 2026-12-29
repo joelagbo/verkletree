@@ -1,0 +1,56 @@
+{
+  "slug": "prysm-v7-5-0-eip-8560-gloas-mainnet-mandatory",
+  "title": "Prysm v7.5.0 Is Mandatory: EIP-8560 Attester Slashing Ban on Jan 7 and Gloas on Mainnet",
+  "seoTitle": "Prysm v7.5.0: EIP-8560 Soft Fork and Gloas Mainnet Date",
+  "description": "Offchain Labs shipped Prysm v7.5.0, a mandatory Ethereum client update enforcing EIP-8560 on Jan 7 and scheduling Gloas on mainnet at epoch 505600.",
+  "date": "2026-12-29T07:25:00+01:00",
+  "category": "Clients & Infra",
+  "project": "Prysm",
+  "tags": [
+    "Ethereum",
+    "Prysm",
+    "Offchain Labs",
+    "EIP-8560",
+    "Gloas",
+    "Glamsterdam",
+    "Consensus clients"
+  ],
+  "summary": "Offchain Labs released Prysm v7.5.0 on 29 December 2026 as a mandatory update for mainnet, Sepolia and Hoodi. It enforces EIP-8560 from epoch 501248 on 7 January 2027, schedules Gloas on mainnet at epoch 505600 on 26 January, and fixes keystore password handling with a downgrade warning.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Prysm v7.5.0 release notes (GitHub)",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0"
+    },
+    {
+      "label": "EIP-8560: Temporarily Disable Attester Slashings",
+      "url": "https://eips.ethereum.org/EIPS/eip-8560"
+    },
+    {
+      "label": "Prysm per-network attester slashing epoch PR #18127 (GitHub)",
+      "url": "https://github.com/OffchainLabs/prysm/pull/18127"
+    },
+    {
+      "label": "Prysm reject-attester-slashings flag PR #18004 (GitHub)",
+      "url": "https://github.com/OffchainLabs/prysm/pull/18004"
+    },
+    {
+      "label": "Prysm Gloas mainnet schedule PR #18084 (GitHub)",
+      "url": "https://github.com/OffchainLabs/prysm/pull/18084"
+    },
+    {
+      "label": "Prysm keystore password normalization PR #17969 (GitHub)",
+      "url": "https://github.com/OffchainLabs/prysm/pull/17969"
+    },
+    {
+      "label": "Prysm EIP-8365 PR #17679 (GitHub)",
+      "url": "https://github.com/OffchainLabs/prysm/pull/17679"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "layer-1-vs-layer-2",
+    "crypto-wallet-security-guide",
+    "ethereum-layer-2-explained"
+  ],
+  "content": "<p>Offchain Labs released <a href=\"https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0\" target=\"_blank\" rel=\"noopener noreferrer\">Prysm v7.5.0</a> on 29 December 2026 and marked it <strong>mandatory</strong> for every mainnet, Sepolia and Hoodi beacon node and validator client. The update brings Prysm into line with the other consensus clients on the two Ethereum changes scheduled for January: the EIP-8560 soft fork that disables attester slashings on 7 January 2027 and the Gloas (Glamsterdam) upgrade on mainnet on 26 January 2027.</p>\n<h2>Attester slashings rejected from 7 January</h2>\n<p>Prysm implements <a href=\"https://eips.ethereum.org/EIPS/eip-8560\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8560</a> through a hidden <code>--reject-attester-slashings</code> flag that is enabled by default (<a href=\"https://github.com/OffchainLabs/prysm/pull/18004\" target=\"_blank\" rel=\"noopener noreferrer\">PR #18004</a>). <a href=\"https://github.com/OffchainLabs/prysm/pull/18127\" target=\"_blank\" rel=\"noopener noreferrer\">PR #18127</a> ties it to a new <code>ATTESTER_SLASHINGS_DISABLED_EPOCH</code> config value: epoch 501248 on mainnet (06:27:35 UTC on 7 January), 373880 on Sepolia and 148672 on Hoodi. From that epoch, Prysm rejects blocks containing attester slashings over gossip, never imports them, stops packing them into its own proposals and ignores attester slashings received over gossip. Proposer slashings are unaffected. The release notes warn that a node left on an earlier version keeps accepting such blocks and can end up following a different chain.</p>\n<h2>Gloas scheduled on mainnet</h2>\n<p><a href=\"https://github.com/OffchainLabs/prysm/pull/18084\" target=\"_blank\" rel=\"noopener noreferrer\">PR #18084</a> schedules Gloas at mainnet epoch 505600, which begins at 14:40:23 UTC on 26 January 2027. That matches the epoch already set by <a href=\"/news/lighthouse-v9-0-0-eip-8560-gloas-mainnet/\">Lighthouse v9.0.0</a>, <a href=\"/news/teku-v26-12-1-eip-8560-gloas-mainnet/\">Teku v26.12.1</a> and <a href=\"/news/nimbus-v26-12-1-eip-8560-glamsterdam-mainnet/\">Nimbus v26.12.1</a>. Operators must also run an execution client release that schedules Amsterdam on mainnet. Gloas gossip validation for execution payload envelopes, builder bids and payload attestations now follows the latest spec, and the default <code>--builder-bid-timeout</code> drops from 600ms to 500ms. For context on how the consensus and execution layers fit together, see our explainer on <a href=\"/blog/layer-1-vs-layer-2/\">Layer 1 vs Layer 2</a>.</p>\n<h2>Validator client changes to check first</h2>\n<p>The release carries a downgrade warning. <a href=\"https://github.com/OffchainLabs/prysm/pull/17969\" target=\"_blank\" rel=\"noopener noreferrer\">PR #17969</a> fixes keystore password normalization so non-ASCII characters, such as accented letters or Korean characters, are preserved. Once v7.5.0 saves a wallet, earlier versions report a wrong password for those wallets and the validator client will not start (<a href=\"https://github.com/OffchainLabs/prysm/issues/18171\" target=\"_blank\" rel=\"noopener noreferrer\">issue #18171</a>). ASCII-only passwords are not affected. Keystores using the <code>xor</code> cipher can no longer be imported, and proposer settings with graffiti longer than 32 bytes are now rejected instead of truncated. Our <a href=\"/blog/crypto-wallet-security-guide/\">crypto wallet security guide</a> covers key handling basics.</p>\n<p>Tooling that calls <code>/eth/v1/beacon/blob_sidecars/{block_id}</code> should move to <code>/eth/v1/beacon/blobs/{block_id}</code>, since the old endpoint answers 400 for Gloas blocks (<a href=\"https://github.com/OffchainLabs/prysm/pull/18029\" target=\"_blank\" rel=\"noopener noreferrer\">PR #18029</a>).</p>\n<h2>Sync fixes and Heze groundwork</h2>\n<p>Initial sync now caps its target at the current slot, the validator client returns as soon as one beacon node accepts a submission, and the consensus spec moves to v1.7.0-beta.5 with go-libp2p v0.55.0 and blst v0.3.17. Looking further ahead, Prysm adds code for the unscheduled Heze fork, including <a href=\"https://eips.ethereum.org/EIPS/eip-8015\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8015</a> and <a href=\"https://eips.ethereum.org/EIPS/eip-8365\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8365</a>, which stops new validators with BLS <code>0x00</code> withdrawal credentials (<a href=\"https://github.com/OffchainLabs/prysm/pull/17679\" target=\"_blank\" rel=\"noopener noreferrer\">PR #17679</a>).</p>"
+}
