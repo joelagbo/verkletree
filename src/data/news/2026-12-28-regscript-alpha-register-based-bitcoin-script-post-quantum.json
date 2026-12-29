@@ -1,0 +1,49 @@
+{
+  "slug": "regscript-alpha-register-based-bitcoin-script-post-quantum",
+  "title": "Jeremy Rubin Releases RegScript Alpha, a Register-Based Bitcoin Script Proposal for Post-Quantum Signatures",
+  "seoTitle": "RegScript Alpha: Register-Based Bitcoin Script for Post-Quantum Signatures",
+  "description": "Jeremy Rubin released an alpha of RegScript, a draft register-based Bitcoin Script upgrade with Lean proofs, aimed at post-quantum signature checks.",
+  "date": "2026-12-28T10:35:00+01:00",
+  "category": "Protocol",
+  "project": "Bitcoin",
+  "tags": [
+    "Bitcoin",
+    "RegScript",
+    "Jeremy Rubin",
+    "Bitcoin Script",
+    "Post-quantum",
+    "BIP 360",
+    "P2MR",
+    "Lean 4",
+    "SLH-DSA"
+  ],
+  "summary": "Bitcoin developer Jeremy Rubin published an alpha of RegScript on 28 December 2026, a draft soft-fork proposal for a register-based spending language in a new Pay-to-Merkle-Root leaf version. The release includes draft BIPs, a browser playground, a C11 interpreter, and Lean 4 proofs. It is not active on Bitcoin and would require activation of BIP 360 and RegScript.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Delving Bitcoin: RegScript alpha announcement by Jeremy Rubin",
+      "url": "https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures"
+    },
+    {
+      "label": "RegScript draft BIPs and playground",
+      "url": "https://jeremyrubin.github.io/regscript/index.html"
+    },
+    {
+      "label": "JeremyRubin/regscript source repository",
+      "url": "https://github.com/JeremyRubin/regscript"
+    },
+    {
+      "label": "Draft BIP: P2MR Register Script",
+      "url": "https://github.com/JeremyRubin/regscript/blob/main/register-script.md"
+    },
+    {
+      "label": "BIP 360: Pay-to-Merkle-Root",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "crypto-wallet-security-guide"
+  ],
+  "content": "<p>Bitcoin developer Jeremy Rubin published an alpha of <a href=\"https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures\" target=\"_blank\" rel=\"noopener noreferrer\">RegScript</a> on 28 December 2026. It is a draft proposal for a register-based spending language that would run as a new leaf version of Pay-to-Merkle-Root, the output type in <a href=\"https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki\" target=\"_blank\" rel=\"noopener noreferrer\">BIP 360</a>. It is not active on Bitcoin. The repository says use would require activation of both P2MR and Register Script. For background on the quantum threat, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto and quantum computing</a>.</p>\n<h2>Why a new script language</h2>\n<p>Rubin framed the alpha around cryptographic agility, scaling, and ease of review. Agility means wallets could standardize new signature schemes without a consensus upgrade for each one. Scaling matters because post-quantum signatures can take much more block space. For review, he wants someone comfortable with C to read the interpreter and judge its resource use. He cited Great Script Restoration and Simplicity as influences, while arguing that Simplicity is harder to review and that extending today's Script interpreter adds complexity.</p>\n<p>RegScript works like a small microcontroller. Instructions name their input and destination registers instead of relying on stack positions and operations such as <code>OP_ROLL</code>. The announcement lists 15 registers of up to 520 bytes each, a 520,000-byte budget for declared storage, and up to 64 memory regions with arrays, stacks, and queues. Loops have statically bounded iteration counts. A compute budget is shared across a transaction's RegScript inputs, with a block-wide limit.</p>\n<h2>Post-quantum examples</h2>\n<p>Rubin wrote that a complete verifier for SHRINCS (BXMSS-8) fits in 193 bytes of RegScript, with a 660-byte signature and an 891-byte total witness. The stateless fallback fits in 197 bytes, with a 5,777-byte signature and a 6,012-byte total witness. Both can be run in the <a href=\"https://jeremyrubin.github.io/regscript/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">project playground</a>.</p>\n<p>The <a href=\"https://github.com/JeremyRubin/regscript/blob/main/register-script.md\" target=\"_blank\" rel=\"noopener noreferrer\">draft consensus BIP</a>, marked Draft, says a 182-byte program verifies a standard 7,856-byte SLH-DSA-SHA2-128s signature on the transaction digest. The repository also describes one P2MR output offering a 577-byte witness with a fresh one-time Winternitz key and an 8,205-byte standard SLH-DSA path for replacement or backup recovery.</p>\n<h2>Formal verification and open questions</h2>\n<p>The project includes an executable Lean 4 specification and a generator for a C11 bytecode interpreter. Rubin said that, under documented assumptions, Lean proves the C source model agrees with the specification on acceptance and resource accounting, and that a separate proof covers a compiled RISC-V binary using the Sail processor model. Proofs for x86 and ARM are still in progress.</p>\n<p>Open questions include how much working memory validators should allow, whether compressed programs should be supported, and which operations deserve dedicated opcodes. Rubin said his next priorities are extending the proofs, evaluating feedback, and auditing the interpreter line by line. The <a href=\"https://github.com/JeremyRubin/regscript\" target=\"_blank\" rel=\"noopener noreferrer\">source repository</a> labels several drafts as consensus soft-fork proposals and others as wallet behavior. Until any activation, RegScript remains a proposal for review. See also our <a href=\"/blog/crypto-wallet-security-guide/\">crypto wallet security guide</a>.</p>"
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "bittensor-runtime-603-credited-flow-fixes-circular-gamma",
+  "title": "Bittensor Runtime 603 Fixes Credited-Flow Accounting and Closes Circular Gamma Loophole",
+  "seoTitle": "Bittensor Runtime 603: Credited-Flow Fixes and Pool-Depth Ramp",
+  "description": "Bittensor Runtime 603 is live on Finney mainnet, restoring credited flow on short closes, closing a circular gamma loophole, and adding a pool-depth ramp.",
+  "date": "2026-12-28T11:30:00+01:00",
+  "category": "DePIN & AI",
+  "project": "Bittensor",
+  "tags": [
+    "Bittensor",
+    "Subtensor",
+    "TAO",
+    "Runtime upgrade",
+    "Credited flow",
+    "Emissions",
+    "dTAO",
+    "Crypto AI"
+  ],
+  "summary": "Bittensor's Subtensor team shipped Runtime 603 on 27 December 2026, moving Finney mainnet to spec version 603. The upgrade restores credited flow when shorts close or default, closes a circular gamma loophole that let subnets mint credited flow from each other's emissions, and adds a dormant FlowPriceLiquidityK pool-depth emission ramp.",
+  "readTime": "2 min read",
+  "sources": [
+    {
+      "label": "Subtensor Runtime 603 release notes (GitHub)",
+      "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v603"
+    },
+    {
+      "label": "PR #3566: Release 603 credited-flow fixes, circular gamma, pool-depth ramp",
+      "url": "https://github.com/RaoFoundation/subtensor/pull/3566"
+    },
+    {
+      "label": "The V603 Upgrade (bittensor.com)",
+      "url": "https://bittensor.com/releases/v603-upgrade"
+    },
+    {
+      "label": "PR #3574: Smaller runtimes so upgrades fit into a block",
+      "url": "https://github.com/RaoFoundation/subtensor/pull/3574"
+    },
+    {
+      "label": "Credited-flow design notes (GitHub)",
+      "url": "https://github.com/RaoFoundation/subtensor/blob/main/docs/design/credited-flow.md"
+    },
+    {
+      "label": "Polkadot SDK PR #10151: zstd level 22 runtime compression",
+      "url": "https://github.com/paritytech/polkadot-sdk/pull/10151"
+    },
+    {
+      "label": "bittensor 11.3.18 (PyPI)",
+      "url": "https://pypi.org/project/bittensor/11.3.18/"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "tokenomics-explained",
+    "what-is-depin",
+    "depin-vs-cloud-infrastructure"
+  ],
+  "content": "<p>Bittensor's Subtensor team published <a href=\"https://github.com/RaoFoundation/subtensor/releases/tag/v603\" target=\"_blank\" rel=\"noopener noreferrer\">Runtime 603</a> on 27 December 2026, moving the chain's runtime from spec version 602 to 603 while keeping transaction version 3. A query of the public Finney mainnet endpoint on 28 December returned spec version 603, which indicates the upgrade is live. The release fixes two accounting flaws in the network's credited-flow emission system and adds a new, dormant hyperparameter that governance can use to tie emissions to pool depth. For background on how emission rules shape a network's incentives, see our guide to <a href=\"/blog/tokenomics-explained/\">tokenomics</a>.</p>\n<h2>Short covers now restore credited flow</h2>\n<p>According to <a href=\"https://github.com/RaoFoundation/subtensor/pull/3566\" target=\"_blank\" rel=\"noopener noreferrer\">pull request #3566</a>, opening a short still debits FlowNet right away, so credited flow, written as R, falls while the position is open. Under the old logic, a finished short round trip could look like weeks of outflow. Runtime 603 credits FlowNet and restores R as soon as a short is closed or defaulted, matching how cash-borrow repayments already worked. Pending covers still count toward the short open-interest cap, but they no longer subtract from reported U or R. Cover credit is also clamped to at most 100% of the remaining opening debit, even if <code>FlowCoverCapBps</code> is set above 10,000. No storage migration is needed: at upgrade, each subnet's credited flow rises by its current pending covers.</p>\n<h2>Circular gamma loophole closed</h2>\n<p>The second fix targets a way to mint credited flow from nothing. Two subnets with pending, unmatured inflows could spend emissions on each other's gamma and gain credited flow on both sides. Emission-funded gamma sales now debit through <code>flow_borrow_out</code> instead of <code>flow_out</code>, which lowers N and R without retiring withheld stake. The PR adds a regression test showing that two subnets with roughly 100 TAO of pending inflows each now net close to zero, or slightly negative after swap fees.</p>\n<h2>New pool-depth emission ramp</h2>\n<p>The release adds <code>FlowPriceLiquidityK</code>, a root-settable value in rao exposed through <code>AdminUtils.sudo_set_flow_price_liquidity_k</code> at call index 164. It defaults to 0, which leaves it off. When set above zero, the Stage-1 effective price is scaled by <code>SubnetTAO / (SubnetTAO + K)</code>, so shallow subnet pools earn less of the emission weight while flash-buy resistance is kept. The <a href=\"https://bittensor.com/releases/v603-upgrade\" target=\"_blank\" rel=\"noopener noreferrer\">official V603 upgrade page</a> notes that both this ramp and the flow gate stay off until governance turns them on.</p>\n<h2>Smaller runtimes and SDK pairing</h2>\n<p>The release train also includes <a href=\"https://github.com/RaoFoundation/subtensor/pull/3574\" target=\"_blank\" rel=\"noopener noreferrer\">pull request #3574</a>, which compresses runtime blobs with zstd level 22 instead of level 3, following <a href=\"https://github.com/paritytech/polkadot-sdk/pull/10151\" target=\"_blank\" rel=\"noopener noreferrer\">a Polkadot SDK change</a>. The Release 602 runtime shrinks from 3,514,257 bytes to 2,720,834 bytes, well under the roughly 4 MiB block limit an upgrade must fit into. Runtime 603 is paired with <a href=\"https://pypi.org/project/bittensor/11.3.18/\" target=\"_blank\" rel=\"noopener noreferrer\">Python SDK 11.3.18</a>, which requires bittensor-core 0.1.25 or later. Indexers reading <code>getCreditedFlow</code> should now treat reported U as unmatured liquid stake only. The full model is documented in the <a href=\"https://github.com/RaoFoundation/subtensor/blob/main/docs/design/credited-flow.md\" target=\"_blank\" rel=\"noopener noreferrer\">credited-flow design notes</a>. For how Bittensor fits into decentralized infrastructure more broadly, see <a href=\"/blog/what-is-depin/\">What Is DePIN?</a></p>"
+}
