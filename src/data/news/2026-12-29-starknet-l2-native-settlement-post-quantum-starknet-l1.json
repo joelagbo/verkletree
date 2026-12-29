@@ -1,0 +1,48 @@
+{
+  "slug": "starknet-l2-native-settlement-post-quantum-starknet-l1",
+  "title": "Starknet L2 Will Move Settlement From Ethereum to Its Post-Quantum Starknet L1",
+  "seoTitle": "Starknet L2 to Settle on Post-Quantum Starknet L1",
+  "description": "Starknet says its L2 will settle on Starknet L1, a post-quantum base layer with built-in STARK proof verification, delayed state updates and watchtowers.",
+  "date": "2026-12-29T14:30:00+01:00",
+  "category": "Layer 2",
+  "project": "Starknet",
+  "tags": [
+    "Starknet",
+    "Starknet L1",
+    "StarkWare",
+    "Post-quantum",
+    "STARK proofs",
+    "Settlement",
+    "ZK rollups"
+  ],
+  "summary": "In a 29 December 2026 post, Starknet said Starknet L2 will move settlement from Ethereum to Starknet L1, a post-quantum base layer with protocol-level STARK verification, delayed state updates and opt-in watchtowers. L1 testnet is targeted for mid-January 2027 and mainnet for Q1 2027.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Inside Starknet L1: A Post-Quantum Settlement Layer For Blockchains (Starknet)",
+      "url": "https://www.starknet.io/L1/blog/inside-starknet-l1-a-post-quantum-settlement-layer-for-blockchains/"
+    },
+    {
+      "label": "Starknet announcement post (X)",
+      "url": "https://x.com/Starknet/status/2137898072655180110"
+    },
+    {
+      "label": "Starknet post-quantum roadmap (StarkWare)",
+      "url": "https://quantum.starkware.co/roadmap"
+    },
+    {
+      "label": "Starknet L1 design principles (Starknet)",
+      "url": "https://www.starknet.io/L1/blog/starknet-l1-design-principles/"
+    },
+    {
+      "label": "Starknet L1 consensus and finality (Starknet)",
+      "url": "https://www.starknet.io/L1/blog/starknet-l1-consensus-and-finality/"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "optimistic-vs-zk-rollups",
+    "layer-1-vs-layer-2",
+    "crypto-vs-quantum-computing"
+  ],
+  "content": "<p>Starknet plans to stop settling on Ethereum. In <a href=\"https://www.starknet.io/L1/blog/inside-starknet-l1-a-post-quantum-settlement-layer-for-blockchains/\" target=\"_blank\" rel=\"noopener noreferrer\">a technical post published on 29 December 2026</a>, the Starknet team said Starknet L2 will move its settlement to Starknet L1, a new post-quantum base layer now in development, a few months after that chain launches. The team also <a href=\"https://x.com/Starknet/status/2137898072655180110\" target=\"_blank\" rel=\"noopener noreferrer\">shared the post on X</a>. Applications, DeFi and privacy features stay on Starknet L2, which remains the execution layer, while Starknet L1 becomes the settlement layer and the source of truth for STRK ownership.</p>\n<h2>How native settlement would work</h2>\n<p>Today Starknet L2 settles by sending a STARK proof of its state transition to a smart contract on Ethereum, which verifies the proof and updates the recorded state. Starknet L1 has no smart contracts, so the team says proof verification will be built directly into the protocol, which it calls native settlement. An L2 sends a settlement transaction carrying a STARK proof that its blocks executed correctly, plus the data needed for the new state. If the proof is valid, the update takes effect only after a protocol-enforced delay, and tokens move between L1 and L2 over a trustless bridge.</p>\n<p>The post stresses that both STARK proofs and every signature on Starknet L1 rely only on hash functions. According to the <a href=\"https://quantum.starkware.co/roadmap\" target=\"_blank\" rel=\"noopener noreferrer\">Starknet post-quantum roadmap</a>, the L1 code already includes the SLH-DSA hash-based signature scheme and is planned to launch with more than one scheme, so accounts can switch if one weakens.</p>\n<h2>Delays and watchtowers for whole networks</h2>\n<p>The <a href=\"https://www.starknet.io/L1/blog/starknet-l1-design-principles/\" target=\"_blank\" rel=\"noopener noreferrer\">first post in the series</a> described delayed transfers and opt-in guardians for individual accounts. The new post extends that model to entire networks. Every L2 state update, and any token it pays out, waits before taking effect, so nobody can rush an update through. An L2 can opt into a watchtower run by a security team it trusts. The watchtower can raise an alert that lengthens the delay, but it cannot move tokens or change L2 state. Consensus is covered separately in the <a href=\"https://www.starknet.io/L1/blog/starknet-l1-consensus-and-finality/\" target=\"_blank\" rel=\"noopener noreferrer\">22 December post</a>, which describes proof-of-work merged mining with Bitcoin.</p>\n<h2>What changes, and when</h2>\n<p>Nothing changes for Starknet L2 at L1 launch. StarkGate, the bridge between Ethereum and Starknet L2, keeps working, and a temporary bridge run by trusted signers moves STRK between the two Starknet chains until native settlement goes live. The roadmap targets a public L1 testnet in mid-January 2027 and L1 mainnet in the first quarter of 2027, with a white paper still to come and key decisions going to governance votes. The team says the design remains a proposal subject to testing and governance approval, and it pitches Starknet L1 as a settlement layer open to other L2s.</p>\n<h2>Why it matters</h2>\n<p>Starknet is a major Ethereum ZK rollup, and leaving Ethereum settlement would change its security model at the root. For background, see our guides on <a href=\"/blog/optimistic-vs-zk-rollups/\">optimistic vs ZK rollups</a>, <a href=\"/blog/layer-1-vs-layer-2/\">Layer 1 vs Layer 2</a> and <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a>.</p>"
+}
