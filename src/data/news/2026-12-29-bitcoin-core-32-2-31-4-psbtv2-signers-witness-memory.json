@@ -1,0 +1,59 @@
+{
+  "slug": "bitcoin-core-32-2-31-4-psbtv2-signers-witness-memory",
+  "title": "Bitcoin Core v32.2 and v31.4 Released: PSBTv2 Signer Requirement, Leaner Witness Memory and Peer Fixes",
+  "seoTitle": "Bitcoin Core v32.2 and v31.4: PSBTv2 Signers and Fixes",
+  "description": "Bitcoin Core v32.2 and v31.4 ship backported fixes, leaner witness memory use, safer peer disconnects, and a PSBTv2 requirement for external signers.",
+  "date": "2026-12-29T15:55:00+01:00",
+  "category": "Clients & Infra",
+  "project": "Bitcoin Core",
+  "tags": [
+    "Bitcoin",
+    "Bitcoin Core",
+    "PSBT",
+    "BIP 370",
+    "HWI",
+    "Node operators",
+    "Maintenance release"
+  ],
+  "summary": "Bitcoin Core maintainers released v32.2 and v31.4 on 29 December 2026. The maintenance releases change no consensus rules but backport networking, index and build fixes. v32.2 also stores witness stacks more compactly in memory and notes that external signers must support PSBTv2, meaning HWI 2.1.0 or later.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Bitcoin Core v32.2 release (GitHub)",
+      "url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.2"
+    },
+    {
+      "label": "Bitcoin Core v31.4 release (GitHub)",
+      "url": "https://github.com/bitcoin/bitcoin/releases/tag/v31.4"
+    },
+    {
+      "label": "Bitcoin Core v32.2 release notes",
+      "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-32.2.md"
+    },
+    {
+      "label": "Bitcoin Core v31.4 release notes",
+      "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-31.4.md"
+    },
+    {
+      "label": "Bitcoin Core 32.2 signed binaries",
+      "url": "https://bitcoincore.org/bin/bitcoin-core-32.2/"
+    },
+    {
+      "label": "Witness stack serialization PR #36895 (GitHub)",
+      "url": "https://github.com/bitcoin/bitcoin/pull/36895"
+    },
+    {
+      "label": "HWI 2.1.0 release (GitHub)",
+      "url": "https://github.com/bitcoin-core/HWI/releases/tag/2.1.0"
+    },
+    {
+      "label": "BIP 370: PSBT Version 2",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0370.mediawiki"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-wallet-security-guide",
+    "what-is-a-blockchain"
+  ],
+  "content": "<p>Bitcoin Core maintainers published two maintenance releases on 29 December 2026: <a href=\"https://github.com/bitcoin/bitcoin/releases/tag/v32.2\" target=\"_blank\" rel=\"noopener noreferrer\">Bitcoin Core v32.2</a> for the current release line and <a href=\"https://github.com/bitcoin/bitcoin/releases/tag/v31.4\" target=\"_blank\" rel=\"noopener noreferrer\">Bitcoin Core v31.4</a> for the previous one. Neither release changes consensus rules. Both bundle backported networking, indexing, build and test fixes, and v32.2 also tightens memory use for transactions and clarifies a wallet compatibility change around Partially Signed Bitcoin Transactions (PSBTs). The project asks users to download signed, deterministically built binaries from <a href=\"https://bitcoincore.org/bin/bitcoin-core-32.2/\" target=\"_blank\" rel=\"noopener noreferrer\">bitcoincore.org</a> rather than the links GitHub generates.</p>\n<h2>External signers now need PSBTv2 support</h2>\n<p>Bitcoin Core 32.1 switched <code>createpsbt</code>, <code>walletcreatefundedpsbt</code>, <code>converttopsbt</code> and <code>psbtbumpfee</code> to create version 2 PSBTs by default, following <a href=\"https://github.com/bitcoin/bips/blob/master/bip-0370.mediawiki\" target=\"_blank\" rel=\"noopener noreferrer\">BIP 370</a>. The <a href=\"https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-32.2.md\" target=\"_blank\" rel=\"noopener noreferrer\">v32.2 release notes</a> spell out the consequence: nodes started with an external signer through <code>-signer=&lt;cmd&gt;</code> must use signing software that understands PSBTv2. For HWI users that means <a href=\"https://github.com/bitcoin-core/HWI/releases/tag/2.1.0\" target=\"_blank\" rel=\"noopener noreferrer\">HWI 2.1.0</a> or later. The hardware wallet itself does not need to support PSBTv2, only the tool that talks to it. Separately, <a href=\"https://github.com/bitcoin/bitcoin/pull/36539\" target=\"_blank\" rel=\"noopener noreferrer\">PR #36539</a> makes the GUI produce version 0 PSBTs again, including for watch-only fee bumps and external signer flows in Bitcoin-Qt. Our <a href=\"/blog/crypto-wallet-security-guide/\" >crypto wallet security guide</a> explains why hardware signing setups matter.</p>\n<h2>Leaner witness storage and safer peer handling</h2>\n<p>The most significant code change in v32.2 is <a href=\"https://github.com/bitcoin/bitcoin/pull/36895\" target=\"_blank\" rel=\"noopener noreferrer\">PR #36895</a>, which stores each witness stack as a single serialized buffer instead of a vector of separately allocated byte vectors. The old layout cost a 24-byte object and an allocation for every non-empty element, which made it possible to craft transactions that consume a large amount of memory once deserialized. Witness elements are now read through on-the-fly deserialization.</p>\n<p>Both releases include <a href=\"https://github.com/bitcoin/bitcoin/pull/36894\" target=\"_blank\" rel=\"noopener noreferrer\">PR #36894</a>, which disconnects only the misbehaving peer instead of every peer sharing its IP address. That matters for inbound connections arriving through Tor exit nodes, where an attacker sharing an exit could previously get honest peers dropped. <a href=\"https://github.com/bitcoin/bitcoin/pull/36716\" target=\"_blank\" rel=\"noopener noreferrer\">PR #36716</a> limits <code>select()</code> exception monitoring to sockets that are still connecting, and v32.2 adds <a href=\"https://github.com/bitcoin/bitcoin/pull/36800\" target=\"_blank\" rel=\"noopener noreferrer\">PR #36800</a>, which correctly parses 16-bit NAT-PMP result codes in the PCP fallback path.</p>\n<h2>Index and build fixes</h2>\n<p>On v32.2, <a href=\"https://github.com/bitcoin/bitcoin/pull/36948\" target=\"_blank\" rel=\"noopener noreferrer\">PR #36948</a> makes indexes save their progress during early flushes. Without it, a pruned node bootstrapped with assumeutxo could leave an index tip so far behind that it needed blocks already pruned when it restarted. Both releases also refresh DNS seed sources, update the asmap data URL and add BIP 389 multipath descriptors and BIP 394 rawtr descriptors to the documented BIP list.</p>\n<p>Node operators on the 32.x or 31.x lines can upgrade by shutting down cleanly and replacing the binaries. New to running a node? Start with our primer on <a href=\"/blog/what-is-a-blockchain/\">what a blockchain is</a>.</p>"
+}
