@@ -1,0 +1,50 @@
+{
+  "slug": "vitalik-updated-eip-8141-frames-post-quantum-default-accounts",
+  "title": "Vitalik Details Revised EIP-8141 Frames Plan for Quantum-Safe Ethereum Accounts",
+  "seoTitle": "EIP-8141 Frames: Ethereum's Quantum-Safe Account Plan",
+  "description": "Vitalik Buterin detailed a revised EIP-8141 Frames plan for quantum-safe Ethereum accounts, with a leanSPHINCS default account and one-step ECDSA upgrades.",
+  "date": "2026-12-30T18:20:00+01:00",
+  "category": "Protocol",
+  "project": "Ethereum",
+  "tags": [
+    "Ethereum",
+    "EIP-8141",
+    "Frames",
+    "Account abstraction",
+    "Post-quantum",
+    "leanSPHINCS",
+    "EIP-8288",
+    "Vitalik Buterin"
+  ],
+  "summary": "On 30 December 2026 Vitalik Buterin explained a significantly updated EIP-8141 Frames design: an enshrined default account that verifies leanSPHINCS signatures, one-transaction upgrades from ECDSA, custom authenticators, and alpha EVM post-quantum verifiers ahead of EIP-8288.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Vitalik Buterin thread on the updated EIP-8141 plan (X)",
+      "url": "https://x.com/VitalikButerin/status/2138304053960679587"
+    },
+    {
+      "label": "EIP-8141: Frame Transaction (Ethereum EIPs)",
+      "url": "https://eips.ethereum.org/EIPS/eip-8141"
+    },
+    {
+      "label": "EIP-8288 (Ethereum EIPs)",
+      "url": "https://eips.ethereum.org/EIPS/eip-8288"
+    },
+    {
+      "label": "evm-pq-verifiers alpha repository (GitHub)",
+      "url": "https://github.com/nconsigny/evm-pq-verifiers"
+    },
+    {
+      "label": "Vitalik Buterin post on alpha EVM verifiers (X)",
+      "url": "https://x.com/VitalikButerin/status/2138306704278475155"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree",
+    "ethereum-layer-2-explained",
+    "web3-explained"
+  ],
+  "content": "<p>Vitalik Buterin has laid out a heavily revised plan for moving Ethereum's execution layer to quantum-safe accounts. In <a href=\"https://x.com/VitalikButerin/status/2138304053960679587\" target=\"_blank\" rel=\"noopener noreferrer\">a detailed thread on 30 December 2026</a>, he said the proposal built around <a href=\"https://eips.ethereum.org/EIPS/eip-8141\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8141 (Frame Transaction)</a> was \"very significantly updated\" after a month of feedback. The EIP lists a dozen authors, including lightclient, Felix Lange, Yoav Weiss and Toni Wahrstaetter.</p><h2>A transaction becomes a series of calls</h2><p>Buterin's one-line summary of Frames is that a transaction is a series of calls. Proof frames verify signatures in a sandbox. Verify frames let later frames send from the account and pay fees. Default frames run in the EVM, and sender frames do what the user actually wants. Today these rules are hardcoded for ECDSA accounts. With Frames, users can keep a default setup or customize authentication, execution and transaction structure on separate axes, which also opens the door to batching and gas sponsorship.</p><h2>The default account</h2><p>The centerpiece is an enshrined default account, currently planned as the equivalent of a precompile at a fixed address. It verifies a leanSPHINCS hash-based signature, supports ERC-721, ERC-1155 and ERC-1271 hooks, and allows key rotation or upgrades. Upgrading an existing ECDSA wallet takes one transaction signed by both the old and new keys, which writes a delegation marker and stores the new key hash in a keystore contract. New accounts can skip ECDSA entirely through a fixed initcode template, which gives a standard way to derive an address from a post-quantum key across every chain that adopts Frames.</p><p>Users can also swap the authenticator for a contract that verifies SLH-DSA, ML-DSA or a mixed-algorithm multisig. For older contracts that rely on ECRECOVER for offchain signatures such as permit2, the plan lets smart contracts vouch for a hash so ECRECOVER accepts a dummy signature.</p><h2>Gas costs and next steps</h2><p>Buterin <a href=\"https://x.com/VitalikButerin/status/2138306704278475155\" target=\"_blank\" rel=\"noopener noreferrer\">also pointed to</a> <a href=\"https://github.com/nconsigny/evm-pq-verifiers\" target=\"_blank\" rel=\"noopener noreferrer\">alpha EVM verifiers</a> for major post-quantum signature schemes, noting that verification of that code is still ongoing. He said their gas costs sit only slightly above the calldata floor of 48 gas per byte for proof frames, and called them short-term crutches. His stated hope is that <a href=\"https://eips.ethereum.org/EIPS/eip-8288\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8288</a> arrives within about six months, bringing costs to roughly 20,000 to 40,000 gas for any signature algorithm by wrapping it in a leanPCS STARK.</p><h2>Why it matters</h2><p>Quantum planning dominated today's news, from <a href=\"/news/bnb-chain-2027-tech-roadmap-new-l1-h2-mainnet-post-quantum-phases/\">BNB Chain's phased roadmap</a> to <a href=\"/news/bittensor-exploit-forged-risc-zero-proofs-runtime-606-607/\">Bittensor's migration exploit</a>, a reminder that upgrade paths need care. Ethereum's approach folds post-quantum safety into account abstraction instead of bolting on a separate system. Our guides to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a>, <a href=\"/blog/what-is-a-verkle-tree/\">Verkle trees</a> and <a href=\"/blog/ethereum-layer-2-explained/\">Ethereum layer 2s</a> cover the wider roadmap.</p>"
+}
