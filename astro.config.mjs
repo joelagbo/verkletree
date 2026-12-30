@@ -57,6 +57,9 @@ export default defineConfig({
         } else if (pathname.startsWith("/category/")) {
           changefreq = "weekly";
           priority = 0.75;
+        } else if (pathname === "/glossary/") {
+          changefreq = "monthly";
+          priority = 0.8;
         } else if (pathname === "/contact/") {
           changefreq = "yearly";
           priority = 0.6;

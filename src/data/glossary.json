@@ -1,0 +1,422 @@
+[
+  {
+    "id": "address",
+    "term": "Address",
+    "definition": "An address is a public identifier, derived from a public key, that can receive assets on a blockchain. It works like a public account number that you can share, while the private key behind it stays secret.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "airdrop",
+    "term": "Airdrop",
+    "definition": "An airdrop is a distribution of tokens to selected wallets, often to reward early users or bootstrap a community. Some projects run points programs first and distribute tokens later.",
+    "guide": "/blog/ico-vs-ieo-vs-ido/",
+    "guideTitle": "ICO vs IEO vs IDO"
+  },
+  {
+    "id": "automated-market-maker",
+    "term": "Automated market maker (AMM)",
+    "definition": "An automated market maker is a decentralized exchange design that prices trades from the balances of tokens in a liquidity pool, instead of matching buyers and sellers on an order book.",
+    "guide": "/blog/amm-vs-order-book-dex-vs-cex/",
+    "guideTitle": "AMM vs Order Book"
+  },
+  {
+    "id": "blob",
+    "term": "Blob",
+    "definition": "A blob is a temporary data package introduced by EIP-4844 in Ethereum's Dencun upgrade on March 13, 2024. Blobs give rollups a separate, cheaper place to post data, with their own fee market, and are pruned after about 18 days.",
+    "guide": "/blog/ethereum-layer-2-explained/",
+    "guideTitle": "Ethereum Layer 2 Explained"
+  },
+  {
+    "id": "block",
+    "term": "Block",
+    "definition": "A block is a batch of transactions added to a blockchain. Each block references the block before it, which links the chain together.",
+    "guide": "/blog/what-is-a-blockchain/",
+    "guideTitle": "What Is a Blockchain?"
+  },
+  {
+    "id": "blockchain",
+    "term": "Blockchain",
+    "definition": "A blockchain is a shared ledger of transactions, grouped into blocks that are linked in order using cryptographic hashes. Many independent nodes keep copies of the ledger and agree on its contents.",
+    "guide": "/blog/what-is-a-blockchain/",
+    "guideTitle": "What Is a Blockchain?"
+  },
+  {
+    "id": "bridge",
+    "term": "Bridge",
+    "definition": "A bridge is a system that moves assets or messages between blockchains, often by locking tokens on one chain and issuing a representation on another. Bridge contracts have been frequent targets of exploits.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "centralized-exchange",
+    "term": "Centralized exchange (CEX)",
+    "definition": "A centralized exchange is a trading platform run by a company that holds user funds and matches orders, usually on an order book. Users rely on the company to custody their assets.",
+    "guide": "/blog/amm-vs-order-book-dex-vs-cex/",
+    "guideTitle": "AMM vs Order Book"
+  },
+  {
+    "id": "consensus-mechanism",
+    "term": "Consensus mechanism",
+    "definition": "Consensus is how nodes agree on which transactions are valid and in what order, without a central referee. The two best-known mechanisms are proof of work and proof of stake.",
+    "guide": "/blog/what-is-a-blockchain/",
+    "guideTitle": "What Is a Blockchain?"
+  },
+  {
+    "id": "dao",
+    "term": "DAO",
+    "definition": "A decentralized autonomous organization (DAO) is a group that coordinates decisions through smart contracts and, often, governance tokens. Members can propose and vote on changes such as treasury spending or protocol upgrades.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "dapp",
+    "term": "dApp",
+    "definition": "A dApp, or decentralized application, is an application whose core logic runs in smart contracts. The interface is usually a normal website or mobile app, while the back end is a set of contracts on a blockchain.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "data-availability",
+    "term": "Data availability",
+    "definition": "Data availability means the data needed to reconstruct a rollup's state was published and could be accessed when it was needed. A proposed state change can be trusted only if others can independently check the data behind it.",
+    "guide": "/blog/what-are-blockchain-rollups/",
+    "guideTitle": "What Are Blockchain Rollups?"
+  },
+  {
+    "id": "decentralized-exchange",
+    "term": "Decentralized exchange (DEX)",
+    "definition": "A decentralized exchange lets users trade tokens directly from their wallets through smart contracts, without handing custody to a company. Most DEXs use automated market makers and liquidity pools.",
+    "guide": "/blog/amm-vs-order-book-dex-vs-cex/",
+    "guideTitle": "AMM vs Order Book"
+  },
+  {
+    "id": "defi",
+    "term": "DeFi",
+    "definition": "Decentralized finance (DeFi) covers financial applications such as trading, lending, borrowing, and earning yield that run through smart contracts instead of banks or brokers. Users connect a wallet and interact directly with protocols.",
+    "guide": "/blog/what-is-defi/",
+    "guideTitle": "What Is DeFi?"
+  },
+  {
+    "id": "depin",
+    "term": "DePIN",
+    "definition": "Decentralized physical infrastructure networks (DePIN) use tokens to coordinate people who deploy real-world hardware, such as wireless hotspots, storage drives, GPUs, or sensors, and reward them for providing services.",
+    "guide": "/blog/what-is-depin/",
+    "guideTitle": "What Is DePIN?"
+  },
+  {
+    "id": "dollar-cost-averaging",
+    "term": "Dollar cost averaging (DCA)",
+    "definition": "Dollar cost averaging is an investing approach where you buy a fixed amount of an asset on a regular schedule, such as weekly or monthly, regardless of its price. You buy more units when prices are low and fewer when prices are high.",
+    "guide": "/blog/dollar-cost-averaging-crypto/",
+    "guideTitle": "Dollar Cost Averaging (DCA) in Crypto"
+  },
+  {
+    "id": "dyor",
+    "term": "DYOR",
+    "definition": "DYOR means \"do your own research\": checking a crypto project's team, code, token design, and risks before using it or buying its token, rather than relying on promotion or hype.",
+    "guide": "/blog/how-to-do-your-own-research-crypto/",
+    "guideTitle": "How to Do Your Own Research (DYOR)"
+  },
+  {
+    "id": "finality",
+    "term": "Finality",
+    "definition": "Finality describes the point at which a block is very unlikely to be reversed. On proof of work chains finality is probabilistic, so services often wait for several confirmations before treating a large payment as settled.",
+    "guide": "/blog/what-is-a-blockchain/",
+    "guideTitle": "What Is a Blockchain?"
+  },
+  {
+    "id": "fraud-proof",
+    "term": "Fraud proof",
+    "definition": "A fraud proof is submitted only if someone challenges a rollup's proposed state root. Optimistic rollups assume batches are correct and rely on these challenges during a dispute window to catch invalid results.",
+    "guide": "/blog/what-are-blockchain-rollups/",
+    "guideTitle": "What Are Blockchain Rollups?"
+  },
+  {
+    "id": "gas",
+    "term": "Gas",
+    "definition": "Gas is the fee paid to process a transaction on a blockchain. Fees pay the validators or miners who process transactions and prevent spam, and on Ethereum they depend on how much computation a transaction uses and how busy the network is.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "hardware-wallet",
+    "term": "Hardware wallet",
+    "definition": "A hardware wallet is a physical device that keeps private keys offline and signs transactions on the device. It is a form of self-custody often used to protect larger amounts.",
+    "guide": "/blog/crypto-wallet-security-guide/",
+    "guideTitle": "Crypto Wallet Security Guide"
+  },
+  {
+    "id": "ico",
+    "term": "ICO",
+    "definition": "An initial coin offering (ICO) is a token sale run by the project team itself. ICOs opened token sales to a wide audience, but weak vetting and scams led to heavy scrutiny.",
+    "guide": "/blog/ico-vs-ieo-vs-ido/",
+    "guideTitle": "ICO vs IEO vs IDO"
+  },
+  {
+    "id": "ido",
+    "term": "IDO",
+    "definition": "An initial DEX offering (IDO) is a token sale held on a decentralized launchpad, after which the token typically becomes tradable on a decentralized exchange. Participants usually connect a self-custody wallet.",
+    "guide": "/blog/ico-vs-ieo-vs-ido/",
+    "guideTitle": "ICO vs IEO vs IDO"
+  },
+  {
+    "id": "ieo",
+    "term": "IEO",
+    "definition": "An initial exchange offering (IEO) is a token sale run on a centralized exchange's launchpad. The exchange typically reviews the project and hosts the sale for its users.",
+    "guide": "/blog/ico-vs-ieo-vs-ido/",
+    "guideTitle": "ICO vs IEO vs IDO"
+  },
+  {
+    "id": "impermanent-loss",
+    "term": "Impermanent loss",
+    "definition": "Impermanent loss is the difference between the value of a liquidity position and the value you would have had if you had simply held the tokens you deposited. It happens because the pool rebalances as prices change.",
+    "guide": "/blog/what-is-a-liquidity-pool/",
+    "guideTitle": "What Is a Liquidity Pool?"
+  },
+  {
+    "id": "layer-1",
+    "term": "Layer 1",
+    "definition": "Layer 1 is the base blockchain, such as Ethereum or Bitcoin, which provides consensus, data availability, and final settlement. Layer 2 networks run on top of it.",
+    "guide": "/blog/what-is-layer-2/",
+    "guideTitle": "What Is a Layer 2?"
+  },
+  {
+    "id": "layer-2",
+    "term": "Layer 2",
+    "definition": "A Layer 2 is a network that processes transactions outside a base blockchain and then posts data or proofs back to it, aiming for lower fees and higher throughput while relying on the base chain for security.",
+    "guide": "/blog/what-is-layer-2/",
+    "guideTitle": "What Is a Layer 2?"
+  },
+  {
+    "id": "liquidity-pool",
+    "term": "Liquidity pool",
+    "definition": "A liquidity pool is a smart contract holding reserves of two or more tokens that traders swap against. Liquidity providers deposit tokens, receive LP tokens representing their share, and earn a portion of trading fees.",
+    "guide": "/blog/what-is-a-liquidity-pool/",
+    "guideTitle": "What Is a Liquidity Pool?"
+  },
+  {
+    "id": "merkle-tree",
+    "term": "Merkle tree",
+    "definition": "A Merkle tree summarizes many pieces of data, such as all transactions in a block, with one root hash. Each parent node is the hash of its children, so a proof of one leaf includes the sibling hashes along the path to the root.",
+    "guide": "/blog/what-is-a-blockchain/",
+    "guideTitle": "What Is a Blockchain?"
+  },
+  {
+    "id": "nft",
+    "term": "NFT",
+    "definition": "A non-fungible token (NFT) is a unique token that can represent ownership or authenticity of a digital or physical item, such as art, collectibles, game items, or tickets. An NFT records who owns the token, but it does not automatically grant copyright in the underlying work.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "node",
+    "term": "Node",
+    "definition": "A node is a computer that stores and verifies blockchain data. Nodes check transactions and blocks against the network's rules and share valid data with peers.",
+    "guide": "/blog/what-is-a-blockchain/",
+    "guideTitle": "What Is a Blockchain?"
+  },
+  {
+    "id": "optimistic-rollup",
+    "term": "Optimistic rollup",
+    "definition": "An optimistic rollup posts batches to the base chain and assumes them valid unless challenged. If a challenge succeeds during the dispute window, a fraud proof shows the batch was invalid.",
+    "guide": "/blog/optimistic-vs-zk-rollups/",
+    "guideTitle": "Optimistic Rollups vs ZK Rollups"
+  },
+  {
+    "id": "oracle",
+    "term": "Oracle",
+    "definition": "An oracle is a service that brings outside data, such as asset prices, onto a blockchain, because smart contracts cannot fetch data from the internet on their own.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "order-book",
+    "term": "Order book",
+    "definition": "An order book is a list of buy orders (bids) and sell orders (asks) for a trading pair, organized by price. A matching engine pairs compatible orders, usually by best price and then by the earliest order at that price.",
+    "guide": "/blog/amm-vs-order-book-dex-vs-cex/",
+    "guideTitle": "AMM vs Order Book"
+  },
+  {
+    "id": "post-quantum-cryptography",
+    "term": "Post-quantum cryptography",
+    "definition": "Post-quantum cryptography refers to cryptographic schemes designed to resist attacks from quantum computers, including hash-based signatures. NIST runs a Post-Quantum Cryptography project to standardize such schemes.",
+    "guide": "/blog/crypto-vs-quantum-computing/",
+    "guideTitle": "Crypto vs Quantum Computing"
+  },
+  {
+    "id": "private-key",
+    "term": "Private key",
+    "definition": "A private key is a secret that authorizes transactions from an address. Whoever holds the private key controls the account, and losing it with no backup can mean losing access permanently.",
+    "guide": "/blog/crypto-wallet-security-guide/",
+    "guideTitle": "Crypto Wallet Security Guide"
+  },
+  {
+    "id": "proof-of-stake",
+    "term": "Proof of stake",
+    "definition": "Proof of stake is a consensus method in which participants called validators lock up (stake) tokens as collateral and can lose part of it if they act dishonestly. Ethereum has used proof of stake since September 2022.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "proof-of-work",
+    "term": "Proof of work",
+    "definition": "Proof of work is a consensus method, used by Bitcoin, in which participants called miners spend computing power to compete for the right to add blocks.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "pump-and-dump",
+    "term": "Pump and dump",
+    "definition": "A pump and dump is a scheme in which organizers buy an asset, promote it to drive the price up, and then sell into the demand they created, leaving later buyers with losses.",
+    "guide": "/blog/crypto-pump-and-dump/",
+    "guideTitle": "Crypto Pump and Dump Schemes"
+  },
+  {
+    "id": "rollup",
+    "term": "Rollup",
+    "definition": "A rollup executes transactions outside the base chain, posts transaction data to it, and uses proofs or challenges on the base chain to confirm results. This lets it rely on the base chain for security.",
+    "guide": "/blog/what-are-blockchain-rollups/",
+    "guideTitle": "What Are Blockchain Rollups?"
+  },
+  {
+    "id": "seed-phrase",
+    "term": "Seed phrase",
+    "definition": "A seed phrase is a list of words, usually 12 or 24, that can restore all the keys in a wallet. Anyone who learns your seed phrase can control your funds.",
+    "guide": "/blog/crypto-wallet-security-guide/",
+    "guideTitle": "Crypto Wallet Security Guide"
+  },
+  {
+    "id": "sequencer",
+    "term": "Sequencer",
+    "definition": "A sequencer orders transactions on a rollup and batches them for posting to the base chain. A centralized sequencer can censor transactions, which is why some rollups offer forced inclusion through the base chain.",
+    "guide": "/blog/optimistic-vs-zk-rollups/",
+    "guideTitle": "Optimistic Rollups vs ZK Rollups"
+  },
+  {
+    "id": "shors-algorithm",
+    "term": "Shor's algorithm",
+    "definition": "Shor's algorithm is a quantum algorithm that could derive a private key from its public key for the signature schemes used by most blockchains today. It is the main quantum threat to crypto signatures.",
+    "guide": "/blog/crypto-vs-quantum-computing/",
+    "guideTitle": "Crypto vs Quantum Computing"
+  },
+  {
+    "id": "slippage",
+    "term": "Slippage",
+    "definition": "Slippage is the difference between the price you expected when you submitted a trade and the price you actually received. Many AMM interfaces let you set a slippage tolerance, the maximum price movement you accept before the trade fails.",
+    "guide": "/blog/amm-vs-order-book-dex-vs-cex/",
+    "guideTitle": "AMM vs Order Book"
+  },
+  {
+    "id": "smart-contract",
+    "term": "Smart contract",
+    "definition": "A smart contract is a program stored on a blockchain that runs when it receives a transaction. Once deployed, its code and stored data can be inspected by anyone, and it follows its rules without an operator approving each action.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "stablecoin",
+    "term": "Stablecoin",
+    "definition": "A stablecoin is a token designed to keep a steady value, usually pegged to the US dollar. Stablecoins are widely used for payments, trading, and moving value between platforms.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "stop-limit-order",
+    "term": "Stop-limit order",
+    "definition": "A stop-limit order is a conditional order that places a limit order once the market reaches a chosen stop price, so it only fills at the limit price or better.",
+    "guide": "/blog/stop-limit-order-vs-stop-loss/",
+    "guideTitle": "Stop-Limit Order vs Stop-Loss Order"
+  },
+  {
+    "id": "stop-loss-order",
+    "term": "Stop-loss order",
+    "definition": "A stop-loss order, often called a stop-market order, places a market order once the stop price is reached, so it prioritizes execution over price.",
+    "guide": "/blog/stop-limit-order-vs-stop-loss/",
+    "guideTitle": "Stop-Limit Order vs Stop-Loss Order"
+  },
+  {
+    "id": "token",
+    "term": "Token",
+    "definition": "A token is an asset created on top of an existing blockchain by a smart contract. Tokens can represent governance rights, a stablecoin, access to a service, or a unique collectible.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "token-generation-event",
+    "term": "Token generation event (TGE)",
+    "definition": "A token generation event is the moment a token is created and first distributed. It is often used as the starting point for vesting schedules.",
+    "guide": "/blog/tokenomics-explained/",
+    "guideTitle": "Tokenomics Explained"
+  },
+  {
+    "id": "tokenomics",
+    "term": "Tokenomics",
+    "definition": "Tokenomics is the design of a token's supply, distribution, vesting, and utility, which shapes how tokens are released and what they are used for.",
+    "guide": "/blog/tokenomics-explained/",
+    "guideTitle": "Tokenomics Explained"
+  },
+  {
+    "id": "validity-proof",
+    "term": "Validity proof",
+    "definition": "A validity proof is a cryptographic proof submitted with a rollup's state update and verified by the base chain. If the proof checks out, the new state is accepted as correct.",
+    "guide": "/blog/what-are-blockchain-rollups/",
+    "guideTitle": "What Are Blockchain Rollups?"
+  },
+  {
+    "id": "verkle-tree",
+    "term": "Verkle tree",
+    "definition": "A Verkle tree is a cryptographic data structure that commits to blockchain state under a single root and proves that data belongs to that state with much smaller proofs than a Merkle tree. It replaces parent hashes with vector commitments.",
+    "guide": "/blog/what-is-a-verkle-tree/",
+    "guideTitle": "What Is a Verkle Tree?"
+  },
+  {
+    "id": "vesting",
+    "term": "Vesting",
+    "definition": "Vesting is the gradual release of locked tokens over time. It exists to stop insiders from selling everything immediately after launch and to keep them committed to the project.",
+    "guide": "/blog/tokenomics-explained/",
+    "guideTitle": "Tokenomics Explained"
+  },
+  {
+    "id": "wallet",
+    "term": "Wallet",
+    "definition": "A crypto wallet manages the private keys that control your assets and signs transactions. The assets themselves live on the blockchain, not inside the wallet.",
+    "guide": "/blog/crypto-wallet-security-guide/",
+    "guideTitle": "Crypto Wallet Security Guide"
+  },
+  {
+    "id": "wallet-drainer",
+    "term": "Wallet drainer",
+    "definition": "A wallet drainer is malicious code, often hosted on a fake website, that tricks users into signing transactions or messages that transfer their assets to an attacker.",
+    "guide": "/blog/crypto-wallet-security-guide/",
+    "guideTitle": "Crypto Wallet Security Guide"
+  },
+  {
+    "id": "web2",
+    "term": "Web2",
+    "definition": "Web2 describes the platform era of the web, from roughly the mid-2000s onward, where platforms store user data, control accounts, and process payments through banks and card networks.",
+    "guide": "/blog/web2-vs-web3/",
+    "guideTitle": "Web2 vs Web3"
+  },
+  {
+    "id": "web3",
+    "term": "Web3",
+    "definition": "Web3 is a model for building internet applications on public blockchains, so that ownership of assets and accounts is recorded on a shared ledger and controlled by cryptographic keys rather than by a single company.",
+    "guide": "/blog/web3-explained/",
+    "guideTitle": "Web3 Explained"
+  },
+  {
+    "id": "witness",
+    "term": "Witness",
+    "definition": "A witness is the proof data that shows a piece of blockchain state belongs under the current state root. Smaller witnesses make it easier for nodes to verify blocks without storing the full state.",
+    "guide": "/blog/what-is-a-verkle-tree/",
+    "guideTitle": "What Is a Verkle Tree?"
+  },
+  {
+    "id": "zk-rollup",
+    "term": "ZK rollup",
+    "definition": "A zero-knowledge (ZK) rollup, also called a validity rollup, attaches a validity proof to each batch. The Layer 1 contract verifies the proof, and withdrawals can be finalized once the proof is verified.",
+    "guide": "/blog/optimistic-vs-zk-rollups/",
+    "guideTitle": "Optimistic Rollups vs ZK Rollups"
+  }
+]
