@@ -1,0 +1,46 @@
+{
+  "slug": "us-government-pqc-guidance-pairing-cryptography-mitigate-immediately-zksync",
+  "title": "US Agencies Flag Pairing-Based Cryptography for Immediate Mitigation in New PQC Guidance",
+  "seoTitle": "US PQC Guidance Targets Pairings, Ed25519: Crypto Impact",
+  "description": "A 30 December US joint statement says pairing-based cryptography needs immediate mitigation and Ed25519 must move to PQC, with direct impact on blockchains.",
+  "date": "2026-12-31T08:50:00+01:00",
+  "category": "ZK & Cryptography",
+  "project": "Post-Quantum Cryptography",
+  "tags": [
+    "Post-quantum",
+    "NIST",
+    "NSA",
+    "CISA",
+    "Pairing-based cryptography",
+    "BLS",
+    "Ed25519",
+    "ZKsync"
+  ],
+  "summary": "On 30 December 2026 ODNI, ONCD, NSA, CISA and NIST named DSA, deprecated Diffie-Hellman groups, pairing-based cryptography and most prime field elliptic curves for accelerated PQC migration. ZKsync says its chains already verify a pairing-free, hash-based proof on every batch.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "USG Follow-Up Joint Statement on Post Quantum Cryptography (NIST)",
+      "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+    },
+    {
+      "label": "ZKsync response to the US guidance (X)",
+      "url": "https://x.com/zksync/status/2138538724036157943"
+    },
+    {
+      "label": "ZKsync: post-quantum proofs live on mainnet (X)",
+      "url": "https://x.com/zksync/status/2135730612216434953"
+    },
+    {
+      "label": "Post-quantum-first migration for banks (Prividium)",
+      "url": "https://prividium.com/newsroom/post-quantum-first-migration-banks"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "ethereum-layer-2-explained",
+    "what-is-a-verkle-tree",
+    "web3-explained"
+  ],
+  "content": "<p>Five US agencies have named the public key algorithms they want retired first, and several sit at the heart of today's blockchains. In a <a href=\"https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography\" target=\"_blank\" rel=\"noopener noreferrer\">follow-up joint statement published on 30 December 2026</a>, the Office of the Director of National Intelligence, the Office of the National Cyber Director, the NSA, CISA and NIST said their assessment from a 2 December statement \"has not changed\": mathematical discoveries by US frontier labs pose a risk to some traditional public key cryptography, and post-quantum migration should be treated with increased urgency.</p><h2>The four algorithm groups</h2><p>The statement lists four families for accelerated migration to NIST's post-quantum standards: DSA, deprecated Diffie-Hellman groups such as IKE groups 22, 23 and 24, elliptic curve pairing-based cryptography, and prime field elliptic curves other than P-384 or P-521, naming EC DH P-256, ECDSA P-256 and Ed25519. It says DSA, the deprecated Diffie-Hellman groups and pairing-based cryptography are the most vulnerable and \"should be mitigated immediately\", while other elliptic curve cryptography should be transitioned quickly. National security systems are pointed to CNSA 2.0.</p><h2>Why crypto engineers are paying attention</h2><p>Pairing-based cryptography is widely used in crypto infrastructure. Ethereum validators sign with BLS aggregate signatures, blob data from EIP-4844 is committed with KZG, and many on-chain zero-knowledge verifiers check Groth16 or KZG-based PLONK proofs. Ed25519 secures accounts on Solana, Sui, Aptos and Cardano. By the statement's wording, secp256k1, the curve behind Bitcoin and Ethereum ECDSA keys, also falls in the fourth group, although it is not named. The guidance targets systems protecting sensitive information, not public blockchains specifically, but it sharpens the timelines protocol teams are already working to.</p><h2>ZKsync says it moved first</h2><p>On 31 December <a href=\"https://x.com/zksync/status/2138538724036157943\" target=\"_blank\" rel=\"noopener noreferrer\">ZKsync welcomed the guidance</a> and said ZKsync Era and Prividium chains mitigated their pairing exposure a week earlier: since 23 December every batch must also pass a hash-based proof that uses no pairings. Its <a href=\"https://x.com/zksync/status/2135730612216434953\" target=\"_blank\" rel=\"noopener noreferrer\">23 December announcement</a> said both chains verify a post-quantum proof on every settled batch, that other ZKsync and Prividium chains can upgrade to do the same, and that delivery came a quarter ahead of plan. The team also pointed to a <a href=\"https://prividium.com/newsroom/post-quantum-first-migration-banks\" target=\"_blank\" rel=\"noopener noreferrer\">Prividium post on post-quantum migration for banks</a>.</p><h2>Where Ethereum stands</h2><p>Ethereum's own migration is under active design. The Izar consensus upgrade replaces BLS validator signatures with hash-based XMSS keys, as covered in our <a href=\"/news/izar-spec-core-5120-ptc-64-churn-xmss-exits/\">brief on the latest Izar spec changes</a>, while execution-layer accounts are addressed by the <a href=\"/news/vitalik-updated-eip-8141-frames-post-quantum-default-accounts/\">revised EIP-8141 Frames plan</a>. For the underlying threat model, read our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a>, and see <a href=\"/blog/ethereum-layer-2-explained/\">Ethereum Layer 2 explained</a> for how rollups such as ZKsync settle proofs on Ethereum.</p>"
+}
