@@ -1,0 +1,62 @@
+{
+  "slug": "izar-spec-core-5120-ptc-64-churn-xmss-exits",
+  "title": "Ethereum Izar Spec Shrinks Core to 5,120 Validators, Doubles PTC and Retunes Churn",
+  "seoTitle": "Ethereum Izar Spec: 5,120 Core, 64 PTC, New Churn Rules",
+  "description": "Ethereum's Izar consensus spec now has a 5,120-validator core, a 64-member PTC and churn tied to core stake, ahead of the post-quantum XMSS migration.",
+  "date": "2026-12-31T07:40:00+01:00",
+  "category": "Protocol",
+  "project": "Ethereum",
+  "tags": [
+    "Ethereum",
+    "Izar",
+    "Consensus specs",
+    "Post-quantum",
+    "XMSS",
+    "Orbit",
+    "Churn limit",
+    "Weak subjectivity"
+  ],
+  "summary": "Between 30 and 31 December 2026, Ethereum consensus-specs maintainers merged Izar changes that cut the core to 5,120 validators, raise the payload timeliness committee to 64, tie churn limits to the core's stake, and shorten withdrawal delays for validators without XMSS keys.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Izar beacon chain specification (ethereum/consensus-specs)",
+      "url": "https://github.com/ethereum/consensus-specs/blob/master/specs/izar/beacon-chain.md"
+    },
+    {
+      "label": "PR #6137: Reduce core size and max attestations per block (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6137"
+    },
+    {
+      "label": "PR #6136: Increase the PTC size to 64 (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6136"
+    },
+    {
+      "label": "PR #6120: Increase deposit churn and max deposits per epoch (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6120"
+    },
+    {
+      "label": "PR #6134: Set exit and consolidation churn limits from the core's stake (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6134"
+    },
+    {
+      "label": "PR #6138: Reduce the unregistered withdrawal delay to 2048 epochs (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6138"
+    },
+    {
+      "label": "PR #6128: Refund legacy deposits as builder withdrawals (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6128"
+    },
+    {
+      "label": "EIP-8558: Post-Quantum Orbit Consensus (Ethereum EIPs)",
+      "url": "https://eips.ethereum.org/EIPS/eip-8558"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree",
+    "ethereum-layer-2-explained",
+    "web3-explained"
+  ],
+  "content": "<p>Ethereum's consensus specification team spent the last day of 2026 reshaping Izar, the consensus-layer upgrade that moves validators to post-quantum signatures. Between 30 and 31 December, maintainers of the <a href=\"https://github.com/ethereum/consensus-specs/blob/master/specs/izar/beacon-chain.md\" target=\"_blank\" rel=\"noopener noreferrer\">ethereum/consensus-specs</a> repository merged more than a dozen pull requests that resize the new validator committees, retune churn limits, and decide what happens to validators who miss the switch. The changes landed after the v1.7.4 release, so client teams will see them in the next spec release.</p><h2>What Izar is</h2><p>The draft Izar spec bundles six EIPs, including <a href=\"https://eips.ethereum.org/EIPS/eip-8530\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8530</a> for post-quantum consensus signatures, <a href=\"https://eips.ethereum.org/EIPS/eip-8558\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8558</a> for post-quantum Orbit consensus, the removal of the sync committee, and a higher 8,192 ETH maximum effective balance. Validators register XMSS hash-based keys, and the attesting set splits into a \"core\" whose votes justify and finalize and a rotating \"orbit\". It follows Gloas, whose ePBS changes reached clients such as <a href=\"/news/lighthouse-v9-0-0-eip-8560-gloas-mainnet/\">Lighthouse v9.0.0</a>. For background on why hash-based signatures matter, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a>.</p><h2>Smaller core, bigger PTC</h2><p><a href=\"https://github.com/ethereum/consensus-specs/pull/6137\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6137</a> cuts the core from 7,168 to 5,120 validators and lets a block carry three slots of attestation signatures instead of four. That caps a block at 576 signatures, about 1.3 MB, with an average near 420 KB. Larger XMSS signatures make block size the binding constraint. Separately, <a href=\"https://github.com/ethereum/consensus-specs/pull/6136\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6136</a> doubles the payload timeliness committee to 64 members, making it harder for an attacker to control a majority of its votes at the cost of up to 32 more payload attestations per slot.</p><h2>Churn now follows the core</h2><p><a href=\"https://github.com/ethereum/consensus-specs/pull/6120\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6120</a> replaces today's limit of 256 ETH and 16 deposits per epoch with a deposit churn of 1/2048 of the core's stake and up to 128 deposits per epoch, so validators who re-enter after Izar are not stuck in a long queue. The tradeoff is a shorter weak subjectivity period: about 2.2 days with at least 4 million ETH in the core, down from over 5 days. <a href=\"https://github.com/ethereum/consensus-specs/pull/6134\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6134</a> also bases exit and consolidation churn on the core's stake, so a full orbit of large validators can no longer shorten that window.</p><h2>Missed registrations and legacy deposits</h2><p>Validators that do not register an XMSS key are exited at the fork. <a href=\"https://github.com/ethereum/consensus-specs/pull/6138\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6138</a> shortens their withdrawal wait from about 73 days to about 9 days (2,048 epochs). <a href=\"https://github.com/ethereum/consensus-specs/pull/6128\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6128</a> refunds deposits sent through legacy deposit contracts via the builder withdrawal queue, and caps builder withdrawals at half of each payload. <a href=\"https://github.com/ethereum/consensus-specs/pull/6135\" target=\"_blank\" rel=\"noopener noreferrer\">PR #6135</a> keeps attester slashings disabled, as in Gloas, to simplify the fork.</p><h2>Why it matters</h2><p>Izar is still a work in progress and its EIPs remain drafts, but these merges show the shape of Ethereum's quantum migration: fewer, larger signatures, faster re-entry, and tighter weak subjectivity windows. Execution-side work is moving in parallel, as covered in our brief on <a href=\"/news/vitalik-updated-eip-8141-frames-post-quantum-default-accounts/\">the revised EIP-8141 Frames plan</a>. Readers new to Ethereum's long-term roadmap can start with <a href=\"/blog/what-is-a-verkle-tree/\">what a Verkle tree is</a> and <a href=\"/blog/ethereum-layer-2-explained/\">Ethereum Layer 2 explained</a>.</p>"
+}
