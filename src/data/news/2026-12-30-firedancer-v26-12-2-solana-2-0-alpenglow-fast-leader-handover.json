@@ -1,0 +1,50 @@
+{
+  "slug": "firedancer-v26-12-2-solana-2-0-alpenglow-fast-leader-handover",
+  "title": "Firedancer v26.12.2 Is Mainnet Ready With Full Solana 2.0 Support, Including Alpenglow Fast Leader Handover",
+  "seoTitle": "Firedancer v26.12.2: Solana 2.0 and Alpenglow Support",
+  "description": "Firedancer v26.12.2 is a mainnet-ready Solana validator release supporting all Solana 2.0 features, including Alpenglow fast leader handover and SIMD-0596.",
+  "date": "2026-12-30T11:30:00+01:00",
+  "category": "Clients & Infra",
+  "project": "Firedancer",
+  "tags": [
+    "Solana",
+    "Firedancer",
+    "Solana 2.0",
+    "Alpenglow",
+    "SIMD-0337",
+    "SIMD-0596",
+    "SIMD-0268",
+    "Validator clients"
+  ],
+  "summary": "Firedancer v26.12.2 is a mainnet-ready release supporting all Solana 2.0 features, including Alpenglow fast leader handover (SIMD-0337), 96 accounts per v1 transaction and 8-level CPI nesting. It also adds a replay GUI, live shred forwarding, post-quantum failover, networking security fixes and several breaking config changes.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Firedancer v26.12.2 release notes (GitHub)",
+      "url": "https://github.com/firedancer-io/firedancer/releases/tag/v26.12.2"
+    },
+    {
+      "label": "SIMD-0337: Markers for Alpenglow Fast Leader Handover",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/337"
+    },
+    {
+      "label": "SIMD-0596: Increase TxV1 Account Lock Limit to 96",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/596"
+    },
+    {
+      "label": "SIMD-0268: Raise CPI Nesting Limit",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/268"
+    },
+    {
+      "label": "Firedancer networking guide",
+      "url": "https://docs.firedancer.io/guide/networking.html"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "layer-1-vs-layer-2",
+    "web3-explained",
+    "web2-vs-web3"
+  ],
+  "content": "<p>The Firedancer team has published <a href=\"https://github.com/firedancer-io/firedancer/releases/tag/v26.12.2\" target=\"_blank\" rel=\"noopener noreferrer\">Firedancer v26.12.2</a>, a release it describes as mainnet ready. It is the build that gives Solana's independent validator client support for every feature in the Solana 2.0 upgrade bundle, which the Solana Foundation's network upgrades page lists as planned for December 2026 with Agave v4.5 and Firedancer v26.12 as the supported clients.</p><h2>Solana 2.0 feature support</h2><p>The release notes single out three feature gates. The first is <code>alpenglow_fast_leader_handover</code>, defined in <a href=\"https://github.com/solana-foundation/solana-improvement-documents/pull/337\" target=\"_blank\" rel=\"noopener noreferrer\">SIMD-0337</a>. That proposal adds <code>BlockHeader</code> and <code>UpdateParent</code> block markers so a leader can start building before the previous leader's block is settled, and signal later if its intended parent changes. The aim is to cut the synchronization gap between consecutive leaders and raise throughput as part of the wider Alpenglow consensus redesign.</p><p>The second is <a href=\"https://github.com/solana-foundation/solana-improvement-documents/pull/596\" target=\"_blank\" rel=\"noopener noreferrer\">SIMD-0596</a>, which raises the account lock limit for v1 transactions from 64 to 96. The third is <a href=\"https://github.com/solana-foundation/solana-improvement-documents/pull/268\" target=\"_blank\" rel=\"noopener noreferrer\">SIMD-0268</a>, which doubles the maximum cross-program invocation depth from 4 to 8, so programs can call each other more deeply without changing the per-transaction instruction limit. Shipping these in a second client matters because a feature gate can only activate safely once every major client implements it identically.</p><h2>Operator and performance changes</h2><p>Beyond consensus features, v26.12.2 adds a replay page to the validator GUI with detailed views of shred processing and transaction execution. A new <code>firedancer add-shred-destination</code> command forwards shreds to extra addresses without restarting the node, documented in the <a href=\"https://docs.firedancer.io/guide/networking.html\" target=\"_blank\" rel=\"noopener noreferrer\">Firedancer networking guide</a>. The snapshot server now advertises available snapshots over gossip, snapshot downloads are described as faster and more reliable, and the team reports faster block replay and transaction execution. Operators using <code>iavf</code> kernel-bypass networking gain VLAN and virtual function selection.</p><h2>Security and post-quantum notes</h2><p>The release includes security fixes for error code handling in Firedancer's networking servers and adds post-quantum support to the <code>firedancer failover</code> command used to hand a validator identity between machines. Post-quantum hardening is spreading across chains, as seen in our earlier brief on <a href=\"/news/aptos-ml-dsa-44-post-quantum-devnet/\" target=\"_blank\" rel=\"noopener noreferrer\">Aptos testing ML-DSA-44 signatures</a>, and our guide to <a href=\"/blog/crypto-vs-quantum-computing/\" target=\"_blank\" rel=\"noopener noreferrer\">crypto vs quantum computing</a> explains why key handling is a common starting point.</p><h2>Breaking configuration changes</h2><p>Operators should review configs before upgrading. Enabling bundles now requires <code>[tiles.pack] use_consumed_cus = true</code>, metrics previously named <code>rotor</code> are renamed to <code>repair</code>, and the keys <code>[consensus] wait_for_vote_to_start_leader</code> and <code>[tiles.repair] slot_max</code> are no longer supported. Dashboards that track the old metric names will need updating.</p><p>For readers new to how base layers like Solana differ from rollups, see our explainers on <a href=\"/blog/layer-1-vs-layer-2/\" target=\"_blank\" rel=\"noopener noreferrer\">Layer 1 vs Layer 2</a> and <a href=\"/blog/web3-explained/\" target=\"_blank\" rel=\"noopener noreferrer\">Web3 explained</a>. Client diversity remains one of the clearest signals of a maturing network, and a mainnet-ready Firedancer build with full Solana 2.0 support is a meaningful step toward it.</p>"
+}

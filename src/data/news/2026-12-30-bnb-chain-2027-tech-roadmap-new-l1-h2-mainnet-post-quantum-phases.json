@@ -1,0 +1,50 @@
+{
+  "slug": "bnb-chain-2027-tech-roadmap-new-l1-h2-mainnet-post-quantum-phases",
+  "title": "BNB Chain 2027 Roadmap Pushes New L1 Mainnet to H2 and Phases In Post-Quantum BSC",
+  "seoTitle": "BNB Chain 2027 Roadmap: New L1 and Post-Quantum BSC",
+  "description": "BNB Chain's 2027 roadmap moves New L1 mainnet to H2 2027, targets a 100M+ BSC gas limit and sets four phases for post-quantum signatures, starting on testnet.",
+  "date": "2026-12-30T16:00:00+01:00",
+  "category": "Protocol",
+  "project": "BNB Chain",
+  "tags": [
+    "BNB Chain",
+    "BSC",
+    "New L1",
+    "Post-quantum",
+    "ML-DSA",
+    "SLH-DSA",
+    "BEP-736",
+    "Roadmap"
+  ],
+  "summary": "BNB Chain's 2027 technical roadmap targets New L1 public testnet in Q1 2027 and mainnet in H2, a BSC gas limit above 100 million, and a four-phase post-quantum migration that starts with ML-DSA-65 and SLH-DSA verification precompiles.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "BNB Chain Tech Roadmap 2027 (BNB Chain Blog)",
+      "url": "https://www.bnbchain.org/en/blog/bnb-chain-tech-roadmap-2027"
+    },
+    {
+      "label": "BNB Chain Post-Quantum Roadmap tracker (BNB Chain Docs)",
+      "url": "https://docs.bnbchain.org/pqc-tracker/"
+    },
+    {
+      "label": "BEP-736: post-quantum signature verification precompiles (GitHub)",
+      "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
+    },
+    {
+      "label": "BEPs #743: Hooke update to BEP-736 (GitHub)",
+      "url": "https://github.com/bnb-chain/BEPs/pull/743"
+    },
+    {
+      "label": "BEP-675 (GitHub)",
+      "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-675.md"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "layer-1-vs-layer-2",
+    "web3-explained",
+    "ethereum-layer-2-explained"
+  ],
+  "content": "<p>BNB Chain has published its <a href=\"https://www.bnbchain.org/en/blog/bnb-chain-tech-roadmap-2027\" target=\"_blank\" rel=\"noopener noreferrer\">2027 technical roadmap</a>, and the headline change is timing. The New L1, the low-latency chain the team said in July would reach public testnet by the end of 2026, now targets public testnet in Q1 2027 and mainnet in the second half of the year, subject to security reviews and testing with independent operators. The roadmap also commits BNB Smart Chain (BSC) to a phased move to post-quantum cryptography.</p><h2>More gas, same 450 ms blocks</h2><p>BSC block intervals fell from 750 ms to 450 ms in the first half of 2026, and benchmark throughput rose from about 2,800 to about 5,200 transactions per second. Later upgrades focused on using each block better. <a href=\"https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-675.md\" target=\"_blank\" rel=\"noopener noreferrer\">BEP-675</a> lets builders submit transactions together with execution results, which the team says lifted benchmark throughput by 88% by removing duplicate validation. The block gas limit rose from 55 million to 80 million, and the 2027 target is more than 100 million, helped by block-level access lists that let nodes prefetch state and run non-overlapping execution in parallel.</p><h2>What the New L1 adds</h2><p>The New L1 lets applications reserve a minimum share of block gas through governance-approved lanes, propose custom ordering rules and sponsor fees. It also ships native account abstraction with passkeys and session keys for AI agents, plus a shielded pool that uses zero-knowledge proofs to hide counterparties and balances while deposits and withdrawals stay auditable. Devnet-3 already includes opt-in post-quantum signing, with Devnet-4 due before public testnet. For background on why teams split work across base layers like this, see our guide to <a href=\"/blog/layer-1-vs-layer-2/\">layer 1 vs layer 2</a>.</p><h2>Four phases to post-quantum BSC</h2><p>The migration follows four stages. Phase 0 adds built-in signature verification for smart accounts. Phase 1 upgrades peer discovery and encrypted node channels, Phase 2 enables optional migration to post-quantum keys while keeping existing addresses, and Phase 3 covers validator vote aggregation and cross-chain verification. BNB Chain's <a href=\"https://docs.bnbchain.org/pqc-tracker/\" target=\"_blank\" rel=\"noopener noreferrer\">PQC tracker</a> shows Phase 0 is already concrete: <a href=\"https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md\" target=\"_blank\" rel=\"noopener noreferrer\">BEP-736</a> adds ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles, <a href=\"https://github.com/bnb-chain/BEPs/pull/743\" target=\"_blank\" rel=\"noopener noreferrer\">updated for the Hooke hard fork</a>, which the tracker scheduled on the Chapel testnet for 21 December with no mainnet date yet. The team will also rehearse an emergency migration on testnet in case quantum threats accelerate. Our explainer on <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a> covers why signature schemes come first.</p><h2>Why it matters</h2><p>BNB Chain joins a busy week of quantum planning, after <a href=\"/news/zcash-hinoki-post-quantum-zk-snark-nu9-ironwood/\">Zcash's Hinoki proof system</a> and <a href=\"/news/injective-iip-729-frontier-post-quantum-testnet/\">Injective's ML-DSA-65 testnet</a>. The hard constraint is time: BSC's 450 ms window must still fit larger post-quantum signatures and votes, an open problem the team says it is researching with cryptographers. For how these protocol choices fit the wider stack, read <a href=\"/blog/web3-explained/\">Web3 explained</a>.</p>"
+}

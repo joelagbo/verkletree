@@ -1,0 +1,54 @@
+{
+  "slug": "zcash-hinoki-post-quantum-zk-snark-nu9-ironwood",
+  "title": "Zcash Gets Hinoki, a Post-Quantum zk-SNARK Proposed for NU9",
+  "seoTitle": "Zcash Hinoki: Post-Quantum zk-SNARK for NU9",
+  "description": "Zakura unveiled Hinoki, a hash-based zk-SNARK proposed for Zcash NU9 that replaces elliptic curve proofs while Ironwood funds stay spendable without migration.",
+  "date": "2026-12-30T15:30:00+01:00",
+  "category": "ZK & Cryptography",
+  "project": "Zcash",
+  "tags": [
+    "Zcash",
+    "Zakura",
+    "Hinoki",
+    "Post-quantum",
+    "zk-SNARK",
+    "NU9",
+    "Ironwood",
+    "Privacy"
+  ],
+  "summary": "On 29 December 2026 Zakura announced Hinoki, a hash-based zk-SNARK proposed for NU9 that would replace every elliptic curve proof in Zcash. Ironwood funds stay spendable without migration, and a standard payment proof is about 68 KiB.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Hinoki, the post-quantum zk-SNARK for Zcash's Ironwood Pool (Zakura on X)",
+      "url": "https://x.com/ZakuraZcash/status/2137919477241217114"
+    },
+    {
+      "label": "Hinoki technical overview and benchmarks (Zakura)",
+      "url": "https://zakura.com/pq/hinoki/"
+    },
+    {
+      "label": "BitZ polynomial commitment paper (IACR ePrint 2026/2141)",
+      "url": "https://eprint.iacr.org/2026/2141"
+    },
+    {
+      "label": "BEEP proximity paper (IACR ePrint 2026/2930)",
+      "url": "https://eprint.iacr.org/2026/2930"
+    },
+    {
+      "label": "Zcash announcement post (X)",
+      "url": "https://x.com/Zcash/status/2137927136493391874"
+    },
+    {
+      "label": "Bonsai post-quantum signatures announcement (Zakura on X)",
+      "url": "https://x.com/ZakuraZcash/status/2131535008628400170"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "web3-explained",
+    "optimistic-vs-zk-rollups",
+    "web2-vs-web3"
+  ],
+  "content": "<p>Zcash's shielded payments rely on elliptic curve zero-knowledge proofs, which a large enough quantum computer could break. On 29 December 2026, the Zakura team <a href=\"https://x.com/ZakuraZcash/status/2137919477241217114\" target=\"_blank\" rel=\"noopener noreferrer\">announced Hinoki</a>, a hash-based zk-SNARK designed to replace every elliptic curve proof in Zcash as part of the NU9 network upgrade. The project page says Hinoki was built by Zakura with collaboration from Shielded Labs and ZODL.</p><p>Zakura stresses that Hinoki is not a new shielded pool. The existing Ironwood pool stays fully functional, and funds in it remain spendable without a migration, a point the <a href=\"https://x.com/Zcash/status/2137927136493391874\" target=\"_blank\" rel=\"noopener noreferrer\">official Zcash account</a> repeated when it shared the news.</p><h2>From discrete logs to hash functions</h2><p>Zcash proofs use Halo2 today, which commits to data with elliptic curve points on the Pasta curves and rests on the hardness of discrete logarithms. That is the kind of assumption Shor's algorithm targets, as our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a> explains. According to the <a href=\"https://zakura.com/pq/hinoki/\" target=\"_blank\" rel=\"noopener noreferrer\">Hinoki technical page</a>, the new system keeps Halo2's circuit frontend but proves it with sumcheck over gates and lookup constraints. The prover commits to its witness with a Merkle tree over a Reed-Solomon codeword under a BLAKE2s-256 root, and security rests on hash functions in the random oracle model. Neither system needs a trusted setup. The opening argument builds on two new papers, the <a href=\"https://eprint.iacr.org/2026/2141\" target=\"_blank\" rel=\"noopener noreferrer\">BitZ</a> polynomial commitment scheme and <a href=\"https://eprint.iacr.org/2026/2930\" target=\"_blank\" rel=\"noopener noreferrer\">BEEP</a>.</p><h2>Proofs small enough for phones</h2><p>Hash-based SNARKs are known for large proofs and heavy memory use. Zakura says its techniques bring those costs within reach of phones and hardware wallets, citing about 68 KiB for a standard payment, 529 ms of proving on an iPhone 16e and 42 ms of verification. Benchmarks on an Apple M3 Pro show a 2x2 payment proving in 305.7 ms with a 68.2 kB proof. The team says Hinoki was formally verified throughout design and implementation and uses only BLAKE2 as its primitive.</p><h2>How wallets reach post-quantum keys</h2><p>Hinoki pairs with Bonsai, Zakura's post-quantum signature scheme, which <a href=\"https://x.com/ZakuraZcash/status/2131535008628400170\" target=\"_blank\" rel=\"noopener noreferrer\">went live on Zcash on 14 December</a> for transparent transactions. Payments from an Ironwood address tied to a Bonsai Lite key verify that signature inside the circuit. Legacy and Orchard notes first need a key switch, where a hardware wallet proves it holds the spending key and a paired phone proves the switch is valid. A proposed V7 format lets Sapling notes be withdrawn to post-quantum transparent outputs.</p><h2>Why it matters</h2><p>Zcash joins a growing list of networks preparing for quantum risk, alongside <a href=\"/news/starknet-l2-native-settlement-post-quantum-starknet-l1/\">Starknet's post-quantum settlement layer</a> and <a href=\"/news/aptos-ml-dsa-44-post-quantum-devnet/\">Aptos testing ML-DSA-44 signatures</a>. Swapping the proof system under a live privacy pool without forcing users to move funds is one of the harder versions of that problem. Hinoki still has to ship in NU9, and the project page does not list an activation date. For wider context on where privacy and cryptography sit in the stack, see <a href=\"/blog/web3-explained/\">Web3 explained</a> and our look at <a href=\"/blog/optimistic-vs-zk-rollups/\">optimistic vs ZK rollups</a>.</p>"
+}
