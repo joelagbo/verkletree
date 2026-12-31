@@ -1,0 +1,50 @@
+{
+  "slug": "eip-8425-risc-zero-3-2-0-forged-recovery-proofs-secp256k1-retirement",
+  "title": "EIP-8425 Moves to RISC Zero 3.2.0 After Flaw That Would Have Allowed Forged Recovery Proofs",
+  "seoTitle": "EIP-8425 Pins RISC Zero 3.2.0 to Block Forged Proofs",
+  "description": "Ethereum's draft EIP-8425 for secp256k1 retirement now pins RISC Zero zkVM 3.2.0, closing a flaw that would have let anyone forge seed recovery proofs.",
+  "date": "2026-12-31T16:00:00+01:00",
+  "category": "Security",
+  "project": "Ethereum",
+  "tags": [
+    "Ethereum",
+    "EIP-8425",
+    "EIP-8141",
+    "RISC Zero",
+    "zkVM",
+    "Post-quantum",
+    "secp256k1",
+    "Account recovery"
+  ],
+  "summary": "On 31 December 2026 the EIP editors merged an update moving EIP-8425, Ethereum's draft plan to retire secp256k1 signatures and recover unmigrated accounts by seed proof, to RISC Zero zkVM 3.2.0, which fixes a critical receipt forgery flaw in 3.1.0.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "EIPs PR #13080: Update EIP-8425, move to RISC Zero 3.2.0 (GitHub)",
+      "url": "https://github.com/ethereum/EIPs/pull/13080"
+    },
+    {
+      "label": "EIP-8425: secp256k1 Retirement and Account Recovery",
+      "url": "https://eips.ethereum.org/EIPS/eip-8425"
+    },
+    {
+      "label": "RISC Zero advisory GHSA-2hwm-f3w3-mqh4 (GitHub)",
+      "url": "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4"
+    },
+    {
+      "label": "RISC Zero zkVM v3.2.0 release (GitHub)",
+      "url": "https://github.com/risc0/risc0/releases/tag/v3.2.0"
+    },
+    {
+      "label": "EIP-8141: Frame Transaction",
+      "url": "https://eips.ethereum.org/EIPS/eip-8141"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree",
+    "ethereum-layer-2-explained",
+    "web3-explained"
+  ],
+  "content": "<p>A draft Ethereum proposal for retiring secp256k1 signatures after a quantum break no longer depends on a vulnerable zkVM. On 31 December 2026 the EIP editors merged <a href=\"https://github.com/ethereum/EIPs/pull/13080\" target=\"_blank\" rel=\"noopener noreferrer\">pull request #13080</a>, which moves <a href=\"https://eips.ethereum.org/EIPS/eip-8425\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8425</a>, \"secp256k1 Retirement and Account Recovery\", from RISC Zero zkVM 3.1.0 to 3.2.0 and updates every pinned value that ties the proposal to a specific proof verifier.</p><h2>What EIP-8425 does</h2><p>EIP-8425, authored by Liyi Guo, is a contingency plan for a practical quantum attack on the elliptic curve that secures Ethereum accounts today. Before activation, owners could keep their address and move to quantum-resistant wallet code through an ECDSA-disabled delegation under <a href=\"https://eips.ethereum.org/EIPS/eip-7851\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-7851</a>. Once the retirement rules take effect, clients would reject transactions carrying protocol-validated secp256k1 signatures and remove the <code>ecRecover</code> precompile. Owners who missed the migration window would use a new <code>RECOVER</code> frame mode in <a href=\"https://eips.ethereum.org/EIPS/eip-8141\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8141</a> transactions, submitting a hash-based zero-knowledge proof that they hold the original BIP-32 wallet seed and derivation path for the account. Each verification attempt costs a fixed 2,000,000 gas. The proposal states that whether and when to activate it remains a separate decision.</p><h2>Why the zkVM version mattered</h2><p>The recovery proof is a RISC Zero succinct STARK. On 15 December RISC Zero published <a href=\"https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4\" target=\"_blank\" rel=\"noopener noreferrer\">advisory GHSA-2hwm-f3w3-mqh4</a>, warning that versions up to 3.1.0 let a prover create a receipt that verifies for any image ID and journal. The PR author, GitHub user ChinmayGopal931, notes that because the EIP pinned 3.1.0, anyone could have forged a recovery proof for an unmigrated account had it gone live unchanged. The same class of flaw was exploited on 30 December, when <a href=\"/news/bittensor-exploit-forged-risc-zero-proofs-runtime-606-607/\">forged RISC Zero proofs drained Bittensor wallets</a> through its post-quantum migration path.</p><h2>What changed</h2><p>The update moves the guest program and host verifier to <a href=\"https://github.com/risc0/risc0/releases/tag/v3.2.0\" target=\"_blank\" rel=\"noopener noreferrer\">zkVM 3.2.0</a>, which fixes the issue, and refreshes the image ID, control root, outer control IDs, claim digest and ELF hash. Proof size, trace length and FRI parameters are unchanged, so <code>RECOVER</code> and its gas cost stay as specified. The author reports that verification takes about 12.5 ms on an M1 Pro laptop, below the 20 ms benchmark the gas figure is based on. They also rebuilt the old guest to confirm the ELF is reproducible, and report that the test vector proves and verifies with 3.2.0 and that all tests pass.</p><h2>Why it matters</h2><p>EIP-8425 is still a Draft, so no live network was exposed. The fix shows the risk of pinning cryptographic dependencies inside consensus specifications: once a verifier is enshrined, a zkVM bug becomes a protocol bug. The proposal builds on the <a href=\"/news/vitalik-updated-eip-8141-frames-post-quantum-default-accounts/\">revised EIP-8141 frames plan</a> for quantum-safe accounts. For background on the quantum threat to elliptic curve signatures, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a>, and for the other big change on Ethereum's statelessness roadmap, read <a href=\"/blog/what-is-a-verkle-tree/\">what is a Verkle tree</a>.</p>"
+}
