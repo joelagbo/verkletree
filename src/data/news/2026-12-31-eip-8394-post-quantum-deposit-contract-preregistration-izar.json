@@ -1,0 +1,54 @@
+{
+  "slug": "eip-8394-post-quantum-deposit-contract-preregistration-izar",
+  "title": "EIP-8394 Rewrite Adds Registry and Preregistration to Ethereum's Post-Quantum Deposit Contract",
+  "seoTitle": "EIP-8394: Post-Quantum Deposit Contract Gets Preregistration",
+  "description": "A merged EIP-8394 rewrite gives Izar a registry-backed post-quantum deposit contract with leanXMSS proofs, top-ups and anti front-running preregistration.",
+  "date": "2026-12-31T19:20:00+01:00",
+  "category": "Protocol",
+  "project": "Ethereum",
+  "tags": [
+    "Ethereum",
+    "EIP-8394",
+    "Izar",
+    "leanXMSS",
+    "Post-quantum",
+    "Staking",
+    "Deposit contract",
+    "EIP-7685"
+  ],
+  "summary": "On 31 December 2026 the EIP editors merged a rewrite of EIP-8394, Ethereum's post-quantum deposit system contract for Izar. It adds a System Registry, on-chain leanXMSS proof of possession, top-ups, per-payload caps and a preregistration flow for staking pools.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "EIPs PR #12968: Update EIP-8394, Post-Quantum Deposit System Contract (GitHub)",
+      "url": "https://github.com/ethereum/EIPs/pull/12968"
+    },
+    {
+      "label": "EIP-8394: Post-Quantum Deposit System Contract",
+      "url": "https://eips.ethereum.org/EIPS/eip-8394"
+    },
+    {
+      "label": "consensus-specs v1.7.5 release (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/releases/tag/v1.7.5"
+    },
+    {
+      "label": "EIPs PR #13053: System Registry specification (GitHub)",
+      "url": "https://github.com/ethereum/EIPs/pull/13053"
+    },
+    {
+      "label": "sys-asm PR #67: GEAS reference implementation (GitHub)",
+      "url": "https://github.com/ethereum/sys-asm/pull/67"
+    },
+    {
+      "label": "consensus-specs PR #6140: consensus-layer draft (GitHub)",
+      "url": "https://github.com/ethereum/consensus-specs/pull/6140"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree",
+    "ethereum-layer-2-explained",
+    "web3-explained"
+  ],
+  "content": "<p>Ethereum's plan for post-quantum staking has a fuller deposit design. On 31 December 2026 the EIP editors merged <a href=\"https://github.com/ethereum/EIPs/pull/12968\" target=\"_blank\" rel=\"noopener noreferrer\">pull request #12968</a>, a large rewrite of <a href=\"https://eips.ethereum.org/EIPS/eip-8394\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8394</a>, the Post-Quantum Deposit System Contract. The update moves validator and builder deposits onto a shared registry and adds a preregistration step aimed at deposit front-running in delegated staking.</p><h2>Why Izar needs a new deposit contract</h2><p>Izar is the draft consensus upgrade that moves Ethereum validators and builders from BLS signatures to leanXMSS, a hash-based scheme designed to resist quantum attacks. <a href=\"https://eips.ethereum.org/EIPS/eip-8483\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8483</a> lets existing validators register replacement keys before the fork, a process we covered when <a href=\"/news/eip-8483-post-quantum-registration-fee-removed-hegota-devnet-2/\">its registration fee was removed</a>. New validators and builders still need a way in after the transition, and existing ones need to top up their new keys. EIP-8394 provides that path, and <a href=\"https://github.com/ethereum/consensus-specs/releases/tag/v1.7.5\" target=\"_blank\" rel=\"noopener noreferrer\">consensus-specs v1.7.5</a>, released the same day, formally added it to Izar. That release also carried the committee and churn changes in our <a href=\"/news/izar-spec-core-5120-ptc-64-churn-xmss-exits/\">Izar spec report</a>.</p><h2>What the rewrite changes</h2><p>The contract now relies on a standalone System Registry, specified separately in <a href=\"https://github.com/ethereum/EIPs/pull/13053\" target=\"_blank\" rel=\"noopener noreferrer\">EIPs PR #13053</a>, to track whether each post-quantum key is unused, already admitted, or preregistered. A direct deposit can only claim an unused key and must include a 2,264-byte proof of possession, verified on chain, that binds the role, chain ID and full configuration. Once a key is admitted, top-ups need no further proof.</p><p>The new preregistration flow targets staking pools. An operator first records the agreed configuration, including the execution address, together with a proof. The pool can check it on chain and then fund it, and anyone sending the matching configuration finalizes the deposit, which then emits an ordinary validator deposit receipt. The authors say this lets a pool know which execution address a key will use before it sends funds.</p><p>The execution layer forwards four request types to the consensus layer under <a href=\"https://eips.ethereum.org/EIPS/eip-7685\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-7685</a>: validator deposits, builder deposits and top-ups for each role. Each role is capped at 64 funding requests per payload, every call must carry at least 1 ETH, and the contract starts inhibited until a system call enables admissions.</p><h2>What is still open</h2><p>The EIP remains a Draft. Contract addresses are still to be decided, and the PR notes that builder key occupancy must account for reuse of fully withdrawn builder slots. A GEAS reference implementation is under review in <a href=\"https://github.com/ethereum/sys-asm/pull/67\" target=\"_blank\" rel=\"noopener noreferrer\">sys-asm PR #67</a>, alongside a <a href=\"https://github.com/ethereum/consensus-specs/pull/6140\" target=\"_blank\" rel=\"noopener noreferrer\">consensus-specs draft</a>. For why hash-based keys matter, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a>, and for Ethereum's parallel work on stateless clients, read <a href=\"/blog/what-is-a-verkle-tree/\">what is a Verkle tree</a>.</p>"
+}
