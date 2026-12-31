@@ -1,0 +1,54 @@
+{
+  "slug": "waystone-bips-standalone-secp256k1-p2mr-shrincs-p521",
+  "title": "Waystone Team Publishes Three Bitcoin BIP Drafts and Restores Standalone secp256k1 in P2MR Outputs",
+  "seoTitle": "Waystone BIPs Add Standalone secp256k1 to Bitcoin P2MR",
+  "description": "Waystone developers published three Bitcoin BIP drafts for P2MR, Wayscript and P-521 Schnorr signatures and now allow standalone secp256k1 in new outputs.",
+  "date": "2026-12-31T11:58:00+01:00",
+  "category": "Protocol",
+  "project": "Bitcoin",
+  "tags": [
+    "Bitcoin",
+    "Waystone",
+    "Hashstone",
+    "P2MR",
+    "SHRINCS",
+    "P-521",
+    "secp256k1",
+    "Post-quantum",
+    "Soft fork"
+  ],
+  "summary": "On 30 December 2026 the Waystone team published three draft BIPs covering P2MR outputs, the Wayscript leaf version and Schnorr signatures on secp521r1, and revised Waystone to allow standalone secp256k1 signatures, narrowing its gap with Hashstone. Nothing is activated and no activation date exists.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Waystone Updates (Delving Bitcoin)",
+      "url": "https://delvingbitcoin.org/t/waystone-updates/4108"
+    },
+    {
+      "label": "Waystone BIP draft (GitHub PR)",
+      "url": "https://github.com/BitcoinWaystone/bips/pull/2"
+    },
+    {
+      "label": "Wayscript BIP draft (GitHub PR)",
+      "url": "https://github.com/BitcoinWaystone/bips/pull/1"
+    },
+    {
+      "label": "Schnorr Signatures for secp521r1 BIP draft (GitHub PR)",
+      "url": "https://github.com/BitcoinWaystone/bips/pull/3"
+    },
+    {
+      "label": "Hashstone: Hashcover + P-521 (Delving Bitcoin)",
+      "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835"
+    },
+    {
+      "label": "BIP 360 (GitHub)",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree",
+    "crypto-wallet-security-guide"
+  ],
+  "content": "<p>Eight Bitcoin developers behind Waystone published three draft BIPs on 30 December 2026 that specify the full set of consensus changes for the proposal, and revised it to allow standalone secp256k1 signatures in its new output type. Matt Corallo announced the change in a <a href=\"https://delvingbitcoin.org/t/waystone-updates/4108\" target=\"_blank\" rel=\"noopener noreferrer\">Delving Bitcoin post</a>, writing that an output type requiring a stronger scheme in every leaf \"would not have\" the broad agreement a consensus change needs. Nothing is active on Bitcoin. The drafts are open pull requests and no activation method or date has been proposed. For background on the threat model, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto and quantum computing</a>.</p>\n<h2>The three drafts</h2>\n<p>The <a href=\"https://github.com/BitcoinWaystone/bips/pull/2\" target=\"_blank\" rel=\"noopener noreferrer\">Waystone BIP</a>, authored by Murch, Antoine Poinsot, Greg Sanders, Jonas Nick, Pieter Wuille, Matt Corallo and Cory Fields, is a soft fork that adds a witness version 2 output called Pay to Merkle Root (P2MR). It lists itself as replacing <a href=\"https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki\" target=\"_blank\" rel=\"noopener noreferrer\">BIP 360</a>. P2MR works like Taproot without the key path: the witness program is the root of a script tree, and a spender reveals one leaf and proves it belongs to that tree. Our explainer on <a href=\"/blog/what-is-a-verkle-tree/\">Merkle and Verkle trees</a> covers how those commitments work.</p>\n<p>The <a href=\"https://github.com/BitcoinWaystone/bips/pull/1\" target=\"_blank\" rel=\"noopener noreferrer\">Wayscript BIP</a> defines leaf version 0xc2, which extends Tapscript with Schnorr signatures on secp521r1, the hash based post-quantum scheme SHRINCS, and hybrids of them. A key type byte at the start of each public key selects the scheme, and initial stack elements of up to 6,000 bytes are allowed for the larger signatures. The third draft, <a href=\"https://github.com/BitcoinWaystone/bips/pull/3\" target=\"_blank\" rel=\"noopener noreferrer\">Schnorr Signatures for secp521r1</a>, adapts BIP 340 to the P-521 curve with 131 byte signatures, a Python reference implementation, test vectors and Rocq and Lean 4 proof files.</p>\n<h2>Why standalone secp256k1 returned</h2>\n<p>Waystone, first posted on 17 December, did not let users sign with secp256k1 alone in the new outputs. The rival <a href=\"https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835\" target=\"_blank\" rel=\"noopener noreferrer\">Hashstone proposal</a>, posted on 19 December, kept that option while sharing P2MR, SHRINCS and P-521. Corallo said both camps already agreed on adding stronger cryptography, so the team chose to build on that agreement while \"strongly recommending\" a stronger scheme in every leaf.</p>\n<p>The post links to an earlier <a href=\"https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588\" target=\"_blank\" rel=\"noopener noreferrer\">Delving discussion on moving off secp256k1</a> and says subexponential attacks on the elliptic curve discrete log problem now seem plausible. It adds that known algorithms do not beat secp256k1's 128 bit security level and have no practical impact today.</p>\n<h2>What comes next</h2>\n<p>Developers and wallet teams will now review the drafts before any request to the main BIPs repository or any activation debate. Several forum replies asked wallet makers to keep standalone secp256k1 behind advanced settings, which fits the advice in our <a href=\"/blog/crypto-wallet-security-guide/\">crypto wallet security guide</a>. For another P2MR based design, see our brief on <a href=\"/news/regscript-alpha-register-based-bitcoin-script-post-quantum/\">Jeremy Rubin's RegScript alpha</a>.</p>"
+}
