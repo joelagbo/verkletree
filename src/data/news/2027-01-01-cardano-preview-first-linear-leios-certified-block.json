@@ -1,0 +1,52 @@
+{
+  "slug": "cardano-preview-first-linear-leios-certified-block",
+  "title": "Cardano Preview Certifies First Linear Leios Block",
+  "seoTitle": "Cardano Leios: First Certified Block on Preview Testnet",
+  "description": "Cardano's Preview testnet certified its first Linear Leios endorser block on 31 December after the Dijkstra fork, with 84 certified blocks in a one hour test.",
+  "date": "2027-01-01T19:44:53+01:00",
+  "category": "Protocol",
+  "project": "Cardano",
+  "tags": [
+    "Cardano",
+    "Dijkstra",
+    "Leios",
+    "Hard Fork",
+    "Preview Testnet",
+    "Scaling"
+  ],
+  "summary": "Cardano's Preview testnet produced its first certified Linear Leios block in block 5,014,803 on 31 December 2026, after BLS key registrations cleared the 75% stake threshold. A one hour load test saw 159 endorser block announcements and 84 certified blocks.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "IntersectMBO: first Linear Leios certified block on Preview",
+      "url": "https://x.com/IntersectMBO/status/2138591150214729744"
+    },
+    {
+      "label": "IntersectMBO: Preview Leios load test results",
+      "url": "https://x.com/IntersectMBO/status/2138591153242955920"
+    },
+    {
+      "label": "IntersectMBO: BLS key activation and 75% threshold",
+      "url": "https://x.com/IntersectMBO/status/2138409822571634911"
+    },
+    {
+      "label": "CIP-0164: Ouroboros Linear Leios",
+      "url": "https://cips.cardano.org/cip/CIP-0164"
+    },
+    {
+      "label": "Kleioscan: Preview block 5,014,803",
+      "url": "https://kleioscan.com/#/preview/block/5014803"
+    },
+    {
+      "label": "Kleioscan: Preview Leios dashboard",
+      "url": "https://kleioscan.com/#/preview/leios"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "ethereum-layer-2-explained",
+    "layer-1-vs-layer-2",
+    "web3-explained",
+    "what-is-a-blockchain"
+  ],
+  "content": "<p>Cardano's Preview test network has produced its first certified Linear Leios block, the clearest sign yet that the throughput upgrade planned for the Dijkstra hard fork works on shared public infrastructure. According to <a href=\"https://x.com/IntersectMBO/status/2138591150214729744\" target=\"_blank\" rel=\"noopener noreferrer\">IntersectMBO</a>, the certificate landed at 00:01:56 UTC on 31 December 2026 (01:01 WAT), about two minutes after the epoch boundary that activated Leios voting.</p><h2>What happened on Preview</h2><p>Block <a href=\"https://kleioscan.com/#/preview/block/5014803\" target=\"_blank\" rel=\"noopener noreferrer\">5,014,803</a> carried the first Leios certificate for an endorser block that had been announced one block earlier, in block 5,014,802. The milestone follows the Dijkstra hard fork enacted on Preview on 28 December, which we tracked in our briefs on <a href=\"/news/cardano-node-12-0-0-dijkstra-leios-preview/\">cardano-node 12.0.0</a> and the <a href=\"/news/cardano-node-12-0-1-preview-dijkstra-hard-fork/\">12.0.1 hotfix</a>.</p><p>Certification depended on stake pools registering BLS keys after the fork. In a <a href=\"https://x.com/IntersectMBO/status/2138409822571634911\" target=\"_blank\" rel=\"noopener noreferrer\">pre-boundary update</a>, IntersectMBO said that at the 31 December epoch boundary enough keys would become active to represent roughly 85% of active stake, clearing the 75% threshold needed to certify endorser blocks.</p><h2>First load test numbers</h2><p>IntersectMBO then ran a one hour load generation event after the boundary. It <a href=\"https://x.com/IntersectMBO/status/2138591153242955920\" target=\"_blank\" rel=\"noopener noreferrer\">reported</a> 159 endorser block announcements, 84 blocks carrying Leios certificates, and a largest block of 201 transactions. The team described these as first hours figures and pointed to the longer running Musashi test network, where Leios parameters have been tuned through several updates, for sustained load data. Live statistics are available on the <a href=\"https://kleioscan.com/#/preview/leios\" target=\"_blank\" rel=\"noopener noreferrer\">Kleioscan Preview Leios dashboard</a>.</p><h2>How Linear Leios works</h2><p><a href=\"https://cips.cardano.org/cip/CIP-0164\" target=\"_blank\" rel=\"noopener noreferrer\">CIP-164</a> describes Linear Leios as an optimistic extension of Ouroboros Praos. Each elected block producer still makes a normal Praos ranking block, but can also publish a larger endorser block that references extra transactions. A stake weighted committee of pools votes on that endorser block with aggregatable BLS signatures, and once the votes form a certificate, a later ranking block includes it and those transactions join the ledger. The Praos chain itself is unchanged, which is why the design can add capacity without altering the core security assumptions.</p><p>In practice, endorser blocks absorb transactions that would otherwise exceed the limits of a single ranking block, so spare capacity appears only when demand rises. This is a different route from Ethereum's approach of moving execution to rollups, covered in our <a href=\"/blog/ethereum-layer-2-explained/\">Ethereum Layer 2 explainer</a> and our comparison of <a href=\"/blog/layer-1-vs-layer-2/\">Layer 1 and Layer 2 scaling</a>.</p><h2>What comes next</h2><p>Preview results are a functional check, not a mainnet throughput promise. Network latency, pool distribution and failure recovery all matter under round the clock load, which is why the Musashi data will be watched closely. On mainnet, Dijkstra still has to clear on-chain governance, including the constitutional amendment vote our earlier brief reported as open until 24 January. For stake pool operators, the immediate task is registering BLS keys so they can take part in Leios committees. Readers new to how public chains fit together can start with <a href=\"/blog/web3-explained/\">Web3 explained</a>.</p>"
+}
