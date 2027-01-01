@@ -1,5 +1,6 @@
 import { SITE } from "./site";
 import { postPath, type Post } from "./content";
+import { blogOgImagePath, imageJsonLd } from "./og";
 
 export function organizationJsonLd() {
   return {
@@ -60,6 +61,7 @@ export function blogPostingJsonLd(post: Post) {
           url: SITE.url,
         },
     publisher: { "@id": `${SITE.url}/#organization` },
+    image: imageJsonLd(blogOgImagePath(post.slug), post.title),
   };
 }
 

@@ -2,6 +2,19 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import { generateOgImages } from "./scripts/generate-og-images.mjs";
+
+/** Generate branded 1200px cards before every Astro build or dev server start. */
+function ogImagesIntegration() {
+  return {
+    name: "verkletree-og-images",
+    hooks: {
+      "astro:config:setup": async () => {
+        await generateOgImages();
+      },
+    },
+  };
+}
 
 const posts = JSON.parse(readFileSync(new URL("./src/data/posts.json", import.meta.url), "utf8"));
 const lastmods = new Map(
@@ -29,6 +42,7 @@ export default defineConfig({
   site: "https://verkletree.com",
   trailingSlash: "always",
   integrations: [
+    ogImagesIntegration(),
     sitemap({
       filter(page) {
         const pathname = new URL(page).pathname;
@@ -63,6 +77,9 @@ export default defineConfig({
         } else if (pathname === "/contact/") {
           changefreq = "yearly";
           priority = 0.6;
+        } else if (pathname === "/about/") {
+          changefreq = "monthly";
+          priority = 0.7;
         }
         return {
           ...item,

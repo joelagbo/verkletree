@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../lib/site";
+
+const pageUrl = `${SITE.url}/about/`;
+const title = "About VerkleTree";
+const description =
+  "About VerkleTree, a crypto and Web3 education site with the tagline Provable Web3 Marketing. Written by Joel Agbo. Email hello@verkletree.com for notes.";
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${pageUrl}#about`,
+    url: pageUrl,
+    name: title,
+    description,
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    about: { "@id": `${SITE.url}/#organization` },
+    mainEntity: { "@id": `${SITE.url}/#organization` },
+    publisher: { "@id": `${SITE.url}/#organization` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: SITE.url,
+    slogan: SITE.tagline,
+    description: SITE.brandDescription,
+    email: SITE.email,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE.url}/logo.png`,
+      width: 512,
+      height: 512,
+    },
+    parentOrganization: {
+      "@type": "Organization",
+      name: SITE.legalOwner,
+    },
+    founder: {
+      "@type": "Person",
+      name: "Joel Agbo",
+      url: "https://joelagbo.github.io/",
+      jobTitle: "Crypto and tech content writer",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: SITE.email,
+      contactType: "editorial",
+    },
+  },
+];
+---
+<Layout
+  title={title}
+  description={description}
+  canonical={pageUrl}
+  active="about"
+  jsonLd={jsonLd}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <h1>About {SITE.name}</h1>
+      <p class="lead">
+        {SITE.name} is an educational crypto and Web3 project. The tagline is {SITE.tagline}. The site also offers content marketing services for Web3 teams.
+      </p>
+    </div>
+  </section>
+
+  <section class="section about-page">
+    <div class="wrap about-page-grid">
+      <article class="prose about-page-copy">
+        <h2>What {SITE.name} is</h2>
+        <p>
+          {SITE.name} publishes explainers, beginner guides, and primary-source crypto technology news. The brand name is {SITE.name}. The work sits under {SITE.legalOwner}, which is named in the site copyright.
+        </p>
+        <p>
+          Alongside the education library, {SITE.name} offers content marketing services: technical writing, educational articles, go-to-market copy, and related launch content. The homepage lists those services and past client work.
+        </p>
+
+        <h2>Who writes {SITE.name}</h2>
+        <p>
+          Joel Agbo writes {SITE.name}. He is a crypto and tech content writer. His portfolio is at <a href="https://joelagbo.github.io/" target="_blank" rel="noopener noreferrer">joelagbo.github.io</a>.
+        </p>
+        <p>
+          He has written 170+ guides for CoinGecko and product reviews for CoinGape. He has also written go-to-market copy for DexCheck and Movement Labs, and 11 thought leadership articles on TechCrunch, CIO, Computerworld, and Network World.
+        </p>
+
+        <h2>News editorial policy</h2>
+        <p>
+          {SITE.name} News covers technological updates related to crypto. Every brief is checked against a primary source, such as a client release, an EIP or specification change, an official engineering post, or project documentation, before it is published.
+        </p>
+        <p>
+          The news desk does not cover token prices, market moves, or unverified rumors. If you spot an error, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Corrections are welcome, and a brief is updated when a primary source changes the facts.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> for editorial notes, corrections, or project work. You can also use the <a href="/contact/">contact page</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>

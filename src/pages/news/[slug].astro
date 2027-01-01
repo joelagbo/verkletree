@@ -5,11 +5,13 @@ import { postPath } from "../../lib/content";
 import {
   getAllNews,
   getRelatedBlogPosts,
+  getRelatedNews,
   getMoreNews,
   newsPath,
   formatNewsDateTime,
   type NewsItem,
 } from "../../lib/news";
+import { imageJsonLd, newsOgImagePath } from "../../lib/og";
 
 export function getStaticPaths() {
   return getAllNews().map((item) => ({
@@ -21,8 +23,11 @@ export function getStaticPaths() {
 const { item } = Astro.props as { item: NewsItem };
 const url = `${SITE.url}${newsPath(item.slug)}`;
 const related = getRelatedBlogPosts(item);
-const more = getMoreNews(item.slug, 3);
+const relatedBriefs = getRelatedNews(item, 4);
+const relatedBriefSlugs = new Set(relatedBriefs.map((brief) => brief.slug));
+const more = getMoreNews(item.slug, 6).filter((other) => !relatedBriefSlugs.has(other.slug)).slice(0, 3);
 const modified = item.modified || item.date;
+const ogImage = newsOgImagePath(item.slug);
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -35,6 +40,7 @@ const jsonLd: Record<string, unknown>[] = [
     dateModified: modified,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
+    image: imageJsonLd(ogImage, item.title),
     articleSection: item.category,
     keywords: item.tags.join(", "),
     about: { "@type": "Thing", name: item.project },
@@ -64,10 +70,12 @@ const jsonLd: Record<string, unknown>[] = [
 ];
 ---
 <Layout
-  title={`${item.seoTitle || item.title} | ${SITE.name} News`}
+  title={item.seoTitle || item.title}
   description={item.description}
   active="news"
   ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={item.title}
   jsonLd={jsonLd}
 >
   <article class="article-wrap news-article">
@@ -102,6 +110,10 @@ const jsonLd: Record<string, unknown>[] = [
         </div>
       </header>
 
+      <figure class="article-hero">
+        <img src={ogImage} alt={item.title} width="1200" height="630" />
+      </figure>
+
       <aside class="news-takeaway" aria-label="Key takeaway">
         <span class="news-takeaway-label">Key Takeaway</span>
         <p>{item.summary}</p>
@@ -131,6 +143,21 @@ const jsonLd: Record<string, unknown>[] = [
                 <span class="cat">{getCategory(post.category)?.name || "Blog"}</span>
                 <h3>{post.shortTitle || post.title}</h3>
                 <p>{post.cardSummary || post.excerpt}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {relatedBriefs.length > 0 && (
+        <section class="related-wrap" aria-labelledby="news-related-title">
+          <h2 id="news-related-title">Related briefs</h2>
+          <div class="related-grid">
+            {relatedBriefs.map((other) => (
+              <a class="related-card" href={newsPath(other.slug)}>
+                <span class="cat">{other.project} · {other.category}</span>
+                <h3>{other.title}</h3>
+                <p>{other.summary}</p>
               </a>
             ))}
           </div>

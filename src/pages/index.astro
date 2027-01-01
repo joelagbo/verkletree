@@ -16,7 +16,7 @@ const latestNews = getAllNews().slice(0, 3);
 ---
 <Layout
   title={`${SITE.name} | ${SITE.tagline}`}
-  description={SITE.description}
+  description="VerkleTree publishes crypto and Web3 guides and protocol news, and offers content marketing for Web3 teams. Start with beginner guides and case studies."
   active="home"
 >
   <section class="hero">
@@ -58,6 +58,42 @@ const latestNews = getAllNews().slice(0, 3);
           </li>
         </ul>
       </aside>
+    </div>
+  </section>
+
+  <section class="section start-here" id="start-here" aria-labelledby="start-here-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Start here</span>
+          <h2 id="start-here-title">Beginner guides and current explainers</h2>
+        </div>
+        <p class="sub">
+          New to crypto or comparing the current web with on-chain apps? Start with these guides, then read the pages that cover token incentives and quantum risk.
+        </p>
+      </div>
+      <div class="start-here-grid">
+        <a class="start-here-card" href="/blog/web2-vs-web3/">
+          <span class="cat">Beginner guide</span>
+          <h3>Web2 vs Web3</h3>
+          <p>Who owns the account, the data, and the payment rails, with a side-by-side comparison.</p>
+        </a>
+        <a class="start-here-card" href="/blog/web3-explained/">
+          <span class="cat">Beginner guide</span>
+          <h3>Web3 Explained</h3>
+          <p>What Web3 is, how wallets and smart contracts fit together, and where dApps show up.</p>
+        </a>
+        <a class="start-here-card" href="/blog/depin-token-incentives/">
+          <span class="cat">DePIN</span>
+          <h3>DePIN Token Incentives</h3>
+          <p>How rewards, burns, and emissions pay people to run physical infrastructure.</p>
+        </a>
+        <a class="start-here-card" href="/blog/crypto-vs-quantum-computing/">
+          <span class="cat">Security</span>
+          <h3>Crypto vs Quantum Computing</h3>
+          <p>Whether quantum computers can break crypto today, and which signatures are exposed.</p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -335,11 +371,12 @@ const latestNews = getAllNews().slice(0, 3);
           <p>{SITE.name} is a Web3 marketing studio by {SITE.legalOwner}, with the tagline {SITE.tagline}. We are a team of independent Web3 and blockchain writers, researchers, marketers, and analysts.</p>
           <p>{SITE.name} specializes in concepts and developments around decentralized technology and helps projects and investors thrive through content and digital marketing.</p>
           <p>8 years strong, and counting; we are committed to the most interesting sector on the internet.</p>
+          <p><a class="home-guide-link" href="/about/">Read the full About page</a></p>
         </div>
         <div class="mv">
           <article class="mv-card">
             <div class="mv-top"><span class="mono">01 / Mission</span></div>
-            <p>With over 8 years of experience and counting, we operate with a genuine understanding of the industry. We are dedicated to assisting founders and the everyday investor to navigate the crypto and blockchain industry and achieve sustainable goals.</p>
+            <p>With over 8 years of experience and counting, we operate with a genuine understanding of the industry. We are dedicated to assisting founders and the everyday investor to understand crypto and blockchain and achieve sustainable goals.</p>
           </article>
           <article class="mv-card vision">
             <div class="mv-top"><span class="mono">02 / Vision</span></div>

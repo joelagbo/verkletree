@@ -1,7 +1,7 @@
 {
   "slug": "regscript-alpha-register-based-bitcoin-script-post-quantum",
   "title": "Jeremy Rubin Releases RegScript Alpha, a Register-Based Bitcoin Script Proposal for Post-Quantum Signatures",
-  "seoTitle": "RegScript Alpha: Register-Based Bitcoin Script for Post-Quantum Signatures",
+  "seoTitle": "RegScript Alpha: Bitcoin Script for Post-Quantum",
   "description": "Jeremy Rubin released an alpha of RegScript, a draft register-based Bitcoin Script upgrade with Lean proofs, aimed at post-quantum signature checks.",
   "date": "2026-12-28T10:35:00+01:00",
   "category": "Protocol",

@@ -1,7 +1,7 @@
 {
   "slug": "bittensor-runtime-603-credited-flow-fixes-circular-gamma",
   "title": "Bittensor Runtime 603 Fixes Credited-Flow Accounting and Closes Circular Gamma Loophole",
-  "seoTitle": "Bittensor Runtime 603: Credited-Flow Fixes and Pool-Depth Ramp",
+  "seoTitle": "Bittensor Runtime 603: Credited-Flow Fixes",
   "description": "Bittensor Runtime 603 is live on Finney mainnet, restoring credited flow on short closes, closing a circular gamma loophole, and adding a pool-depth ramp.",
   "date": "2026-12-28T11:30:00+01:00",
   "category": "DePIN & AI",

@@ -11,6 +11,9 @@ VerkleTree is a company and brand. It is separate from the Verkle tree data stru
 - [News](https://verkletree.com/news/): Short crypto technology news briefs from VerkleTree.
 - [Crypto vs Quantum Computing](https://verkletree.com/blog/crypto-vs-quantum-computing/): How quantum threats to crypto work, which coins are considered safer, and a timeline of developments.
 - [What Is a Verkle Tree?](https://verkletree.com/blog/what-is-a-verkle-tree/): An explainer of the Verkle tree data structure, how it compares with Merkle trees, and Ethereum's roadmap.
+- [About](https://verkletree.com/about/): What VerkleTree is, who writes it, the news editorial policy, and contact details.
+- [Web2 vs Web3](https://verkletree.com/blog/web2-vs-web3/): Key differences in ownership, identity, payments, data, and access.
+- [Web3 Explained](https://verkletree.com/blog/web3-explained/): A beginner guide to Web3 concepts, from blockchains to dApps.
 - [Contact](https://verkletree.com/contact/): Start a project with VerkleTree.
 
 ## About

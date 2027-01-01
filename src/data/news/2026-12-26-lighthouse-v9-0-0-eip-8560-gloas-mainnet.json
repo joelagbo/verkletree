@@ -1,7 +1,7 @@
 {
   "slug": "lighthouse-v9-0-0-eip-8560-gloas-mainnet",
   "title": "Lighthouse v9.0.0 Makes Upgrade Mandatory Before EIP-8560 Disables Attester Slashings on January 7",
-  "seoTitle": "Lighthouse v9.0.0: Mandatory Upgrade Before EIP-8560 and Gloas",
+  "seoTitle": "Lighthouse v9.0.0: Upgrade Before EIP-8560",
   "description": "Lighthouse v9.0.0 is a mandatory upgrade before EIP-8560 disables attester slashings on January 7, 2027 and Gloas brings ePBS to mainnet on January 26.",
   "date": "2026-12-26T09:00:00+01:00",
   "category": "Clients & Infra",

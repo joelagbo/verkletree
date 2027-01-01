@@ -1,7 +1,7 @@
 {
   "slug": "ethrex-v36-0-0-rc-1-archive-snapshot-sync-streams",
   "title": "ethrex v36.0.0-rc.1 Adds Opt-In Archive Snapshot Sync and Local Analytics Streams",
-  "seoTitle": "ethrex v36.0.0-rc.1: Archive Snapshot Sync and Ethrex Streams",
+  "seoTitle": "ethrex v36.0.0-rc.1: Archive Snapshot Sync",
   "description": "LambdaClass released ethrex v36.0.0-rc.1 with opt-in Archive Snapshot Sync, EIP-4444 history profiles, pre-Merge genesis sync, and Ethrex Streams.",
   "date": "2026-12-26T08:45:00+01:00",
   "category": "Clients & Infra",

@@ -1,7 +1,7 @@
 {
   "slug": "bittensor-runtime-604-coldkey-swap-consent-grandpa-purge",
   "title": "Bittensor Runtime 604 Adds Coldkey Swap Consent, Tighter Proxy Rules and a GRANDPA Vote Purge",
-  "seoTitle": "Bittensor Runtime 604: Coldkey Swap Consent and GRANDPA Purge",
+  "seoTitle": "Bittensor Runtime 604: Coldkey Swap Consent",
   "description": "Bittensor Runtime 604 is live on mainnet with coldkey swap consent, stricter proxy rules, EVM and RPC fixes, and a purge tool for bloated GRANDPA vote data.",
   "date": "2026-12-29T20:50:00+01:00",
   "category": "DePIN & AI",
