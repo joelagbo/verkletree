@@ -6,7 +6,10 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "generate:og": "node scripts/generate-og-images.mjs",
+    "predev": "node scripts/generate-og-images.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/generate-og-images.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
@@ -14,6 +17,8 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^5.16.6"
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^5.16.6",
+    "satori": "^0.67.2"
   }
 }

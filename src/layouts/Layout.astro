@@ -3,14 +3,17 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE } from "../lib/site";
 import { organizationJsonLd, websiteJsonLd } from "../lib/seo";
+import { OG_HEIGHT, OG_WIDTH, absoluteOgUrl, defaultOgImagePath } from "../lib/og";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
   canonical?: string;
-  active?: "home" | "blog" | "news" | "contact";
+  active?: "home" | "blog" | "news" | "contact" | "about";
   ogType?: "website" | "article";
+  ogImage?: string;
+  ogImageAlt?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -20,9 +23,12 @@ const {
   canonical = new URL(Astro.url.pathname, SITE.url).toString(),
   active = "home",
   ogType = "website",
+  ogImage = defaultOgImagePath(),
+  ogImageAlt = `${SITE.name}: ${SITE.tagline}`,
   jsonLd = [],
 } = Astro.props;
 
+const imageUrl = ogImage.startsWith("http") ? ogImage : absoluteOgUrl(ogImage);
 const schemas = [organizationJsonLd(), websiteJsonLd(), ...jsonLd];
 ---
 <!doctype html>
@@ -32,6 +38,7 @@ const schemas = [organizationJsonLd(), websiteJsonLd(), ...jsonLd];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS Feed`} href="/rss.xml" />
@@ -42,10 +49,16 @@ const schemas = [organizationJsonLd(), websiteJsonLd(), ...jsonLd];
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

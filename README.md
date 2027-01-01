@@ -30,4 +30,5 @@ The token is stored in the browser tab only (`sessionStorage`). Existing posts o
 
 - `src/lib/site.ts`: Brand settings, contact details, Correspond booking URL, client logos, stats, and testimonials.
 - `src/data/posts.json`: Blog posts and client case studies organized under `roots`, `branches`, `proofs`, and `witness`.
-- `src/pages/`: Homepage, Blog index, Category pages, Post pages, Contact page, RSS feed, and 404 page.
+- `src/pages/`: Homepage, About page, Blog index, Category pages, Post pages, News pages, Contact page, RSS feed, and 404 page.
+- `scripts/generate-og-images.mjs`: Builds 1200x630 branded PNG cards for every blog post and news brief before `astro build` and `astro dev`. A new file in `src/data/news/` gets an image automatically.

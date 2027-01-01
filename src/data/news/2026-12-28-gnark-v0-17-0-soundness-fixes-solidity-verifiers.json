@@ -1,7 +1,7 @@
 {
   "slug": "gnark-v0-17-0-soundness-fixes-solidity-verifiers",
   "title": "gnark v0.17.0 Fixes Critical Pairing Soundness Flaw and Hardens BLS12-381 Solidity Verifiers",
-  "seoTitle": "gnark v0.17.0: Critical Soundness Fixes and Solidity Verifier Hardening",
+  "seoTitle": "gnark v0.17.0: Soundness Fixes for Verifiers",
   "description": "Consensys released gnark v0.17.0 with fixes for a critical pairing soundness flaw and six other advisories, urging all users to upgrade and redeploy verifiers.",
   "date": "2026-12-28T07:30:00+01:00",
   "category": "Security",

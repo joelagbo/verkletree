@@ -15,7 +15,7 @@ const { category } = Astro.props;
 const catPosts = getPostsByCategory(category.slug as CategorySlug);
 ---
 <Layout
-  title={`${category.name} | ${SITE.name} Blog`}
+  title={`${category.name} Crypto Articles`}
   description={`${category.name} on ${SITE.name}: ${category.description}`}
   active="blog"
 >

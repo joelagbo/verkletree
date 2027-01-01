@@ -112,6 +112,59 @@ export function getMoreNews(slug: string, limit = 3): NewsItem[] {
     .slice(0, limit);
 }
 
+const GENERIC_NEWS_TAGS = new Set([
+  "ethereum",
+  "bitcoin",
+  "post-quantum",
+  "post quantum",
+  "cryptography",
+  "security",
+  "testnet",
+  "consensus",
+]);
+
+function normalizeTag(tag: string): string {
+  return tag.trim().toLowerCase();
+}
+
+function relatedNewsScore(current: NewsItem, other: NewsItem): number {
+  let score = 0;
+  if (current.project && other.project && current.project === other.project) score += 8;
+  if (current.category && other.category && current.category === other.category) score += 2;
+
+  const currentTags = new Set((current.tags || []).map(normalizeTag));
+  for (const tag of other.tags || []) {
+    const key = normalizeTag(tag);
+    if (!currentTags.has(key)) continue;
+    score += GENERIC_NEWS_TAGS.has(key) ? 1 : 4;
+  }
+  return score;
+}
+
+/**
+ * Related briefs for a news page. Matches on project, specific tags, and
+ * category so client releases for the same upgrade cluster together.
+ * Returns 2 to 4 items when enough related briefs exist.
+ */
+export function getRelatedNews(item: NewsItem, limit = 4): NewsItem[] {
+  const ranked = loadNews()
+    .filter((other) => other.slug !== item.slug)
+    .map((other) => ({ other, score: relatedNewsScore(item, other) }))
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return new Date(b.other.date).getTime() - new Date(a.other.date).getTime();
+    });
+
+  const picked = ranked.slice(0, Math.max(2, Math.min(limit, 4))).map((entry) => entry.other);
+  if (picked.length >= 2) return picked.slice(0, limit);
+
+  const fallback = loadNews()
+    .filter((other) => other.slug !== item.slug && !picked.some((row) => row.slug === other.slug))
+    .slice(0, 2 - picked.length);
+  return [...picked, ...fallback].slice(0, limit);
+}
+
 /** News briefs published within the given number of hours before "now" (default 48). */
 export function getRecentNews(hours = 48, now: Date = new Date()): NewsItem[] {
   const cutoff = now.getTime() - hours * 60 * 60 * 1000;

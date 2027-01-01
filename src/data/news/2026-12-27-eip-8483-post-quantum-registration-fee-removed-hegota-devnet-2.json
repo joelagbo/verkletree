@@ -1,7 +1,7 @@
 {
   "slug": "eip-8483-post-quantum-registration-fee-removed-hegota-devnet-2",
   "title": "EIP-8483 Drops Post-Quantum Registration Fee and Hardens Proofs for Ethereum's hegota-devnet-2",
-  "seoTitle": "EIP-8483 Removes Post-Quantum Registration Fee for hegota-devnet-2",
+  "seoTitle": "EIP-8483 Removes Post-Quantum Registration Fee",
   "description": "EIP-8483 drops its 0.0005 ETH post-quantum registration fee and splits proof domains for hegota-devnet-2, easing early quantum-safe key commitments.",
   "date": "2026-12-27T11:55:00+01:00",
   "category": "Protocol",

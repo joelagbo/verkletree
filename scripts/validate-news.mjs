@@ -153,8 +153,8 @@ for (const file of files) {
       const slug = href.slice('href="/blog/'.length, -1).replace(/\/$/, "");
       if (!blogSlugs.has(slug)) fail("internal link to /blog/" + slug + "/ does not match a post in src/data/posts.json");
     }
-    const badLinks = item.content.match(/href="\/(?!blog\/|news\/|category\/|contact\/|#)[^"]*"/g) || [];
-    for (const href of badLinks) warn("internal link " + href + " is outside /blog/, /news/, /category/");
+    const badLinks = item.content.match(/href="\/(?!blog\/|news\/|category\/|contact\/|about\/|#)[^"]*"/g) || [];
+    for (const href of badLinks) warn("internal link " + href + " is outside /blog/, /news/, /category/, /about/");
     if (/<script|<iframe|\son[a-z]+=/i.test(item.content)) fail("content must not contain scripts, iframes, or inline event handlers");
   }
 

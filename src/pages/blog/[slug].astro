@@ -4,6 +4,7 @@ import CaseBanner from "../../components/CaseBanner.astro";
 import { SITE, getCategory } from "../../lib/site";
 import { posts, formatDate, postPath, getAdjacentPosts, type Post } from "../../lib/content";
 import { blogPostingJsonLd, faqPageJsonLd } from "../../lib/seo";
+import { blogOgImagePath } from "../../lib/og";
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -18,12 +19,20 @@ const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 const { newer, older } = getAdjacentPosts(post.slug);
 const jsonLd: Record<string, unknown>[] = [blogPostingJsonLd(post)];
 if (post.faq && post.faq.length > 0) jsonLd.push(faqPageJsonLd(post));
+const ogImage = blogOgImagePath(post.slug);
+const leadMatch = post.content.match(
+  /^(<p><strong>Direct answer:<\/strong>[\s\S]*?<\/p>)(\s*<h2>Web2 vs Web3 comparison table<\/h2>[\s\S]*?<\/table><\/div>)?/,
+);
+const leadHtml = leadMatch ? leadMatch[0] : "";
+const bodyHtml = leadMatch ? post.content.slice(leadMatch[0].length) : post.content;
 ---
 <Layout
-  title={`${post.seoTitle || post.title} | ${SITE.name}`}
+  title={post.seoTitle || post.title}
   description={post.excerpt}
   active="blog"
   ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={post.title}
   jsonLd={jsonLd}
 >
   <article class="article-wrap">
@@ -60,6 +69,12 @@ if (post.faq && post.faq.length > 0) jsonLd.push(faqPageJsonLd(post));
         </div>
       </header>
 
+      {leadHtml && <div class="prose article-lead" set:html={leadHtml} />}
+
+      <figure class="article-hero">
+        <img src={ogImage} alt={post.title} width="1200" height="630" />
+      </figure>
+
       {post.clientLogo && (
         <div class="article-banner-wrap">
           <CaseBanner
@@ -70,7 +85,7 @@ if (post.faq && post.faq.length > 0) jsonLd.push(faqPageJsonLd(post));
         </div>
       )}
 
-      <div class="prose" set:html={post.content} />
+      <div class="prose" set:html={bodyHtml} />
 
       <div class="article-cta">
         <div>
