@@ -81,3 +81,20 @@ export function faqPageJsonLd(post: Post) {
     })),
   };
 }
+
+export function verkleTreeVideoJsonLd(post: Post) {
+  const url = SITE.url + postPath(post);
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": url + "#video",
+    name: "What is a verkle tree? How Verkle Trees reduce blockchain proof size.",
+    description: "How do you prove one account out of millions without downloading the entire blockchain? A Verkle tree replaces the hash functions inside a Merkle tree with algebraic vector commitments, reducing proof sizes by about 23x for a 1,000-leaf block witness.",
+    thumbnailUrl: ["https://i.ytimg.com/vi/OY5irnQjDLQ/hqdefault.jpg"],
+    uploadDate: "2027-01-01T05:35:36-08:00",
+    duration: "PT4M48S",
+    contentUrl: "https://www.youtube.com/watch?v=OY5irnQjDLQ",
+    embedUrl: "https://www.youtube-nocookie.com/embed/OY5irnQjDLQ",
+    publisher: { "@id": SITE.url + "#organization" },
+  };
+}
