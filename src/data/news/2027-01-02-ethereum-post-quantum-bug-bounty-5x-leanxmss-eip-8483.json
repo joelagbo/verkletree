@@ -1,0 +1,53 @@
+{
+  "slug": "ethereum-post-quantum-bug-bounty-5x-leanxmss-eip-8483",
+  "title": "Ethereum Boosts Post-Quantum Bug Bounty to $5M",
+  "seoTitle": "Ethereum 5x Post-Quantum Bug Bounty: leanXMSS and EIP-8483",
+  "description": "The Ethereum Foundation raised bug bounty rewards 5x, up to $5 million, for leanXMSS code and the EIP-8483 post-quantum key registration contracts until 7 Jan.",
+  "date": "2027-01-02T15:20:00+01:00",
+  "category": "Security",
+  "project": "Ethereum",
+  "tags": [
+    "Ethereum",
+    "EIP-8483",
+    "Post-quantum",
+    "leanXMSS",
+    "Bug bounty",
+    "Ethereum Foundation",
+    "Validators",
+    "Builders"
+  ],
+  "summary": "The Ethereum Foundation applied a 5x multiplier to bug bounty rewards, up to $5 million, for lean-xmss-specs, eth-xmss-vrf and the EIP-8483 pre-registration contracts, until 7 January 2027 at 23:59 UTC or until those contracts are deployed.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Ethereum Bug Bounty Program: Post-Quantum Bug Bounty (ethereum.org)",
+      "url": "https://ethereum.org/bug-bounty/"
+    },
+    {
+      "label": "Fredrik Svantes announcement on X",
+      "url": "https://x.com/0xfredrik/status/2139318682979320187"
+    },
+    {
+      "label": "lean-xmss-specs (GitHub)",
+      "url": "https://github.com/ethereum/lean-xmss-specs"
+    },
+    {
+      "label": "eth-xmss-vrf (GitHub)",
+      "url": "https://github.com/ethereum/eth-xmss-vrf"
+    },
+    {
+      "label": "EIP-8483: Post-Quantum Material Registration",
+      "url": "https://eips.ethereum.org/EIPS/eip-8483"
+    },
+    {
+      "label": "sys-asm post-quantum registration contracts (GitHub)",
+      "url": "https://github.com/ethereum/sys-asm/"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "what-is-a-verkle-tree",
+    "ethereum-layer-2-explained"
+  ],
+  "content": "<p>The Ethereum Foundation has raised rewards for bugs in Ethereum's post-quantum code fivefold, with payouts of up to $5 million per finding. According to the <a href=\"https://ethereum.org/bug-bounty/\" target=\"_blank\" rel=\"noopener noreferrer\">official Ethereum bug bounty page</a>, the 5x multiplier runs until 7 January 2027 at 23:59 UTC, or until the EIP-8483 contracts are officially deployed, whichever comes first. Fredrik Svantes of the Ethereum Foundation's protocol security team <a href=\"https://x.com/0xfredrik/status/2139318682979320187\" target=\"_blank\" rel=\"noopener noreferrer\">announced the change on X</a> on 2 January, and the Ethereum Foundation account and Vitalik Buterin reposted it.</p><h2>What is in scope</h2><p>The program normally pays up to $1 million for the most serious bugs. The 5x multiplier applies only to three targets:</p><ul><li><a href=\"https://github.com/ethereum/lean-xmss-specs\" target=\"_blank\" rel=\"noopener noreferrer\">lean-xmss-specs</a>: the leanXMSS specification, its security proofs and the reference implementations.</li><li><a href=\"https://github.com/ethereum/eth-xmss-vrf\" target=\"_blank\" rel=\"noopener noreferrer\">eth-xmss-vrf</a>: the Rust implementation of leanXMSS and leanVRF, plus its language bindings.</li><li>The <a href=\"https://eips.ethereum.org/EIPS/eip-8483\" target=\"_blank\" rel=\"noopener noreferrer\">EIP-8483</a> pre-registration contracts in <a href=\"https://github.com/ethereum/sys-asm/\" target=\"_blank\" rel=\"noopener noreferrer\">sys-asm</a>, covering both the validator and builder registration contracts.</li></ul><p>Low, Medium, High and Critical findings all qualify, and the existing bug bounty rules still apply. The same page keeps a separate set of multipliers for the Glamsterdam upgrade.</p><h2>Why these targets matter</h2><p>leanXMSS is the hash-based signature scheme Ethereum plans to use in place of BLS for validators, because BLS relies on elliptic curve math that a large quantum computer could break. EIP-8483 lets validators and builders commit post-quantum keys long before any migration fork, using their withdrawal address rather than a BLS signature. We covered the <a href=\"/news/eip-8483-post-quantum-registration-fee-removed-hegota-devnet-2/\">EIP-8483 revision that removed the registration fee</a>, the <a href=\"/news/eip-8394-post-quantum-deposit-contract-preregistration-izar/\">EIP-8394 post-quantum deposit contract</a> and the <a href=\"/news/izar-spec-core-5120-ptc-64-churn-xmss-exits/\">Izar consensus spec changes</a> last week.</p><p>A flaw in the registration contracts or the signature code could let an attacker register keys they do not control or forge signatures after the switch. The bounty deadline is tied to deployment of the EIP-8483 contracts, which suggests the Foundation wants outside review finished before those contracts go live.</p><h2>What it means for stakers and developers</h2><p>Nothing changes for validators today. Stakers should watch for official instructions on registering post-quantum keys once the EIP-8483 contracts launch, and ignore unofficial \"registration\" links, which scammers often use around upgrades. For background on the quantum threat, see our guide to <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a>. Our explainers on <a href=\"/blog/what-is-a-verkle-tree/\">Verkle trees</a> and <a href=\"/blog/ethereum-layer-2-explained/\">Ethereum Layer 2s</a> cover the other major changes on Ethereum's roadmap.</p><p>Researchers can submit findings through the bug bounty page, which also lists severity ratings and current rules. The 5x window is short, so anyone reviewing the leanXMSS proofs, the Rust code or the registration contracts has less than a week to file a report at the higher rate.</p>"
+}
