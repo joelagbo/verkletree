@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import CaseBanner from "../../components/CaseBanner.astro";
 import { SITE, getCategory } from "../../lib/site";
 import { posts, formatDate, postPath, getAdjacentPosts, type Post } from "../../lib/content";
-import { blogPostingJsonLd, faqPageJsonLd } from "../../lib/seo";
+import { blogPostingJsonLd, faqPageJsonLd, verkleTreeVideoJsonLd } from "../../lib/seo";
 import { blogOgImagePath } from "../../lib/og";
 
 export function getStaticPaths() {
@@ -18,6 +18,9 @@ const cat = getCategory(post.category);
 const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 const { newer, older } = getAdjacentPosts(post.slug);
 const jsonLd: Record<string, unknown>[] = [blogPostingJsonLd(post)];
+if (post.slug === "what-is-a-verkle-tree" && post.content.includes("https://www.youtube-nocookie.com/embed/OY5irnQjDLQ")) {
+  jsonLd.push(verkleTreeVideoJsonLd(post));
+}
 if (post.faq && post.faq.length > 0) jsonLd.push(faqPageJsonLd(post));
 const ogImage = blogOgImagePath(post.slug);
 const leadMatch = post.content.match(

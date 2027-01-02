@@ -16,6 +16,7 @@ export const SITE = {
     { name: "LinkedIn", url: "https://www.linkedin.com/company/verkletree/" },
     { name: "X", url: "https://x.com/theverkletree" },
     { name: "Facebook", url: "https://www.facebook.com/verkletree/" },
+    { name: "YouTube", url: "https://www.youtube.com/@VerkleTree" },
   ],
   formAction: "https://formsubmit.co/hello@verkletree.com",
 };
