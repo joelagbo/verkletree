@@ -2,6 +2,8 @@
 import LogoMark from "./LogoMark.astro";
 import SocialIcon from "./SocialIcon.astro";
 import { SITE } from "../lib/site";
+
+const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="wrap">
@@ -69,8 +71,13 @@ import { SITE } from "../lib/site";
       </div>
     </div>
     <div class="foot-bottom">
-      <span>&copy; 2026 {SITE.legalOwner}. All rights reserved.</span>
+      <span>&copy; <span data-copyright-year>{year}</span> {SITE.legalOwner}. All rights reserved.</span>
       <span class="dom">{SITE.domain}</span>
     </div>
   </div>
 </footer>
+<script is:inline>
+  document.querySelectorAll("[data-copyright-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>

@@ -1,0 +1,48 @@
+{
+  "slug": "alby-hub-security-incident-hosted-lightning-nodes-drained",
+  "title": "Alby Hub Nodes Drained After Alby Security Breach",
+  "seoTitle": "Alby Hub Hack: Lightning Nodes Drained of About 4.36 BTC",
+  "description": "Alby shut down its systems after attackers breached its infrastructure and drained hosted Alby Hub Lightning nodes. About 4.36 BTC went to one address.",
+  "date": "2027-01-02T07:30:00+01:00",
+  "category": "Security",
+  "project": "Alby",
+  "tags": [
+    "Alby",
+    "Alby Hub",
+    "Bitcoin",
+    "Lightning Network",
+    "Exploit",
+    "Security incident"
+  ],
+  "summary": "Alby shut down its systems on 2 January 2027 after attackers gained access to its infrastructure, affecting hosted Alby Hub Lightning nodes. Users also reported losses on some self-hosted hubs linked to Alby accounts. A single address linked to the thefts received about 4.36 BTC in 454 transactions. Alby has not yet confirmed the cause or total loss.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "Alby official security incident notice on X",
+      "url": "https://x.com/getAlby/status/2139205525745320300"
+    },
+    {
+      "label": "Alby status page",
+      "url": "https://status.getalby.com/"
+    },
+    {
+      "label": "Collecting address on mempool.space",
+      "url": "https://mempool.space/address/bc1pgvga44ggra5ltqsjlddzq0mrqd4mfus9j9zcj2qtj5c95pvrya3ssx9z6a"
+    },
+    {
+      "label": "myNode warning to self-hosted Alby Hub users on X",
+      "url": "https://x.com/mynodebtc/status/2139196779597791406"
+    },
+    {
+      "label": "Alby Hub source code on GitHub",
+      "url": "https://github.com/getAlby/hub"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "what-are-bitcoin-layer-2s",
+    "crypto-wallet-security-guide",
+    "layer-1-vs-layer-2",
+    "web2-vs-web3"
+  ],
+  "content": "<p>Alby, the company behind the Alby Hub Lightning node software, has shut down its systems after attackers gained access to parts of its infrastructure. In an <a href=\"https://x.com/getAlby/status/2139205525745320300\" target=\"_blank\" rel=\"noopener noreferrer\">official post on X</a> published at 04:41 WAT on 2 January 2027, Alby said hosted Alby Hub instances are affected and that it will share updates as its investigation continues.</p><p>The notice came hours after users began reporting that both Lightning channel balances and on-chain funds were leaving their hubs. Reports covered nodes running on Alby's cloud service as well as some self-hosted hubs connected to Alby accounts. Node distribution myNode <a href=\"https://x.com/mynodebtc/status/2139196779597791406\" target=\"_blank\" rel=\"noopener noreferrer\">warned its users</a> at 04:07 WAT to turn off self-hosted Alby Hub instances and review their recent payments.</p><h2>What the on-chain data shows</h2><p>Community investigators pointed to a single Bitcoin address collecting the funds. Data on <a href=\"https://mempool.space/address/bc1pgvga44ggra5ltqsjlddzq0mrqd4mfus9j9zcj2qtj5c95pvrya3ssx9z6a\" target=\"_blank\" rel=\"noopener noreferrer\">mempool.space</a> shows that the address received 454 incoming transactions totalling about 4.36 BTC between 19:13 WAT on 1 January and 05:38 WAT on 2 January. Two outgoing transactions have already moved roughly 1.11 BTC onward. Alby has not yet confirmed the address, the total loss, the number of affected users or the root cause.</p><p>The latest tagged release of the open-source <a href=\"https://github.com/getAlby/hub\" target=\"_blank\" rel=\"noopener noreferrer\">Alby Hub codebase</a> is v1.24.11 from 23 December 2026, and no security release had been published at the time of writing. Alby's <a href=\"https://status.getalby.com/\" target=\"_blank\" rel=\"noopener noreferrer\">status page</a> is the other official channel to watch for updates.</p><h2>Why hosted Lightning nodes are exposed</h2><p>A Lightning node has to keep its keys online to sign payments and channel updates, so anyone who controls the machine or the software around it can move funds. On the hosted plan, Alby runs that machine for the user. That makes setup simple, but it also means a breach of the provider's systems can reach user nodes directly. Reports of losses on self-hosted hubs, if confirmed, would point to an attack path that runs through services linked to Alby accounts rather than only through its servers. Alby has not said which it was.</p><p>For background on how Lightning fits next to other scaling designs, see our guide to <a href=\"/blog/what-are-bitcoin-layer-2s/\">Bitcoin layer 2s</a> and the broader comparison of <a href=\"/blog/layer-1-vs-layer-2/\">layer 1 vs layer 2</a>. The trade-off between a provider-run service and full user control is also at the heart of <a href=\"/blog/web2-vs-web3/\">Web2 vs Web3</a>.</p><h2>What Alby Hub users should do now</h2><p>Until Alby publishes its findings, community guidance has centred on a few steps: keep the hub switched off, check transaction history for payments you did not make, and when it is safe to do so, move any remaining funds to a new wallet with a new seed that has never been connected to the hub. Treat any link that promises recovery or refunds with suspicion, since scammers often follow incidents like this. Our <a href=\"/blog/crypto-wallet-security-guide/\">crypto wallet security guide</a> covers the basics of key hygiene.</p><p>The breach is the second major security incident of the new year, after the <a href=\"/news/relay-protocol-pauses-all-chains-suspected-10-9m-exploit/\">Relay cross-chain exploit</a> on 1 January. VerkleTree will update this brief when Alby shares more details.</p>"
+}

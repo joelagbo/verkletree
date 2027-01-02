@@ -698,3 +698,7 @@ a.pagination-num:hover{border-color:var(--emerald);color:var(--emerald)}
   .news-takeaway,.news-sources{padding:18px}
   .news-takeaway p{font-size:16px}
 }
+.prose figure.article-video{margin:28px 0 32px;width:100%;max-width:100%}
+.prose .article-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#000}
+.prose .article-video-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.prose figure.article-video figcaption{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center}
