@@ -1,0 +1,53 @@
+{
+  "slug": "ton-post-quantum-roadmap-testnet-feb-28-mainnet-march-31",
+  "title": "TON Sets Post-Quantum Testnet and Mainnet Dates",
+  "seoTitle": "TON Post-Quantum Upgrade: Testnet Feb 28, Mainnet Mar 31",
+  "description": "TON Core targets 28 February for a post-quantum consensus testnet and 31 March for mainnet, pending a validator vote, as TEP-911 backup keys go live.",
+  "date": "2027-01-02T12:55:00+01:00",
+  "category": "Protocol",
+  "project": "TON",
+  "tags": [
+    "TON",
+    "TON Core",
+    "Post-quantum",
+    "ML-DSA",
+    "SLH-DSA",
+    "TEP-911",
+    "Consensus",
+    "Validators"
+  ],
+  "summary": "TON Core published a 2027 post-quantum roadmap on 1 January targeting a 28 February testnet and a 31 March mainnet upgrade that brings post-quantum signatures to consensus, subject to a 15 March validator vote. Existing wallets keep working.",
+  "readTime": "3 min read",
+  "sources": [
+    {
+      "label": "TON's 2027 Post-Quantum Roadmap (TON Core channel)",
+      "url": "https://t.me/toncore/143"
+    },
+    {
+      "label": "Post-Quantum Keys for TON Wallets (TON Core channel)",
+      "url": "https://t.me/toncore/141"
+    },
+    {
+      "label": "TEP-911: Post-Quantum Backup Commitments (GitHub)",
+      "url": "https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md"
+    },
+    {
+      "label": "TVM: add MLDSA44_CHKSIGNU (GitHub PR #2671)",
+      "url": "https://github.com/ton-blockchain/ton/pull/2671"
+    },
+    {
+      "label": "TON v2026.12 release (GitHub)",
+      "url": "https://github.com/ton-blockchain/ton/releases/tag/v2026.12"
+    },
+    {
+      "label": "MyTonCtrl v2.21.0 release (GitHub)",
+      "url": "https://github.com/ton-blockchain/mytonctrl/releases/tag/v2.21.0"
+    }
+  ],
+  "relatedBlogSlugs": [
+    "crypto-vs-quantum-computing",
+    "web3-explained",
+    "crypto-wallet-security-guide"
+  ],
+  "content": "<p>TON Core, the team behind the core software of The Open Network, published a post-quantum roadmap on 1 January 2027 with firm target dates. According to the <a href=\"https://t.me/toncore/143\" target=\"_blank\" rel=\"noopener noreferrer\">announcement on the official TON Core channel</a>, post-quantum signatures for consensus should reach testnet on 28 February and mainnet on 31 March, if validators approve the upgrade. Wallet owners will be able to choose when to switch, and existing wallets keep working.</p><h2>The timeline</h2><p>TON Core says it built a working prototype of post-quantum consensus in December. The plan from here:</p><ul><li><strong>31 January:</strong> in internal tests, validators can vote to change signature algorithms and smart contracts can verify post-quantum signatures.</li><li><strong>14 February:</strong> internal testing expands to validator elections and staking pools.</li><li><strong>28 February:</strong> testnet launch, with validators using post-quantum signatures for consensus and governance, and a new wallet for post-quantum transfers.</li><li><strong>15 March:</strong> the mainnet upgrade goes to a validator vote once security and performance checks pass.</li><li><strong>31 March:</strong> mainnet target for post-quantum consensus and the new wallet.</li><li><strong>30 April:</strong> tests of ways to upgrade existing wallets and smart contracts while keeping fees low.</li></ul><h2>What is already in place</h2><p>The roadmap builds on work shipped in December. <a href=\"https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md\" target=\"_blank\" rel=\"noopener noreferrer\">TEP-911</a> defines how TON wallets derive post-quantum backup keys using ML-DSA-44 and SLH-DSA-SHA2-192s and register hashes of those keys on-chain, as a fallback in case Ed25519 is ever broken. TON Core said in a <a href=\"https://t.me/toncore/141\" target=\"_blank\" rel=\"noopener noreferrer\">16 December post</a> that Gram Wallet and My Wallet already support registration. The <a href=\"https://github.com/ton-blockchain/ton/releases/tag/v2026.12\" target=\"_blank\" rel=\"noopener noreferrer\">TON 2026.12 node release</a> shipped alongside <a href=\"https://github.com/ton-blockchain/mytonctrl/releases/tag/v2.21.0\" target=\"_blank\" rel=\"noopener noreferrer\">MyTonCtrl v2.21.0</a>, which added post-quantum key generation for validators.</p><p>On the smart contract side, <a href=\"https://github.com/ton-blockchain/ton/pull/2671\" target=\"_blank\" rel=\"noopener noreferrer\">pull request #2671</a> would add a TVM instruction, MLDSA44_CHKSIGNU, that verifies FIPS 204 ML-DSA-44 signatures. It is still open and under review, so contracts cannot yet check post-quantum signatures natively on mainnet.</p><h2>Why it matters</h2><p>Most blockchains, TON included, rely on elliptic curve signatures that a large enough quantum computer could break. Our explainer on <a href=\"/blog/crypto-vs-quantum-computing/\">crypto vs quantum computing</a> covers why that risk drives these migrations. TON's design helps here: wallets are smart contracts with their own logic, so new wallet versions can adopt new signature schemes, and validators can vote protocol changes through on a short cycle.</p><p>TON joins a growing list of networks with concrete post-quantum plans, following <a href=\"/news/aptos-ml-dsa-44-post-quantum-devnet/\">Aptos adding ML-DSA-44 on devnet</a> and the <a href=\"/news/us-government-pqc-guidance-pairing-cryptography-mitigate-immediately-zksync/\">US government guidance</a> urging a faster move away from vulnerable curves. For broader context on how base networks like TON fit into the stack, see <a href=\"/blog/web3-explained/\">Web3 explained</a> and our <a href=\"/blog/crypto-wallet-security-guide/\">crypto wallet security guide</a>.</p><p>All dates are targets rather than completed milestones. Mainnet activation still depends on the security and performance checks and on the 15 March validator vote.</p>"
+}
